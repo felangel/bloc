@@ -31,7 +31,7 @@ _Tree _$TreeFromJson(Map<String, dynamic> json) => _Tree(
 );
 
 Map<String, dynamic> _$TreeToJson(_Tree instance) => <String, dynamic>{
-  'question': instance.question?.toJson(),
-  'left': instance.left?.toJson(),
-  'right': instance.right?.toJson(),
+  'question': instance.question,
+  'left': instance.left,
+  'right': instance.right,
 };

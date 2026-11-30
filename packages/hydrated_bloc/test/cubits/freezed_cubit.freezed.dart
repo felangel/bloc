@@ -523,8 +523,8 @@ return $default(_that.question,_that.left,_that.right);case _:
 }
 
 /// @nodoc
+@JsonSerializable()
 
-@JsonSerializable(explicitToJson: true)
 class _Tree implements Tree {
   const _Tree({this.question, this.left, this.right});
   factory _Tree.fromJson(Map<String, dynamic> json) => _$TreeFromJson(json);
