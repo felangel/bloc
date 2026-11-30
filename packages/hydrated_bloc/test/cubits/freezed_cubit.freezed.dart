@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'freezed_cubit.dart';
@@ -9,370 +9,628 @@ part of 'freezed_cubit.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
-
-Question _$QuestionFromJson(Map<String, dynamic> json) {
-  return _Question.fromJson(json);
-}
 
 /// @nodoc
 mixin _$Question {
-  int? get id => throw _privateConstructorUsedError;
-  String? get question => throw _privateConstructorUsedError;
 
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $QuestionCopyWith<Question> get copyWith =>
-      throw _privateConstructorUsedError;
+ int? get id; String? get question;
+/// Create a copy of Question
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$QuestionCopyWith<Question> get copyWith => _$QuestionCopyWithImpl<Question>(this as Question, _$identity);
+
+  /// Serializes this Question to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as Question;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Question&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.question, _this.question) || other.question == _this.question));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as Question;
+  return Object.hash(runtimeType,_this.id,_this.question);
+}
+
+@override
+String toString() {
+  final _this = this as Question;
+  return 'Question(id: ${_this.id}, question: ${_this.question})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $QuestionCopyWith<$Res> {
-  factory $QuestionCopyWith(Question value, $Res Function(Question) then) =
-      _$QuestionCopyWithImpl<$Res, Question>;
-  @useResult
-  $Res call({int? id, String? question});
-}
+abstract mixin class $QuestionCopyWith<$Res>  {
+  factory $QuestionCopyWith(Question value, $Res Function(Question) _then) = _$QuestionCopyWithImpl;
+@useResult
+$Res call({
+ int? id, String? question
+});
 
+
+
+
+}
 /// @nodoc
-class _$QuestionCopyWithImpl<$Res, $Val extends Question>
+class _$QuestionCopyWithImpl<$Res>
     implements $QuestionCopyWith<$Res> {
-  _$QuestionCopyWithImpl(this._value, this._then);
+  _$QuestionCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final Question _self;
+  final $Res Function(Question) _then;
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = freezed,
-    Object? question = freezed,
-  }) {
-    return _then(_value.copyWith(
-      id: freezed == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int?,
-      question: freezed == question
-          ? _value.question
-          : question // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ) as $Val);
-  }
+/// Create a copy of Question
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? question = freezed,}) {
+  return _then(Question(
+id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as int?,question: freezed == question ? _self.question : question // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
 }
 
-/// @nodoc
-abstract class _$$_QuestionCopyWith<$Res> implements $QuestionCopyWith<$Res> {
-  factory _$$_QuestionCopyWith(
-          _$_Question value, $Res Function(_$_Question) then) =
-      __$$_QuestionCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({int? id, String? question});
 }
 
-/// @nodoc
-class __$$_QuestionCopyWithImpl<$Res>
-    extends _$QuestionCopyWithImpl<$Res, _$_Question>
-    implements _$$_QuestionCopyWith<$Res> {
-  __$$_QuestionCopyWithImpl(
-      _$_Question _value, $Res Function(_$_Question) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = freezed,
-    Object? question = freezed,
-  }) {
-    return _then(_$_Question(
-      id: freezed == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int?,
-      question: freezed == question
-          ? _value.question
-          : question // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ));
-  }
+/// Adds pattern-matching-related methods to [Question].
+extension QuestionPatterns on Question {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Question value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Question() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Question value)  $default,){
+final _that = this;
+switch (_that) {
+case _Question():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Question value)?  $default,){
+final _that = this;
+switch (_that) {
+case _Question() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? id,  String? question)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Question() when $default != null:
+return $default(_that.id,_that.question);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? id,  String? question)  $default,) {final _that = this;
+switch (_that) {
+case _Question():
+return $default(_that.id,_that.question);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? id,  String? question)?  $default,) {final _that = this;
+switch (_that) {
+case _Question() when $default != null:
+return $default(_that.id,_that.question);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$_Question implements _Question {
-  const _$_Question({this.id, this.question});
 
-  factory _$_Question.fromJson(Map<String, dynamic> json) =>
-      _$$_QuestionFromJson(json);
+class _Question implements Question {
+  const _Question({this.id, this.question});
+  factory _Question.fromJson(Map<String, dynamic> json) => _$QuestionFromJson(json);
 
-  @override
-  final int? id;
-  @override
-  final String? question;
+@override final  int? id;
+@override final  String? question;
 
-  @override
-  String toString() {
+/// Create a copy of Question
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$QuestionCopyWith<_Question> get copyWith => __$QuestionCopyWithImpl<_Question>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$QuestionToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Question&&(identical(other.id, id) || other.id == id)&&(identical(other.question, question) || other.question == question));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,question);
+}
+
+@override
+String toString() {
     return 'Question(id: $id, question: $question)';
-  }
-
-  @override
-  bool operator ==(dynamic other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$_Question &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.question, question) ||
-                other.question == question));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode => Object.hash(runtimeType, id, question);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$_QuestionCopyWith<_$_Question> get copyWith =>
-      __$$_QuestionCopyWithImpl<_$_Question>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$_QuestionToJson(
-      this,
-    );
-  }
 }
 
-abstract class _Question implements Question {
-  const factory _Question({final int? id, final String? question}) =
-      _$_Question;
 
-  factory _Question.fromJson(Map<String, dynamic> json) = _$_Question.fromJson;
-
-  @override
-  int? get id;
-  @override
-  String? get question;
-  @override
-  @JsonKey(ignore: true)
-  _$$_QuestionCopyWith<_$_Question> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
-Tree _$TreeFromJson(Map<String, dynamic> json) {
-  return _QTree.fromJson(json);
+/// @nodoc
+abstract mixin class _$QuestionCopyWith<$Res> implements $QuestionCopyWith<$Res> {
+  factory _$QuestionCopyWith(_Question value, $Res Function(_Question) _then) = __$QuestionCopyWithImpl;
+@override @useResult
+$Res call({
+ int? id, String? question
+});
+
+
+
+
 }
+/// @nodoc
+class __$QuestionCopyWithImpl<$Res>
+    implements _$QuestionCopyWith<$Res> {
+  __$QuestionCopyWithImpl(this._self, this._then);
+
+  final _Question _self;
+  final $Res Function(_Question) _then;
+
+/// Create a copy of Question
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? question = freezed,}) {
+  return _then(_Question(
+id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as int?,question: freezed == question ? _self.question : question // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$Tree {
-  Question? get question => throw _privateConstructorUsedError;
-  Tree? get left => throw _privateConstructorUsedError;
-  Tree? get right => throw _privateConstructorUsedError;
 
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $TreeCopyWith<Tree> get copyWith => throw _privateConstructorUsedError;
+ Question? get question; Tree? get left; Tree? get right;
+/// Create a copy of Tree
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$TreeCopyWith<Tree> get copyWith => _$TreeCopyWithImpl<Tree>(this as Tree, _$identity);
+
+  /// Serializes this Tree to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as Tree;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Tree&&(identical(other.question, _this.question) || other.question == _this.question)&&(identical(other.left, _this.left) || other.left == _this.left)&&(identical(other.right, _this.right) || other.right == _this.right));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as Tree;
+  return Object.hash(runtimeType,_this.question,_this.left,_this.right);
+}
+
+@override
+String toString() {
+  final _this = this as Tree;
+  return 'Tree(question: ${_this.question}, left: ${_this.left}, right: ${_this.right})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $TreeCopyWith<$Res> {
-  factory $TreeCopyWith(Tree value, $Res Function(Tree) then) =
-      _$TreeCopyWithImpl<$Res, Tree>;
-  @useResult
-  $Res call({Question? question, Tree? left, Tree? right});
+abstract mixin class $TreeCopyWith<$Res>  {
+  factory $TreeCopyWith(Tree value, $Res Function(Tree) _then) = _$TreeCopyWithImpl;
+@useResult
+$Res call({
+ Question? question, Tree? left, Tree? right
+});
 
-  $QuestionCopyWith<$Res>? get question;
-  $TreeCopyWith<$Res>? get left;
-  $TreeCopyWith<$Res>? get right;
+
+$QuestionCopyWith<$Res>? get question;$TreeCopyWith<$Res>? get left;$TreeCopyWith<$Res>? get right;
+
 }
-
 /// @nodoc
-class _$TreeCopyWithImpl<$Res, $Val extends Tree>
+class _$TreeCopyWithImpl<$Res>
     implements $TreeCopyWith<$Res> {
-  _$TreeCopyWithImpl(this._value, this._then);
+  _$TreeCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final Tree _self;
+  final $Res Function(Tree) _then;
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? question = freezed,
-    Object? left = freezed,
-    Object? right = freezed,
-  }) {
-    return _then(_value.copyWith(
-      question: freezed == question
-          ? _value.question
-          : question // ignore: cast_nullable_to_non_nullable
-              as Question?,
-      left: freezed == left
-          ? _value.left
-          : left // ignore: cast_nullable_to_non_nullable
-              as Tree?,
-      right: freezed == right
-          ? _value.right
-          : right // ignore: cast_nullable_to_non_nullable
-              as Tree?,
-    ) as $Val);
+/// Create a copy of Tree
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? question = freezed,Object? left = freezed,Object? right = freezed,}) {
+  return _then(Tree(
+question: freezed == question ? _self.question : question // ignore: cast_nullable_to_non_nullable
+as Question?,left: freezed == left ? _self.left : left // ignore: cast_nullable_to_non_nullable
+as Tree?,right: freezed == right ? _self.right : right // ignore: cast_nullable_to_non_nullable
+as Tree?,
+  ));
+}
+/// Create a copy of Tree
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$QuestionCopyWith<$Res>? get question {
+    if (_self.question == null) {
+    return null;
   }
 
-  @override
-  @pragma('vm:prefer-inline')
-  $QuestionCopyWith<$Res>? get question {
-    if (_value.question == null) {
-      return null;
-    }
-
-    return $QuestionCopyWith<$Res>(_value.question!, (value) {
-      return _then(_value.copyWith(question: value) as $Val);
-    });
+  return $QuestionCopyWith<$Res>(_self.question!, (value) {
+    return _then(_self.copyWith(question: value));
+  });
+}/// Create a copy of Tree
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TreeCopyWith<$Res>? get left {
+    if (_self.left == null) {
+    return null;
   }
 
-  @override
-  @pragma('vm:prefer-inline')
-  $TreeCopyWith<$Res>? get left {
-    if (_value.left == null) {
-      return null;
-    }
-
-    return $TreeCopyWith<$Res>(_value.left!, (value) {
-      return _then(_value.copyWith(left: value) as $Val);
-    });
+  return $TreeCopyWith<$Res>(_self.left!, (value) {
+    return _then(_self.copyWith(left: value));
+  });
+}/// Create a copy of Tree
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TreeCopyWith<$Res>? get right {
+    if (_self.right == null) {
+    return null;
   }
 
-  @override
-  @pragma('vm:prefer-inline')
-  $TreeCopyWith<$Res>? get right {
-    if (_value.right == null) {
-      return null;
-    }
+  return $TreeCopyWith<$Res>(_self.right!, (value) {
+    return _then(_self.copyWith(right: value));
+  });
+}
+}
 
-    return $TreeCopyWith<$Res>(_value.right!, (value) {
-      return _then(_value.copyWith(right: value) as $Val);
-    });
-  }
+
+/// Adds pattern-matching-related methods to [Tree].
+extension TreePatterns on Tree {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Tree value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Tree() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Tree value)  $default,){
+final _that = this;
+switch (_that) {
+case _Tree():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Tree value)?  $default,){
+final _that = this;
+switch (_that) {
+case _Tree() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Question? question,  Tree? left,  Tree? right)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Tree() when $default != null:
+return $default(_that.question,_that.left,_that.right);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Question? question,  Tree? left,  Tree? right)  $default,) {final _that = this;
+switch (_that) {
+case _Tree():
+return $default(_that.question,_that.left,_that.right);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Question? question,  Tree? left,  Tree? right)?  $default,) {final _that = this;
+switch (_that) {
+case _Tree() when $default != null:
+return $default(_that.question,_that.left,_that.right);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
-abstract class _$$_QTreeCopyWith<$Res> implements $TreeCopyWith<$Res> {
-  factory _$$_QTreeCopyWith(_$_QTree value, $Res Function(_$_QTree) then) =
-      __$$_QTreeCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({Question? question, Tree? left, Tree? right});
 
-  @override
-  $QuestionCopyWith<$Res>? get question;
-  @override
-  $TreeCopyWith<$Res>? get left;
-  @override
-  $TreeCopyWith<$Res>? get right;
+@JsonSerializable(explicitToJson: true)
+class _Tree implements Tree {
+  const _Tree({this.question, this.left, this.right});
+  factory _Tree.fromJson(Map<String, dynamic> json) => _$TreeFromJson(json);
+
+@override final  Question? question;
+@override final  Tree? left;
+@override final  Tree? right;
+
+/// Create a copy of Tree
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$TreeCopyWith<_Tree> get copyWith => __$TreeCopyWithImpl<_Tree>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$TreeToJson(this, );
 }
 
-/// @nodoc
-class __$$_QTreeCopyWithImpl<$Res> extends _$TreeCopyWithImpl<$Res, _$_QTree>
-    implements _$$_QTreeCopyWith<$Res> {
-  __$$_QTreeCopyWithImpl(_$_QTree _value, $Res Function(_$_QTree) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? question = freezed,
-    Object? left = freezed,
-    Object? right = freezed,
-  }) {
-    return _then(_$_QTree(
-      question: freezed == question
-          ? _value.question
-          : question // ignore: cast_nullable_to_non_nullable
-              as Question?,
-      left: freezed == left
-          ? _value.left
-          : left // ignore: cast_nullable_to_non_nullable
-              as Tree?,
-      right: freezed == right
-          ? _value.right
-          : right // ignore: cast_nullable_to_non_nullable
-              as Tree?,
-    ));
-  }
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Tree&&(identical(other.question, question) || other.question == question)&&(identical(other.left, left) || other.left == left)&&(identical(other.right, right) || other.right == right));
 }
 
-/// @nodoc
-@JsonSerializable()
-class _$_QTree implements _QTree {
-  const _$_QTree({this.question, this.left, this.right});
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,question,left,right);
+}
 
-  factory _$_QTree.fromJson(Map<String, dynamic> json) =>
-      _$$_QTreeFromJson(json);
-
-  @override
-  final Question? question;
-  @override
-  final Tree? left;
-  @override
-  final Tree? right;
-
-  @override
-  String toString() {
+@override
+String toString() {
     return 'Tree(question: $question, left: $left, right: $right)';
-  }
-
-  @override
-  bool operator ==(dynamic other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$_QTree &&
-            (identical(other.question, question) ||
-                other.question == question) &&
-            (identical(other.left, left) || other.left == left) &&
-            (identical(other.right, right) || other.right == right));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode => Object.hash(runtimeType, question, left, right);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$_QTreeCopyWith<_$_QTree> get copyWith =>
-      __$$_QTreeCopyWithImpl<_$_QTree>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$_QTreeToJson(
-      this,
-    );
-  }
 }
 
-abstract class _QTree implements Tree {
-  const factory _QTree(
-      {final Question? question,
-      final Tree? left,
-      final Tree? right}) = _$_QTree;
 
-  factory _QTree.fromJson(Map<String, dynamic> json) = _$_QTree.fromJson;
-
-  @override
-  Question? get question;
-  @override
-  Tree? get left;
-  @override
-  Tree? get right;
-  @override
-  @JsonKey(ignore: true)
-  _$$_QTreeCopyWith<_$_QTree> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$TreeCopyWith<$Res> implements $TreeCopyWith<$Res> {
+  factory _$TreeCopyWith(_Tree value, $Res Function(_Tree) _then) = __$TreeCopyWithImpl;
+@override @useResult
+$Res call({
+ Question? question, Tree? left, Tree? right
+});
+
+
+@override $QuestionCopyWith<$Res>? get question;@override $TreeCopyWith<$Res>? get left;@override $TreeCopyWith<$Res>? get right;
+
+}
+/// @nodoc
+class __$TreeCopyWithImpl<$Res>
+    implements _$TreeCopyWith<$Res> {
+  __$TreeCopyWithImpl(this._self, this._then);
+
+  final _Tree _self;
+  final $Res Function(_Tree) _then;
+
+/// Create a copy of Tree
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? question = freezed,Object? left = freezed,Object? right = freezed,}) {
+  return _then(_Tree(
+question: freezed == question ? _self.question : question // ignore: cast_nullable_to_non_nullable
+as Question?,left: freezed == left ? _self.left : left // ignore: cast_nullable_to_non_nullable
+as Tree?,right: freezed == right ? _self.right : right // ignore: cast_nullable_to_non_nullable
+as Tree?,
+  ));
+}
+
+/// Create a copy of Tree
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$QuestionCopyWith<$Res>? get question {
+    if (_self.question == null) {
+    return null;
+  }
+
+  return $QuestionCopyWith<$Res>(_self.question!, (value) {
+    return _then(_self.copyWith(question: value));
+  });
+}/// Create a copy of Tree
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TreeCopyWith<$Res>? get left {
+    if (_self.left == null) {
+    return null;
+  }
+
+  return $TreeCopyWith<$Res>(_self.left!, (value) {
+    return _then(_self.copyWith(left: value));
+  });
+}/// Create a copy of Tree
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TreeCopyWith<$Res>? get right {
+    if (_self.right == null) {
+    return null;
+  }
+
+  return $TreeCopyWith<$Res>(_self.right!, (value) {
+    return _then(_self.copyWith(right: value));
+  });
+}
+}
+
+// dart format on

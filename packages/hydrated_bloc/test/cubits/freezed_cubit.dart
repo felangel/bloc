@@ -17,23 +17,14 @@ class FreezedCubit extends HydratedCubit<Tree?> {
 }
 
 @freezed
-class Question with _$Question {
-  const factory Question({
-    int? id,
-    String? question,
-  }) = _Question;
-
+abstract class Question with _$Question {
+  const factory Question({int? id, String? question}) = _Question;
   factory Question.fromJson(Map<String, dynamic> json) =>
       _$QuestionFromJson(json);
 }
 
 @freezed
-class Tree with _$Tree {
-  const factory Tree({
-    Question? question,
-    Tree? left,
-    Tree? right,
-  }) = _QTree;
-
+abstract class Tree with _$Tree {
+  const factory Tree({Question? question, Tree? left, Tree? right}) = _Tree;
   factory Tree.fromJson(Map<String, dynamic> json) => _$TreeFromJson(json);
 }

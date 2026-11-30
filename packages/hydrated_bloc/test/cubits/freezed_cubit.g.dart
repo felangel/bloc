@@ -8,31 +8,30 @@ part of 'freezed_cubit.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$_Question _$$_QuestionFromJson(Map<String, dynamic> json) => _$_Question(
-      id: json['id'] as int?,
-      question: json['question'] as String?,
-    );
+_Question _$QuestionFromJson(Map<String, dynamic> json) => _Question(
+  id: (json['id'] as num?)?.toInt(),
+  question: json['question'] as String?,
+);
 
-Map<String, dynamic> _$$_QuestionToJson(_$_Question instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'question': instance.question,
-    };
+Map<String, dynamic> _$QuestionToJson(_Question instance) => <String, dynamic>{
+  'id': instance.id,
+  'question': instance.question,
+};
 
-_$_QTree _$$_QTreeFromJson(Map<String, dynamic> json) => _$_QTree(
-      question: json['question'] == null
-          ? null
-          : Question.fromJson(json['question'] as Map<String, dynamic>),
-      left: json['left'] == null
-          ? null
-          : Tree.fromJson(json['left'] as Map<String, dynamic>),
-      right: json['right'] == null
-          ? null
-          : Tree.fromJson(json['right'] as Map<String, dynamic>),
-    );
+_Tree _$TreeFromJson(Map<String, dynamic> json) => _Tree(
+  question: json['question'] == null
+      ? null
+      : Question.fromJson(json['question'] as Map<String, dynamic>),
+  left: json['left'] == null
+      ? null
+      : Tree.fromJson(json['left'] as Map<String, dynamic>),
+  right: json['right'] == null
+      ? null
+      : Tree.fromJson(json['right'] as Map<String, dynamic>),
+);
 
-Map<String, dynamic> _$$_QTreeToJson(_$_QTree instance) => <String, dynamic>{
-      'question': instance.question,
-      'left': instance.left,
-      'right': instance.right,
-    };
+Map<String, dynamic> _$TreeToJson(_Tree instance) => <String, dynamic>{
+  'question': instance.question?.toJson(),
+  'left': instance.left?.toJson(),
+  'right': instance.right?.toJson(),
+};
