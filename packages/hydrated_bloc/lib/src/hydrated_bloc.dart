@@ -19,10 +19,11 @@ enum HydrationErrorBehavior {
 }
 
 /// Signature of the `onError` callback during `hydrate`.
-typedef OnHydrationError = HydrationErrorBehavior Function(
-  Object error,
-  StackTrace stackTrace,
-);
+typedef OnHydrationError =
+    HydrationErrorBehavior Function(
+      Object error,
+      StackTrace stackTrace,
+    );
 
 /// The default hydration `onError` implementation.
 /// Returns [HydrationErrorBehavior.overwrite].
@@ -480,9 +481,9 @@ enum _Outcome { atomic, complex }
 class _Traversed {
   _Traversed._({required this.outcome, required this.value});
   _Traversed.atomic(dynamic value)
-      : this._(outcome: _Outcome.atomic, value: value);
+    : this._(outcome: _Outcome.atomic, value: value);
   _Traversed.complex(dynamic value)
-      : this._(outcome: _Outcome.complex, value: value);
+    : this._(outcome: _Outcome.complex, value: value);
   final _Outcome outcome;
   final dynamic value;
 }
