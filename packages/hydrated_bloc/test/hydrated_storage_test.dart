@@ -80,7 +80,7 @@ void main() {
             ).whenComplete(completer.complete);
             return completer.future;
           },
-          (Object _, StackTrace __) {},
+          (Object _, StackTrace _) {},
         );
         expect(HiveImpl().homePath, isNull);
         storage = await HydratedStorage.build(

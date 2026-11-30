@@ -240,7 +240,7 @@ void main() {
             when<dynamic>(() => storage.read(any())).thenReturn('{');
             MyCallbackHydratedBloc().add(Increment());
           },
-          (_, __) {
+          (_, _) {
             verify<dynamic>(
               () => storage.read('MyCallbackHydratedBloc'),
             ).called(1);
@@ -260,7 +260,7 @@ void main() {
             ).add(Increment());
             expect(fromJsonCalls, isEmpty);
           },
-          (_, __) {
+          (_, _) {
             expect(fromJsonCalls, isEmpty);
           },
         ),
@@ -430,7 +430,7 @@ void main() {
             bloc.add(Object);
             await bloc.close();
           },
-          (_, __) {},
+          (_, _) {},
         );
       });
 
@@ -447,7 +447,7 @@ void main() {
               },
             );
           },
-          (_, __) {
+          (_, _) {
             expect(lastStackTrace, isNotNull);
             expect(
               lastError.toString().startsWith(
@@ -466,7 +466,7 @@ void main() {
             when<dynamic>(() => storage.read(any())).thenReturn('invalid json');
             bloc = MyErrorThrowingBloc(superOnError: false);
           },
-          (_, __) {
+          (_, _) {
             expect(bloc?.state, 0);
           },
         );
@@ -517,7 +517,7 @@ void main() {
             );
             expect(lastStackTrace, isNotNull);
           },
-          (_, __) {},
+          (_, _) {},
         );
       });
     });

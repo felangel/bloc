@@ -43,12 +43,8 @@ class MyCallbackHydratedCubit extends HydratedCubit<int> {
 }
 
 class MyHydratedCubit extends HydratedCubit<int> {
-  MyHydratedCubit([
-    this._id,
-    // ignore: avoid_positional_boolean_parameters
-    this._callSuper = true,
-    this._storagePrefix,
-  ]) : super(0);
+  MyHydratedCubit([this._id, this._callSuper = true, this._storagePrefix])
+    : super(0);
 
   final String? _id;
   final bool _callSuper;
@@ -224,7 +220,7 @@ void main() {
           when<dynamic>(() => storage.read(any())).thenReturn('{');
           MyCallbackHydratedCubit(onFromJsonCalled: fromJsonCalls.add);
         },
-        (_, __) {
+        (_, _) {
           expect(fromJsonCalls, isEmpty);
         },
       );
@@ -233,10 +229,7 @@ void main() {
     group('SingleHydratedCubit', () {
       test('should throw StorageNotFound when storage is null', () {
         HydratedBloc.storage = null;
-        expect(
-          () => MyHydratedCubit(),
-          throwsA(isA<StorageNotFound>()),
-        );
+        expect(MyHydratedCubit.new, throwsA(isA<StorageNotFound>()));
       });
 
       test('StorageNotFound overrides toString', () {
