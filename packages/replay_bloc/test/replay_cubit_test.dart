@@ -148,6 +148,38 @@ void main() {
         expect(states, const <int>[1, 2, 1]);
       });
 
+      test('loses history outside of a lowered limit', () async {
+        final states = <int>[];
+        final cubit = CounterCubit();
+        final subscription = cubit.stream.listen(states.add);
+        cubit
+          ..increment()
+          ..increment()
+          ..limit = 1
+          ..undo()
+          ..undo();
+        await cubit.close();
+        await subscription.cancel();
+        expect(states, const <int>[1, 2, 1]);
+      });
+
+      test('trims history to a lowered limit on redo', () async {
+        final states = <int>[];
+        final cubit = CounterCubit();
+        final subscription = cubit.stream.listen(states.add);
+        cubit
+          ..increment()
+          ..increment()
+          ..undo()
+          ..limit = 1
+          ..redo()
+          ..undo()
+          ..undo();
+        await cubit.close();
+        await subscription.cancel();
+        expect(states, const <int>[1, 2, 1, 2, 1]);
+      });
+
       test('reverts to initial state', () async {
         final states = <int>[];
         final cubit = CounterCubit();
