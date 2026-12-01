@@ -1,3 +1,13 @@
+# 0.3.1
+
+- fix: trim history if needed when `limit` is changed ([#4902](https://github.com/felangel/bloc/pull/4902))
+- fix: report lifecycle updates to the observer the bloc was created with ([#4962](https://github.com/felangel/bloc/pull/4962))
+- fix: skip recording states that are not emitted ([#4954](https://github.com/felangel/bloc/pull/4954))
+- refactor: various dependency updates
+- chore: update copyright year
+- chore: update build status badge
+- chore: update sponsors
+
 # 0.3.0
 
 - refactor: upgrade to `bloc ^9.0.0` ([#4137](https://github.com/felangel/bloc/pull/4137))
