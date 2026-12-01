@@ -12,11 +12,9 @@ class _ChangeStack<T> {
   final _Predicate<T> _shouldReplay;
 
   int? _limit;
-
   int? get limit => _limit;
-
-  set limit(int? limit) {
-    _limit = limit;
+  set limit(int? value) {
+    _limit = value;
     _trimHistory();
   }
 
@@ -31,33 +29,42 @@ class _ChangeStack<T> {
     _trimHistory();
   }
 
-  void _trimHistory() {
-    final limit = _limit;
-    if (limit == null || limit < 0) return;
-    while (_history.length > limit) {
-      _history.removeFirst();
-    }
-  }
-
   void clear() {
     _history.clear();
     _redos.clear();
   }
 
   void redo() {
-    if (canRedo) {
-      final change = _redos.removeFirst();
+    if (!canRedo) return;
+
+    _Change<T> change;
+    do {
+      change = _redos.removeFirst();
       _history.addLast(change);
-      _trimHistory();
-      return _shouldReplay(change._newValue) ? change.execute() : redo();
-    }
+    } while (!_shouldReplay(change._newValue));
+
+    _trimHistory();
+    change.execute();
   }
 
   void undo() {
-    if (canUndo) {
-      final change = _history.removeLast();
+    if (!canUndo) return;
+
+    _Change<T> change;
+    do {
+      change = _history.removeLast();
       _redos.addFirst(change);
-      return _shouldReplay(change._oldValue) ? change.undo() : undo();
+    } while (!_shouldReplay(change._oldValue));
+
+    change.undo();
+  }
+
+  void _trimHistory() {
+    final limit = this.limit;
+    if (limit == null || limit < 0) return;
+
+    while (_history.length > limit) {
+      _history.removeFirst();
     }
   }
 }
