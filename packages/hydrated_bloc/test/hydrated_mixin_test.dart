@@ -47,7 +47,7 @@ void main() {
 
           cubit.hydrate(
             storage: storage,
-            onError: (_, __) {
+            onError: (_, _) {
               onErrorCallCount++;
               return HydrationErrorBehavior.overwrite;
             },
@@ -61,7 +61,7 @@ void main() {
             when(() => storage.read('MyCubit')).thenReturn({'value': '42'});
             cubit.hydrate(
               storage: storage,
-              onError: (_, __) => HydrationErrorBehavior.overwrite,
+              onError: (_, _) => HydrationErrorBehavior.overwrite,
             );
             expect(cubit.state, 0);
             verify(() => storage.write('MyCubit', {'value': 0})).called(1);
@@ -73,7 +73,7 @@ void main() {
 
             cubit.hydrate(
               storage: storage,
-              onError: (_, __) {
+              onError: (_, _) {
                 cubit.emit(-1);
                 return HydrationErrorBehavior.overwrite;
               },
@@ -89,7 +89,7 @@ void main() {
             when(() => storage.read('MyCubit')).thenReturn({'value': '42'});
             cubit.hydrate(
               storage: storage,
-              onError: (_, __) => HydrationErrorBehavior.retain,
+              onError: (_, _) => HydrationErrorBehavior.retain,
             );
             expect(cubit.state, 0);
             verifyNever(() => storage.write(any(), any<dynamic>()));
@@ -101,7 +101,7 @@ void main() {
 
             cubit.hydrate(
               storage: storage,
-              onError: (_, __) {
+              onError: (_, _) {
                 cubit.emit(-1);
                 return HydrationErrorBehavior.retain;
               },
@@ -118,7 +118,7 @@ void main() {
             cubit
               ..hydrate(
                 storage: storage,
-                onError: (_, __) {
+                onError: (_, _) {
                   cubit.emit(-1);
                   return HydrationErrorBehavior.retain;
                 },
@@ -132,7 +132,7 @@ void main() {
             cubit = MyCubit()
               ..hydrate(
                 storage: storage,
-                onError: (_, __) => HydrationErrorBehavior.retain,
+                onError: (_, _) => HydrationErrorBehavior.retain,
               );
 
             expect(cubit.state, 42);
