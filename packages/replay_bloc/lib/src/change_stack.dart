@@ -3,14 +3,20 @@ part of 'replay_cubit.dart';
 typedef _Predicate<T> = bool Function(T);
 
 class _ChangeStack<T> {
-  _ChangeStack({required _Predicate<T> shouldReplay, this.limit})
-      : _shouldReplay = shouldReplay;
+  _ChangeStack({required _Predicate<T> shouldReplay, int? limit})
+      : _shouldReplay = shouldReplay,
+        _limit = limit;
 
   final Queue<_Change<T>> _history = ListQueue();
   final Queue<_Change<T>> _redos = ListQueue();
   final _Predicate<T> _shouldReplay;
 
-  int? limit;
+  int? _limit;
+  int? get limit => _limit;
+  set limit(int? value) {
+    _limit = value;
+    _trimHistory();
+  }
 
   bool get canRedo => _redos.any((c) => _shouldReplay(c._newValue));
   bool get canUndo => _history.any((c) => _shouldReplay(c._oldValue));
@@ -20,10 +26,7 @@ class _ChangeStack<T> {
 
     _history.addLast(change);
     _redos.clear();
-
-    if (limit != null && _history.length > limit!) {
-      if (limit! > 0) _history.removeFirst();
-    }
+    _trimHistory();
   }
 
   void clear() {
@@ -32,18 +35,36 @@ class _ChangeStack<T> {
   }
 
   void redo() {
-    if (canRedo) {
-      final change = _redos.removeFirst();
+    if (!canRedo) return;
+
+    _Change<T> change;
+    do {
+      change = _redos.removeFirst();
       _history.addLast(change);
-      return _shouldReplay(change._newValue) ? change.execute() : redo();
-    }
+    } while (!_shouldReplay(change._newValue));
+
+    _trimHistory();
+    change.execute();
   }
 
   void undo() {
-    if (canUndo) {
-      final change = _history.removeLast();
+    if (!canUndo) return;
+
+    _Change<T> change;
+    do {
+      change = _history.removeLast();
       _redos.addFirst(change);
-      return _shouldReplay(change._oldValue) ? change.undo() : undo();
+    } while (!_shouldReplay(change._oldValue));
+
+    change.undo();
+  }
+
+  void _trimHistory() {
+    final limit = this.limit;
+    if (limit == null || limit < 0) return;
+
+    while (_history.length > limit) {
+      _history.removeFirst();
     }
   }
 }
