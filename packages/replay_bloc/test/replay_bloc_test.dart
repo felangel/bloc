@@ -565,41 +565,46 @@ void main() {
     });
 
     group('Bloc.observer', () {
-      late BlocObserver previousObserver;
+      test('uses the observer set at creation time', () async {
+        final previous = Bloc.observer;
+        addTearDown(() => Bloc.observer = previous);
 
-      setUp(() => previousObserver = Bloc.observer);
+        final factories = {
+          'ReplayBloc': () => CounterBloc(),
+          'ReplayBlocMixin': () => CounterBlocMixin(),
+        };
 
-      tearDown(() => Bloc.observer = previousObserver);
+        for (final entry in factories.entries) {
+          final name = entry.key;
+          final create = entry.value;
 
-      Future<void> expectCreationObserver(
-        Bloc<CounterEvent, int> Function() create,
-      ) async {
-        final created = _RecordingObserver();
-        final replaced = _RecordingObserver();
-        Bloc.observer = created;
-        final bloc = create();
-        Bloc.observer = replaced;
-        bloc.add(Increment());
-        await Future<void>.delayed(Duration.zero);
-        (bloc as ReplayBlocMixin<CounterEvent, int>).undo();
-        await bloc.close();
-        expect(created.events, [
-          isA<Increment>(),
-          isA<ReplayEvent>().having((e) => '$e', 'toString', 'Undo'),
-        ]);
-        expect(created.transitions, 2);
-        expect(created.changes, 2);
-        expect(replaced.events, isEmpty);
-        expect(replaced.transitions, 0);
-        expect(replaced.changes, 0);
-      }
+          final created = _RecordingObserver();
+          final replaced = _RecordingObserver();
 
-      test('uses the observer set when the ReplayBloc was created', () {
-        return expectCreationObserver(() => CounterBloc());
-      });
+          Bloc.observer = created;
+          final bloc = create();
+          Bloc.observer = replaced;
 
-      test('uses the observer set when the ReplayBlocMixin was created', () {
-        return expectCreationObserver(() => CounterBlocMixin());
+          bloc.add(Increment());
+          await Future<void>.delayed(Duration.zero);
+          bloc.undo();
+          await bloc.close();
+
+          expect(
+            created.events,
+            [
+              isA<Increment>(),
+              isA<ReplayEvent>().having((e) => '$e', 'toString', 'Undo'),
+            ],
+            reason: name,
+          );
+          expect(created.transitions, equals(2));
+          expect(created.changes, equals(2));
+
+          expect(replaced.events, isEmpty);
+          expect(replaced.transitions, equals(0));
+          expect(replaced.changes, equals(0));
+        }
       });
     });
   });
