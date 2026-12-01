@@ -266,7 +266,7 @@ testWidgets('...', (tester) async {
 
 ## Dart Versions
 
-- Dart 2: >= 2.14
+- Dart 3: >= 3.8.0
 
 ## Maintainers
 
