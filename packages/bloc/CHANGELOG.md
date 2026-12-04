@@ -1,3 +1,7 @@
+# Unreleased
+
+- Require Dart 3.0 or later.
+
 # 9.2.2
 
 - refactor: various dependency updates ([#4938](https://github.com/felangel/bloc/pull/4938))

@@ -1,3 +1,7 @@
+# Unreleased
+
+- Require Dart 3.0 or later.
+
 # 10.0.0-dev.6
 
 - refactor: minor cleanup and dependency adjustments
