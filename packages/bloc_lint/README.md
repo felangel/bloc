@@ -108,7 +108,7 @@ For more information, check out the [official documentation](https://bloclibrary
 
 ## Dart Versions
 
-- Dart 3: >= 3.7.0
+- Dart 3: >= 3.14.0
 
 ## Maintainers
 
