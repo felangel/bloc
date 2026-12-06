@@ -3,29 +3,29 @@ import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'package:stream_transform/stream_transform.dart';
 
-abstract class RestartableStreamEvent {}
+abstract class RestartableStreamEvent;
 
-class ForEach extends RestartableStreamEvent {}
+class ForEach extends RestartableStreamEvent;
 
-class ForEachOnError extends RestartableStreamEvent {}
+class ForEachOnError extends RestartableStreamEvent;
 
-class ForEachTryCatch extends RestartableStreamEvent {}
+class ForEachTryCatch extends RestartableStreamEvent;
 
-class ForEachCatchError extends RestartableStreamEvent {}
+class ForEachCatchError extends RestartableStreamEvent;
 
-class UnawaitedForEach extends RestartableStreamEvent {}
+class UnawaitedForEach extends RestartableStreamEvent;
 
-class OnEach extends RestartableStreamEvent {}
+class OnEach extends RestartableStreamEvent;
 
-class OnEachOnError extends RestartableStreamEvent {}
+class OnEachOnError extends RestartableStreamEvent;
 
-class OnEachTryCatch extends RestartableStreamEvent {}
+class OnEachTryCatch extends RestartableStreamEvent;
 
-class OnEachTryCatchAbort extends RestartableStreamEvent {}
+class OnEachTryCatchAbort extends RestartableStreamEvent;
 
-class OnEachCatchError extends RestartableStreamEvent {}
+class OnEachCatchError extends RestartableStreamEvent;
 
-class UnawaitedOnEach extends RestartableStreamEvent {}
+class UnawaitedOnEach extends RestartableStreamEvent;
 
 const _delay = Duration(milliseconds: 100);
 
@@ -47,9 +47,9 @@ class RestartableStreamBloc extends Bloc<RestartableStreamEvent, int> {
           await emit.forEach<int>(
             stream,
             onData: (i) => i,
-            onError: (_, __) => -1,
+            onError: (_, _) => -1,
           );
-        } catch (_) {
+        } on Exception catch (_) {
           emit(-1);
         }
       },
@@ -63,7 +63,7 @@ class RestartableStreamBloc extends Bloc<RestartableStreamEvent, int> {
             stream,
             onData: (i) => i,
           );
-        } catch (_) {
+        } on Exception catch (_) {
           emit(-1);
         }
       },
@@ -105,7 +105,7 @@ class RestartableStreamBloc extends Bloc<RestartableStreamEvent, int> {
         await emit.onEach<int>(
           stream,
           onData: (i) => Future<void>.delayed(_delay, () => emit(i)),
-          onError: (_, __) => emit(-1),
+          onError: (_, _) => emit(-1),
         );
       },
       transformer: (events, mapper) => events.switchMap(mapper),
@@ -118,7 +118,7 @@ class RestartableStreamBloc extends Bloc<RestartableStreamEvent, int> {
             stream,
             onData: (i) => Future<void>.delayed(_delay, () => emit(i)),
           );
-        } catch (_) {
+        } on Exception catch (_) {
           emit(-1);
         }
       },
@@ -135,7 +135,7 @@ class RestartableStreamBloc extends Bloc<RestartableStreamEvent, int> {
               emit(i);
             }),
           );
-        } catch (_) {
+        } on Exception catch (_) {
           emit(-1);
         }
       },
