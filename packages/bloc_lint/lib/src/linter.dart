@@ -56,11 +56,10 @@ class Linter {
   }
 
   Map<String, List<Diagnostic>> _analyzeDirectory(Directory directory) {
-    final files =
-        directory
-            .listSync(recursive: true)
-            .where((e) => e.isLintableDartFile)
-            .cast<File>();
+    final files = directory
+        .listSync(recursive: true)
+        .where((e) => e.isLintableDartFile)
+        .cast<File>();
 
     return files
         .map(_analyzeFile)
@@ -170,8 +169,7 @@ extension on Uri {
 /// {@endtemplate}
 class LintContext {
   /// {@macro lint_context}
-  LintContext._({required LintRule rule, required this.document})
-    : _rule = rule;
+  LintContext._({required this._rule, required this.document});
 
   final LintRule _rule;
 

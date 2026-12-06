@@ -1,6 +1,7 @@
 name: bloc_lint
 description: Official lint rules for development when using the bloc state management library.
 version: 0.4.4
+resolution: workspace
 repository: https://github.com/felangel/bloc/tree/master/packages/bloc_lint
 issue_tracker: https://github.com/felangel/bloc/issues
 homepage: https://github.com/felangel/bloc
@@ -9,14 +10,14 @@ topics: [bloc, state-management, lint]
 funding: [https://github.com/sponsors/felangel]
 
 environment:
-  sdk: ">=3.7.0 <4.0.0"
+  sdk: ">=3.14.0 <4.0.0"
 
 dependencies:
   _fe_analyzer_shared: ">=100.0.0 <=111.0.0"
   checked_yaml: ^2.0.0
   collection: ^1.0.0
   glob: ^2.0.0
-  json_annotation: ^4.9.0
+  json_annotation: ^4.12.0
   path: ^1.0.0
   pubspec_lock_parse: ^2.0.0
 

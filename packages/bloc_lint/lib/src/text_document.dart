@@ -14,9 +14,7 @@ const carriageReturn = 13;
 /// {@endtemplate}
 class TextDocument {
   /// {@macro text_document}
-  TextDocument({required Uri uri, required String content})
-    : _uri = uri,
-      _content = content;
+  TextDocument({required this._uri, required this._content});
 
   static final _ignoreForFileRegExp = RegExp(
     r'^\s*//\s*ignore_for_file:(.*?)$',
@@ -120,10 +118,9 @@ class TextDocument {
       return lineOffset;
     }
 
-    final nextLineOffset =
-        (position.line + 1 < lineOffsets.length)
-            ? lineOffsets[position.line + 1]
-            : _content.length;
+    final nextLineOffset = (position.line + 1 < lineOffsets.length)
+        ? lineOffsets[position.line + 1]
+        : _content.length;
     final offset = min(lineOffset + position.character, nextLineOffset);
 
     return _ensureBeforeEndOfLine(offset: offset, lineOffset: lineOffset);
