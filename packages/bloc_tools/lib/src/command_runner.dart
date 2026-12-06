@@ -107,6 +107,6 @@ class BlocToolsCommandRunner extends CommandRunner<int> {
           progress.complete('Updated to $latestVersion');
         }
       }
-    } catch (_) {}
+    } on Exception catch (_) {}
   }
 }

@@ -1,5 +1,3 @@
-// ignore_for_file: avoid_private_typedef_functions
-
 import 'dart:async';
 
 import 'package:bloc_lint/bloc_lint.dart';
@@ -11,26 +9,30 @@ import 'package:mocktail/mocktail.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
-class _MockLinter extends Mock implements Linter {}
+class _MockLinter extends Mock implements Linter;
 
-class _MockConnection extends Mock implements Connection {}
+class _MockConnection extends Mock implements Connection;
 
 class _FakePublishDiagnosticsParams extends Fake
-    implements PublishDiagnosticsParams {}
+    implements PublishDiagnosticsParams;
 
-typedef _OnInitializeHandler =
-    Future<InitializeResult> Function(InitializeParams);
+typedef _OnInitializeHandler = Future<InitializeResult> Function(
+  InitializeParams,
+);
 
 typedef _OnInitializedHandler = Future<dynamic> Function(InitializedParams);
 
-typedef _OnDidOpenTextDocumentHandler =
-    Future<dynamic> Function(DidOpenTextDocumentParams);
+typedef _OnDidOpenTextDocumentHandler = Future<dynamic> Function(
+  DidOpenTextDocumentParams,
+);
 
-typedef _OnDidChangeTextDocumentHandler =
-    Future<dynamic> Function(DidChangeTextDocumentParams);
+typedef _OnDidChangeTextDocumentHandler = Future<dynamic> Function(
+  DidChangeTextDocumentParams,
+);
 
-typedef _OnDidSaveTextDocumentHandler =
-    Future<dynamic> Function(DidSaveTextDocumentParams);
+typedef _OnDidSaveTextDocumentHandler = Future<dynamic> Function(
+  DidSaveTextDocumentParams,
+);
 
 void main() {
   group(LanguageServer, () {

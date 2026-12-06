@@ -5,7 +5,7 @@ import 'package:mason/mason.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:test/test.dart';
 
-class _MockLanguageServer extends Mock implements LanguageServer {}
+class _MockLanguageServer extends Mock implements LanguageServer;
 
 void main() {
   group('bloc language-server', () {
