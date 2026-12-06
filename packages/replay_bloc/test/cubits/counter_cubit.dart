@@ -1,9 +1,7 @@
 import 'package:replay_bloc/replay_bloc.dart';
 
 class CounterCubit extends ReplayCubit<int> {
-  CounterCubit({int? limit, bool Function(int)? shouldReplayCallback})
-      : _shouldReplayCallback = shouldReplayCallback,
-        super(0, limit: limit);
+  CounterCubit({super.limit, this._shouldReplayCallback}) : super(0);
 
   final bool Function(int)? _shouldReplayCallback;
 
