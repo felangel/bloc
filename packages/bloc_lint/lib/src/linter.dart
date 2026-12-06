@@ -170,8 +170,7 @@ extension on Uri {
 /// {@endtemplate}
 class LintContext {
   /// {@macro lint_context}
-  LintContext._({required LintRule rule, required this.document})
-    : _rule = rule;
+  LintContext._({required this._rule, required this.document});
 
   final LintRule _rule;
 
