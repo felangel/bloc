@@ -3,14 +3,14 @@ import 'package:meta/meta.dart';
 import 'package:test/test.dart';
 
 @immutable
-abstract class TransitionEvent {}
+abstract class TransitionEvent;
 
 @immutable
-abstract class TransitionState {}
+abstract class TransitionState;
 
-class SimpleTransitionEvent extends TransitionEvent {}
+class SimpleTransitionEvent extends TransitionEvent;
 
-class SimpleTransitionState extends TransitionState {}
+class SimpleTransitionState extends TransitionState;
 
 class CounterEvent extends TransitionEvent {
   CounterEvent(this.eventData);
@@ -143,7 +143,7 @@ void main() {
             event: SimpleTransitionEvent(),
             nextState: SimpleTransitionState(),
           );
-        } catch (_) {
+        } on Exception catch (_) {
           fail(
             'should not throw error when initialized '
             'with all required parameters',

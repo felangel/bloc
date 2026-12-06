@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import 'package:test/test.dart';
 
 @immutable
-abstract class CounterEvent {}
+abstract class CounterEvent;
 
 class Increment extends CounterEvent {
   @override

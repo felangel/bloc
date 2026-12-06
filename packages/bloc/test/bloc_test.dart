@@ -9,9 +9,9 @@ import 'blocs/blocs.dart';
 
 Future<void> tick() => Future<void>.delayed(Duration.zero);
 
-class MockBlocObserver extends Mock implements BlocObserver {}
+class MockBlocObserver extends Mock implements BlocObserver;
 
-class FakeBlocBase<S> extends Fake implements BlocBase<S> {}
+class FakeBlocBase<S> extends Fake implements BlocBase<S>;
 
 void main() {
   group('Bloc Tests', () {
@@ -1423,7 +1423,7 @@ void main() {
           () {
             OnExceptionBloc(
               exception: expectedError,
-              onErrorCallback: (Object _, StackTrace __) {},
+              onErrorCallback: (Object _, StackTrace _) {},
             ).addError(expectedError, StackTrace.current);
           },
           (Object error, StackTrace stackTrace) {
@@ -1543,7 +1543,7 @@ void main() {
               ..add(CounterEvent.decrement)
               ..close();
           },
-          (Object _, StackTrace __) {},
+          (Object _, StackTrace _) {},
         );
       });
 
@@ -1574,7 +1574,7 @@ void main() {
               ..add(CounterEvent.increment)
               ..close();
           },
-          (Object _, StackTrace __) {},
+          (Object _, StackTrace _) {},
         );
       });
 
@@ -1606,7 +1606,7 @@ void main() {
               ..add(CounterEvent.increment)
               ..close();
           },
-          (Object _, StackTrace __) {},
+          (Object _, StackTrace _) {},
         );
       });
     });

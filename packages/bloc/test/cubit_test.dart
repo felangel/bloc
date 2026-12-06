@@ -6,11 +6,11 @@ import 'package:test/test.dart';
 
 import 'cubits/cubits.dart';
 
-class MockBlocObserver extends Mock implements BlocObserver {}
+class MockBlocObserver extends Mock implements BlocObserver;
 
-class FakeBlocBase<S> extends Fake implements BlocBase<S> {}
+class FakeBlocBase<S> extends Fake implements BlocBase<S>;
 
-class FakeChange<S> extends Fake implements Change<S> {}
+class FakeChange<S> extends Fake implements Change<S>;
 
 void main() {
   group('Cubit', () {
@@ -53,7 +53,6 @@ void main() {
             errors.add(error);
             stackTraces.add(stackTrace);
           },
-          // ignore: invalid_use_of_protected_member
         )..addError(expectedError, expectedStackTrace);
 
         expect(errors.length, equals(1));
