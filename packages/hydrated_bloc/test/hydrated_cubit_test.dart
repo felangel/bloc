@@ -6,7 +6,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:test/test.dart';
 import 'package:uuid/uuid.dart';
 
-class MockStorage extends Mock implements Storage {}
+class MockStorage extends Mock implements Storage;
 
 class MyUuidHydratedCubit extends HydratedCubit<String> {
   MyUuidHydratedCubit() : super(const Uuid().v4());
@@ -19,9 +19,7 @@ class MyUuidHydratedCubit extends HydratedCubit<String> {
 }
 
 class MyCallbackHydratedCubit extends HydratedCubit<int> {
-  MyCallbackHydratedCubit({void Function(dynamic)? onFromJsonCalled})
-    : _onFromJsonCalled = onFromJsonCalled,
-      super(0);
+  MyCallbackHydratedCubit({this._onFromJsonCalled}) : super(0);
 
   final void Function(dynamic)? _onFromJsonCalled;
 

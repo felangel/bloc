@@ -1,8 +1,8 @@
+// ignore_for_file: prefer_file_naming_conventions, public_member_api_docs
 import 'package:flutter/foundation.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 
 void main() async {

@@ -16,3 +16,4 @@ workspace:
   - packages/bloc_test
   - packages/bloc_tools
   - packages/flutter_bloc
+  - packages/hydrated_bloc
