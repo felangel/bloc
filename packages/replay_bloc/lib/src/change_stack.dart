@@ -3,9 +3,7 @@ part of 'replay_cubit.dart';
 typedef _Predicate<T> = bool Function(T);
 
 class _ChangeStack<T> {
-  _ChangeStack({required _Predicate<T> shouldReplay, int? limit})
-      : _shouldReplay = shouldReplay,
-        _limit = limit;
+  _ChangeStack({required this._shouldReplay, this._limit});
 
   final Queue<_Change<T>> _history = ListQueue();
   final Queue<_Change<T>> _redos = ListQueue();

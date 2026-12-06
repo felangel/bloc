@@ -17,3 +17,4 @@ workspace:
   - packages/bloc_tools
   - packages/flutter_bloc
   - packages/hydrated_bloc
+  - packages/replay_bloc
