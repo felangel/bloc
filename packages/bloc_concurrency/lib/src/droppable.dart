@@ -56,6 +56,7 @@ class _ExhaustMapStreamTransformer<T> extends StreamTransformerBase<T, T> {
               onError: controller.addError,
               onDone: onMappedSubscriptionDone,
             );
+            // ignore: avoid_catches_without_on_clauses
           } catch (error, stackTrace) {
             controller.addError(error, stackTrace);
           }
@@ -63,6 +64,7 @@ class _ExhaustMapStreamTransformer<T> extends StreamTransformerBase<T, T> {
         onError: controller.addError,
         onDone: onSubscriptionDone,
       );
+      // ignore: avoid_catches_without_on_clauses
     } catch (error, stackTrace) {
       controller
         ..addError(error, stackTrace)
