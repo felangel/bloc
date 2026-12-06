@@ -19,8 +19,10 @@ enum HydrationErrorBehavior {
 }
 
 /// Signature of the `onError` callback during `hydrate`.
-typedef OnHydrationError =
-    HydrationErrorBehavior Function(Object error, StackTrace stackTrace);
+typedef OnHydrationError = HydrationErrorBehavior Function(
+  Object error,
+  StackTrace stackTrace,
+);
 
 /// The default hydration `onError` implementation.
 /// Returns [HydrationErrorBehavior.overwrite].
@@ -60,7 +62,7 @@ abstract class HydratedBloc<Event, State> extends Bloc<Event, State>
     with HydratedMixin {
   /// {@macro hydrated_bloc}
   HydratedBloc(
-    super.initialState, {
+    super._state, {
     Storage? storage,
     OnHydrationError onHydrationError = defaultOnHydrationError,
   }) {
@@ -106,7 +108,7 @@ abstract class HydratedCubit<State> extends Cubit<State>
     with HydratedMixin<State> {
   /// {@macro hydrated_cubit}
   HydratedCubit(
-    super.initialState, {
+    super._state, {
     Storage? storage,
     OnHydrationError onHydrationError = defaultOnHydrationError,
   }) {
@@ -183,6 +185,7 @@ mixin HydratedMixin<State> on BlocBase<State> {
       final stateJson = __storage.read(storageToken) as Map<dynamic, dynamic>?;
       _state = stateJson != null ? _fromJson(stateJson) : super.state;
       _errorBehavior = null;
+      // ignore: avoid_catches_without_on_clauses
     } catch (error, stackTrace) {
       this.onError(error, stackTrace);
       _state = super.state;

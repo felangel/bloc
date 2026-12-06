@@ -8,7 +8,7 @@ import 'package:uuid/uuid.dart';
 
 void unawaited(Future<void>? _) {}
 
-class MockStorage extends Mock implements Storage {}
+class MockStorage extends Mock implements Storage;
 
 class MyUuidHydratedBloc extends HydratedBloc<String, String?> {
   MyUuidHydratedBloc() : super(const Uuid().v4());
@@ -21,7 +21,7 @@ class MyUuidHydratedBloc extends HydratedBloc<String, String?> {
     try {
       // ignore: avoid_dynamic_calls
       return json['value'] as String;
-    } catch (_) {
+    } on Exception catch (_) {
       return null;
     }
   }
@@ -39,14 +39,12 @@ class MyHydratedBlocWithCustomStorage extends HydratedBloc<int, int> {
   int? fromJson(Map<String, dynamic> json) => json['value'] as int?;
 }
 
-abstract class CounterEvent {}
+abstract class CounterEvent;
 
-class Increment extends CounterEvent {}
+class Increment extends CounterEvent;
 
 class MyCallbackHydratedBloc extends HydratedBloc<CounterEvent, int> {
-  MyCallbackHydratedBloc({void Function(dynamic)? onFromJsonCalled})
-    : _onFromJsonCalled = onFromJsonCalled,
-      super(0) {
+  MyCallbackHydratedBloc({this._onFromJsonCalled}) : super(0) {
     on<Increment>((event, emit) => emit(state + 1));
   }
 
@@ -102,12 +100,8 @@ class MyMultiHydratedBloc extends HydratedBloc<int, int> {
 }
 
 class MyErrorThrowingBloc extends HydratedBloc<Object, int> {
-  MyErrorThrowingBloc({
-    void Function(Object error, StackTrace stackTrace)? onErrorCallback,
-    bool superOnError = true,
-  }) : _onErrorCallback = onErrorCallback,
-       _superOnError = superOnError,
-       super(0) {
+  MyErrorThrowingBloc({this._onErrorCallback, this._superOnError = true})
+    : super(0) {
     on<Object>((event, emit) => emit(state + 1));
   }
 
