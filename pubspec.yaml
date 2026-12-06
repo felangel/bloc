@@ -4,5 +4,9 @@ description: The workspace root for the bloc library monorepo.
 environment:
   sdk: ^3.14.0
 
+dev_dependencies:
+  bloc_lint: ^0.4.0
+
 workspace:
   - packages/angular_bloc
+  - packages/bloc

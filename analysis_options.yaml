@@ -1,3 +1,4 @@
+include: package:bloc_lint/recommended.yaml
 analyzer:
   exclude:
     - "**/build/**"
@@ -28,6 +29,7 @@ linter:
     - annotate_overrides
     - annotate_redeclares
     - avoid_bool_literals_in_conditional_expressions
+    - avoid_catches_without_on_clauses
     - avoid_catching_errors
     - avoid_double_and_int_checks
     - avoid_dynamic_calls
@@ -40,10 +42,8 @@ linter:
     - avoid_init_to_null
     - avoid_js_rounded_ints
     - avoid_multiple_declarations_per_line
-    - avoid_null_checks_in_equality_operators
     - avoid_positional_boolean_parameters
     - avoid_print
-    - avoid_private_typedef_functions
     - avoid_redundant_argument_values
     - avoid_relative_lib_imports
     - avoid_renaming_method_parameters
@@ -81,12 +81,15 @@ linter:
     - do_not_use_environment
     - empty_catches
     - empty_constructor_bodies
+    - empty_container_bodies
     - empty_statements
     - eol_at_end_of_file
     - exhaustive_cases
     - file_names
     - flutter_style_todos
+    - future_sync_value
     - hash_and_equals
+    - initialize_in_field_declaration
     - implementation_imports
     - implicit_call_tearoffs
     - implicit_reopen
@@ -118,10 +121,8 @@ linter:
     - null_closures
     - omit_local_variable_types
     - omit_obvious_local_variable_types
-    - one_member_abstracts
     - only_throw_errors
     - overridden_fields
-    - package_api_docs
     - package_names
     - package_prefixed_library_names
     - parameter_assignments
@@ -183,7 +184,6 @@ linter:
     - type_init_formals
     - type_literal_in_constant_pattern
     - unawaited_futures
-    - unnecessary_await_in_return
     - unnecessary_brace_in_string_interps
     - unnecessary_breaks
     - unnecessary_const
@@ -211,14 +211,12 @@ linter:
     - unnecessary_underscores
     - unreachable_from_main
     - unrelated_type_equality_checks
-    - unsafe_html
     - use_build_context_synchronously
     - use_colored_box
     - use_decorated_box
     - use_enums
     - use_full_hex_values_for_flutter_colors
     - use_function_type_syntax_for_parameters
-    - use_if_null_to_convert_nulls_to_bools
     - use_is_even_rather_than_modulo
     - use_key_in_widget_constructors
     - use_late_for_private_fields_and_variables
