@@ -8,6 +8,8 @@ dev_dependencies:
   bloc_lint: ^0.4.0
 
 workspace:
-  - packages/angular_bloc
+  # TODO(felangel): add to workspace once ngdart 8 is stable
+  # - packages/angular_bloc
   - packages/bloc
   - packages/bloc_concurrency
+  - packages/bloc_lint
