@@ -1,9 +1,9 @@
 analyzer:
   exclude:
+    - "**/build/**"
+    - "**/ios/**"
+    - "**/web/**"
     - bricks/**
-    - build/**
-    - ios/**
-    - web/**
 
   language:
     strict-casts: true

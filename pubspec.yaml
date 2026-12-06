@@ -1,0 +1,8 @@
+name: root
+description: The workspace root for the bloc library monorepo.
+
+environment:
+  sdk: ^3.14.0
+
+workspace:
+  - packages/angular_bloc
