@@ -4,12 +4,16 @@ version: 1.0.0+1
 publish_to: none
 
 environment:
-  sdk: ">=3.0.0 <4.0.0"
+  sdk: ^3.14.0
 
 dependencies:
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.0
+  material_ui: ^1.0.0
+
+dev_dependencies:
+  bloc_lint: ^0.4.0
 
 flutter:
   uses-material-design: true
