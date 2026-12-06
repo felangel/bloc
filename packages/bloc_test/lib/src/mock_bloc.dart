@@ -23,7 +23,7 @@ import 'package:mocktail/mocktail.dart';
 /// class MockCounterBloc extends MockBloc implements CounterBloc {}
 /// ```
 /// {@endtemplate}
-class MockBloc<E, S> extends _MockBlocBase<S> implements Bloc<E, S> {}
+class MockBloc<E, S> extends _MockBlocBase<S> implements Bloc<E, S>;
 
 /// {@template mock_cubit}
 /// Extend or mixin this class to mark the implementation as a [MockCubit].
@@ -47,7 +47,7 @@ class MockBloc<E, S> extends _MockBlocBase<S> implements Bloc<E, S> {}
 /// class MockCounterCubit extends MockBloc implements CounterCubit {}
 /// ```
 /// {@endtemplate}
-class MockCubit<S> extends _MockBlocBase<S> implements Cubit<S> {}
+class MockCubit<S> extends _MockBlocBase<S> implements Cubit<S>;
 
 class _MockBlocBase<S> extends Mock implements BlocBase<S> {
   _MockBlocBase() {
