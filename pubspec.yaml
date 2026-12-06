@@ -10,3 +10,4 @@ dev_dependencies:
 workspace:
   - packages/angular_bloc
   - packages/bloc
+  - packages/bloc_concurrency
