@@ -1,4 +1,4 @@
 dependency_overrides:
   # Remove when ngdart 8 is stable.
-  _fe_analyzer_shared: ">=100.0.0 <=111.0.0"
+  bloc_lint: ^0.3.0
   build_web_compilers: 4.8.0
