@@ -12,13 +12,13 @@ import 'package:mocktail/mocktail.dart';
 import 'package:pub_updater/pub_updater.dart';
 import 'package:test/test.dart';
 
-class _MockLogger extends Mock implements Logger {}
+class _MockLogger extends Mock implements Logger;
 
-class _MockProgress extends Mock implements Progress {}
+class _MockProgress extends Mock implements Progress;
 
-class _MockPubUpdater extends Mock implements PubUpdater {}
+class _MockPubUpdater extends Mock implements PubUpdater;
 
-class _MockLanguageServer extends Mock implements LanguageServer {}
+class _MockLanguageServer extends Mock implements LanguageServer;
 
 const expectedUsage = [
   'Command Line Tools for the Bloc Library.\n'
@@ -38,7 +38,8 @@ const expectedUsage = [
       'Run "bloc help <command>" for more information about a command.',
 ];
 
-final updatePrompt = '''
+final updatePrompt =
+    '''
 +------------------------------------------------------------------------------------+
 |                                                                                    |
 |                    ${lightYellow.wrap('Update available!')} ${lightCyan.wrap(packageVersion)} \u2192 ${lightCyan.wrap(latestVersion)}                     |

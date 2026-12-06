@@ -14,3 +14,4 @@ workspace:
   - packages/bloc_concurrency
   - packages/bloc_lint
   - packages/bloc_test
+  - packages/bloc_tools
