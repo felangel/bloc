@@ -1,3 +1,8 @@
+# 0.3.2
+
+- refactor(deps): migrate to Dart 3
+- refactor(deps): upgrade minimum Dart SDK version to 3.14
+
 # 0.3.1
 
 - fix: trim history if needed when `limit` is changed ([#4902](https://github.com/felangel/bloc/pull/4902))
