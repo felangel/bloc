@@ -22,7 +22,8 @@ void main() {
       await storage.clear();
       try {
         await HydratedStorage.hive.deleteFromDisk();
-      } on Exception catch (_) {}
+      // ignore: avoid_catches_without_on_clauses
+      } catch (_) {}
     });
 
     group('migration', () {
