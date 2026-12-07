@@ -28,5 +28,9 @@
     "prettier-plugin-astro": "^0.14.1",
     "prettier-plugin-tailwindcss": "^0.6.11",
     "starlight-links-validator": "^0.26.0"
+  },
+  "allowScripts": {
+    "fsevents": false,
+    "esbuild": false
   }
 }
