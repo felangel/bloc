@@ -1,3 +1,8 @@
+# 9.2.3
+
+- refactor(deps): migrate to Dart 3
+- refactor(deps): upgrade minimum Dart SDK version to 3.14
+
 # 9.2.2
 
 - refactor: various dependency updates ([#4938](https://github.com/felangel/bloc/pull/4938))
