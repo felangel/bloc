@@ -1,3 +1,8 @@
+# 9.1.3
+
+- refactor(deps): migrate to Dart 3
+- refactor(deps): upgrade minimum Dart SDK version to 3.14
+
 # 9.1.2
 
 - refactor: upgrade to `bloc_lint: ^0.4.0` ([#4995](https://github.com/felangel/bloc/pull/4995))
