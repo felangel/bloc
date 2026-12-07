@@ -22,7 +22,7 @@ void main() {
       await storage.clear();
       try {
         await HydratedStorage.hive.deleteFromDisk();
-      // ignore: avoid_catches_without_on_clauses
+        // ignore: avoid_catches_without_on_clauses
       } catch (_) {}
     });
 
