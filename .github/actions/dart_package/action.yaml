@@ -21,10 +21,10 @@ inputs:
     required: false
     default: ""
     description: Globs to exclude from coverage
-  dart_sdk:
+  flutter_channel:
     required: false
     default: "stable"
-    description: "The dart sdk version to use"
+    description: The Flutter channel to use
   working_directory:
     required: false
     default: "."
@@ -49,11 +49,10 @@ inputs:
 runs:
   using: "composite"
   steps:
-    - name: 🎯 Setup Dart
-      # TODO: Revert to setup-dart@v1 once https://github.com/dart-lang/setup-dart/issues/198 is fixed
-      uses: dart-lang/setup-dart@v1.7.2
+    - name: 🐦 Setup Flutter
+      uses: subosito/flutter-action@v2
       with:
-        sdk: ${{inputs.dart_sdk}}
+        channel: ${{ inputs.flutter_channel }}
 
     - name: ⚙️ Setup Bloc Tools
       run: dart pub global activate --source path ./packages/bloc_tools
@@ -62,7 +61,7 @@ runs:
     - name: 📦 Install Dependencies
       working-directory: ${{ inputs.working_directory }}
       shell: ${{ inputs.shell }}
-      run: dart pub get
+      run: flutter pub get
 
     - name: ✨ Format
       working-directory: ${{ inputs.working_directory }}
