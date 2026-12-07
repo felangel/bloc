@@ -100,6 +100,7 @@ class BlocToolsCommandRunner extends CommandRunner<int> {
 |                                                                                    |
 +------------------------------------------------------------------------------------+
 ''');
+        if (!stdout.hasTerminal) return;
         final confirm = _logger.confirm('Would you like to update?');
         if (confirm) {
           final progress = _logger.progress('Updating to $latestVersion');
