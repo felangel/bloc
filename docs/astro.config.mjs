@@ -196,6 +196,10 @@ export default defineConfig({
 							},
 						},
 						{
+							label: 'Migrating from Redux',
+							link: '/migrating-from-redux/',
+						},
+						{
 							label: 'FAQs',
 							link: '/faqs/',
 							translations: {
