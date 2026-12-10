@@ -217,6 +217,35 @@ void main() {
       expect(find.text('Selected: false'), findsOneWidget);
     });
 
+    testWidgets('uses the provided bloc once the bloc parameter is removed', (
+      tester,
+    ) async {
+      final providedCubit = CounterCubit();
+      final explicitCubit = CounterCubit(seed: 101);
+
+      Widget app({CounterCubit? bloc}) => Directionality(
+        textDirection: TextDirection.ltr,
+        child: BlocProvider.value(
+          value: providedCubit,
+          child: BlocSelector<CounterCubit, int, bool>(
+            bloc: bloc,
+            selector: (state) => state.isEven,
+            builder: (context, state) => Text('isEven: $state'),
+          ),
+        ),
+      );
+
+      await tester.pumpWidget(app(bloc: explicitCubit));
+      expect(find.text('isEven: false'), findsOneWidget);
+
+      await tester.pumpWidget(app());
+      expect(find.text('isEven: true'), findsOneWidget);
+
+      providedCubit.increment();
+      await tester.pumpAndSettle();
+      expect(find.text('isEven: false'), findsOneWidget);
+    });
+
     testWidgets('overrides debugFillProperties', (tester) async {
       final builder = DiagnosticPropertiesBuilder();
 

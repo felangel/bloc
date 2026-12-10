@@ -407,6 +407,39 @@ void main() {
       expect(states, expectedStates);
     });
 
+    testWidgets('uses the provided bloc once the bloc parameter is removed', (
+      tester,
+    ) async {
+      final providedCubit = CounterCubit();
+      final explicitCubit = CounterCubit(seed: 100);
+      final states = <int>[];
+
+      Widget app({CounterCubit? bloc}) => Directionality(
+        textDirection: TextDirection.ltr,
+        child: BlocProvider.value(
+          value: providedCubit,
+          child: BlocConsumer<CounterCubit, int>(
+            bloc: bloc,
+            builder: (context, state) => Text('Count $state'),
+            listener: (_, state) => states.add(state),
+          ),
+        ),
+      );
+
+      await tester.pumpWidget(app(bloc: explicitCubit));
+      expect(find.text('Count 100'), findsOneWidget);
+
+      await tester.pumpWidget(app());
+      expect(find.text('Count 0'), findsOneWidget);
+
+      explicitCubit.increment();
+      providedCubit.increment();
+      await tester.pumpAndSettle();
+
+      expect(find.text('Count 1'), findsOneWidget);
+      expect(states, [1]);
+    });
+
     testWidgets('overrides debugFillProperties', (tester) async {
       final builder = DiagnosticPropertiesBuilder();
 

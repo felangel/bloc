@@ -85,7 +85,7 @@ class _BlocSelectorState<B extends StateStreamable<S>, S, T>
   void didUpdateWidget(BlocSelector<B, S, T> oldWidget) {
     super.didUpdateWidget(oldWidget);
     final oldBloc = oldWidget.bloc ?? context.read<B>();
-    final currentBloc = widget.bloc ?? oldBloc;
+    final currentBloc = widget.bloc ?? context.read<B>();
     if (oldBloc != currentBloc) {
       _bloc = currentBloc;
       _state = widget.selector(_bloc.state);

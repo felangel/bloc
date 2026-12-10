@@ -156,7 +156,7 @@ class _BlocBuilderBaseState<B extends StateStreamable<S>, S>
   void didUpdateWidget(BlocBuilderBase<B, S> oldWidget) {
     super.didUpdateWidget(oldWidget);
     final oldBloc = oldWidget.bloc ?? context.read<B>();
-    final currentBloc = widget.bloc ?? oldBloc;
+    final currentBloc = widget.bloc ?? context.read<B>();
     if (oldBloc != currentBloc) {
       _bloc = currentBloc;
       _state = _bloc.state;
