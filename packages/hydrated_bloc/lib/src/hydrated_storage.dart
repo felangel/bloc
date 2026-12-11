@@ -10,6 +10,10 @@ import 'package:meta/meta.dart';
 import 'package:synchronized/synchronized.dart';
 
 /// Interface which is used to persist and retrieve state changes.
+///
+/// A [write] may still be pending when the next [write] or [delete] is called.
+/// Preserve call order for each key so an older write cannot overwrite a newer
+/// value or undo a deletion.
 abstract class Storage {
   /// Returns value for key
   dynamic read(String key);
