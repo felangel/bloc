@@ -1,12 +1,4 @@
-import * as _ from "lodash";
-
-import {
-  commands,
-  ExtensionContext,
-  languages,
-  window,
-  workspace,
-} from "vscode";
+import { commands, ExtensionContext, languages, workspace } from "vscode";
 import { BlocCodeActionProvider } from "./code-actions";
 import {
   convertToMultiBlocListener,
@@ -35,16 +27,35 @@ export function activate(context: ExtensionContext) {
     analyzeDependencies();
   }
 
-  setShowContextMenu();
+  const pubspecs = workspace.createFileSystemWatcher("**/pubspec.yaml");
+  let refreshing = false;
+  let pending = false;
+
+  async function refreshContextMenu() {
+    // Coalesce changes during a scan without losing the last update.
+    if (refreshing) {
+      pending = true;
+      return;
+    }
+    refreshing = true;
+    try {
+      do {
+        pending = false;
+        await setShowContextMenu();
+      } while (pending);
+    } finally {
+      refreshing = false;
+    }
+  }
+
+  refreshContextMenu();
 
   context.subscriptions.push(
-    window.onDidChangeActiveTextEditor((_) => setShowContextMenu()),
-    workspace.onDidChangeWorkspaceFolders((_) => setShowContextMenu()),
-    workspace.onDidChangeTextDocument(async function (event) {
-      if (event.document.uri.fsPath.endsWith("pubspec.yaml")) {
-        setShowContextMenu(event.document.uri);
-      }
-    }),
+    pubspecs,
+    pubspecs.onDidCreate(refreshContextMenu),
+    pubspecs.onDidChange(refreshContextMenu),
+    pubspecs.onDidDelete(refreshContextMenu),
+    workspace.onDidChangeWorkspaceFolders(refreshContextMenu),
     commands.registerCommand("extension.new-bloc", newBloc),
     commands.registerCommand("extension.new-cubit", newCubit),
     commands.registerCommand(
