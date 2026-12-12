@@ -3,9 +3,7 @@ import * as _ from "lodash";
 
 import { commands, Uri, workspace } from "vscode";
 
-export async function setShowContextMenu(
-  pubspec?: Uri | undefined,
-): Promise<void> {
+export async function setShowContextMenu(): Promise<void> {
   async function pubspecIncludesBloc(pubspec: Uri): Promise<boolean> {
     try {
       const content = await workspace.fs.readFile(pubspec);
@@ -24,7 +22,10 @@ export async function setShowContextMenu(
 
   async function workspaceIncludesBloc(): Promise<boolean> {
     try {
-      const pubspecs = await workspace.findFiles("**/**/pubspec.yaml");
+      const pubspecs = await workspace.findFiles(
+        "**/pubspec.yaml",
+        "{**/build/**,**/.dart_tool/**,**/.fvm/**,**/ios/Pods/**,**/.symlinks/**}"
+      );
       for (const pubspec of pubspecs) {
         if (await pubspecIncludesBloc(pubspec)) {
           return true;
@@ -37,8 +38,6 @@ export async function setShowContextMenu(
   commands.executeCommand(
     "setContext",
     "bloc.showContextMenu",
-    pubspec
-      ? await pubspecIncludesBloc(pubspec)
-      : await workspaceIncludesBloc(),
+    await workspaceIncludesBloc()
   );
 }
