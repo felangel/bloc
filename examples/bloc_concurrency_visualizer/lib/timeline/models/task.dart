@@ -11,17 +11,12 @@ class Task extends Equatable {
     required double start,
     required double end,
     required Duration duration,
-  }) : this._(
-         start: start,
-         end: end,
-         duration: duration,
-         status: TaskStatus.canceled,
-       );
+  }) : this._(start: start, end: end, duration: duration, status: .canceled);
 
   Task._({
     required this.start,
     required this.duration,
-    this.status = TaskStatus.queued,
+    this.status = .queued,
     this.end,
     String? id,
   }) : id = id ?? const Uuid().v4();
@@ -32,18 +27,14 @@ class Task extends Equatable {
   final double? end;
   final String id;
 
-  bool get isRunning => status == TaskStatus.running;
-  bool get isCanceled => status == TaskStatus.canceled;
+  bool get isRunning => status == .running;
+  bool get isCanceled => status == .canceled;
 
-  Task run() => _copyWith(status: TaskStatus.running);
+  Task run() => _copyWith(status: .running);
 
-  Task finish({required double end}) {
-    return _copyWith(status: TaskStatus.finished, end: end);
-  }
+  Task finish({required double end}) => _copyWith(status: .finished, end: end);
 
-  Task cancel({required double end}) {
-    return _copyWith(status: TaskStatus.canceled, end: end);
-  }
+  Task cancel({required double end}) => _copyWith(status: .canceled, end: end);
 
   Task _copyWith({TaskStatus? status, double? end}) {
     return Task._(

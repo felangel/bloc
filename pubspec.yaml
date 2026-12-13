@@ -18,3 +18,5 @@ workspace:
   - packages/flutter_bloc
   - packages/hydrated_bloc
   - packages/replay_bloc
+
+  - examples/bloc_concurrency_visualizer

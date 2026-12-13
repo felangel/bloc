@@ -4,20 +4,20 @@ sealed class TimelineEvent {
   const TimelineEvent();
 }
 
-class TimelineTaskQueued extends TimelineEvent {
+final class TimelineTaskQueued extends TimelineEvent {
   const TimelineTaskQueued();
 }
 
-class _TimelineTaskAdded extends TimelineEvent {
+final class _TimelineTaskAdded extends TimelineEvent {
   const _TimelineTaskAdded({required this.task});
 
   final Task task;
 }
 
-class TimelineCompleted extends TimelineEvent {
+final class TimelineCompleted extends TimelineEvent {
   const TimelineCompleted();
 }
 
-class TimelineReset extends TimelineEvent {
+final class TimelineReset extends TimelineEvent {
   const TimelineReset();
 }
