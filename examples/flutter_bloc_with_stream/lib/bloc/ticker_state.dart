@@ -12,8 +12,13 @@ sealed class TickerState extends Equatable {
   List<Object> get props => [];
 }
 
+/// {@template ticker_initial}
 /// The initial state of the [TickerBloc].
-final class TickerInitial extends TickerState {}
+/// {@endtemplate}
+final class TickerInitial extends TickerState {
+  /// {@macro ticker_initial}
+  const TickerInitial();
+}
 
 /// {@template ticker_tick_success}
 /// The state of the [TickerBloc] after a [Ticker]

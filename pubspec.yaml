@@ -20,3 +20,4 @@ workspace:
   - packages/replay_bloc
 
   - examples/bloc_concurrency_visualizer
+  - examples/flutter_bloc_with_stream
