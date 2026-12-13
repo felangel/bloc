@@ -12,18 +12,13 @@ part 'ticker_state.dart';
 /// {@endtemplate}
 class TickerBloc extends Bloc<TickerEvent, TickerState> {
   /// {@macro ticker_bloc}
-  TickerBloc(Ticker ticker) : super(TickerInitial()) {
+  TickerBloc(Ticker ticker) : super(const TickerInitial()) {
     on<TickerStarted>(
       (event, emit) async {
-        await emit.onEach<int>(
-          ticker.tick(),
-          onData: (tick) => add(_TickerTicked(tick)),
-        );
+        await emit.forEach<int>(ticker.tick(), onData: TickerTickSuccess.new);
         emit(const TickerComplete());
       },
       transformer: restartable(),
     );
-
-    on<_TickerTicked>((event, emit) => emit(TickerTickSuccess(event.tick)));
   }
 }
