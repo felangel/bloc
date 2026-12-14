@@ -174,6 +174,8 @@ final storage = await HydratedStorage.build(
 
 If the default `HydratedStorage` doesn't meet your needs, you can always implement a custom `Storage` by simply implementing the `Storage` interface and initializing `HydratedBloc` with the custom `Storage`.
 
+With a custom backend, a pending hydration write can restore a cleared entry after `await cubit.clear()` returns, even if the cubit never emits another state. Apply writes and deletes for each key in call order to prevent this. The built-in `HydratedStorage` uses a shared lock.
+
 ```dart
 // my_hydrated_storage.dart
 
