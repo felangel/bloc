@@ -494,30 +494,32 @@ void main() {
       expect(states, expectedStates);
     });
 
-    testWidgets('listens to the provided bloc '
-        'once the bloc parameter is removed', (tester) async {
-      final providedCubit = CounterCubit();
-      final explicitCubit = CounterCubit(seed: 100);
-      final states = <int>[];
+    testWidgets(
+      'listens to the provided bloc when the explicit bloc is removed',
+      (tester) async {
+        final counter = CounterCubit();
+        final override = CounterCubit(seed: 100);
+        final states = <int>[];
 
-      Widget app({CounterCubit? bloc}) => BlocProvider.value(
-        value: providedCubit,
-        child: BlocListener<CounterCubit, int>(
-          bloc: bloc,
-          listener: (_, state) => states.add(state),
-        ),
-      );
+        Widget app({CounterCubit? override}) => BlocProvider.value(
+          value: counter,
+          child: BlocListener<CounterCubit, int>(
+            bloc: override,
+            listener: (_, state) => states.add(state),
+          ),
+        );
 
-      await tester.pumpWidget(app(bloc: explicitCubit));
-      await tester.pumpWidget(app());
+        await tester.pumpWidget(app(override: override));
+        await tester.pumpWidget(app());
 
-      explicitCubit.increment();
-      await tester.pump();
-      providedCubit.increment();
-      await tester.pump();
+        override.increment();
+        await tester.pump();
+        counter.increment();
+        await tester.pump();
 
-      expect(states, [1]);
-    });
+        expect(states, [1]);
+      },
+    );
 
     testWidgets('overrides debugFillProperties', (tester) async {
       final builder = DiagnosticPropertiesBuilder();

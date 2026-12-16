@@ -217,31 +217,31 @@ void main() {
       expect(find.text('Selected: false'), findsOneWidget);
     });
 
-    testWidgets('uses the provided bloc once the bloc parameter is removed', (
+    testWidgets('uses the provided bloc when the explicit bloc is removed', (
       tester,
     ) async {
-      final providedCubit = CounterCubit();
-      final explicitCubit = CounterCubit(seed: 101);
+      final counter = CounterCubit();
+      final override = CounterCubit(seed: 101);
 
-      Widget app({CounterCubit? bloc}) => Directionality(
-        textDirection: TextDirection.ltr,
+      Widget app({CounterCubit? override}) => Directionality(
+        textDirection: .ltr,
         child: BlocProvider.value(
-          value: providedCubit,
+          value: counter,
           child: BlocSelector<CounterCubit, int, bool>(
-            bloc: bloc,
+            bloc: override,
             selector: (state) => state.isEven,
             builder: (context, state) => Text('isEven: $state'),
           ),
         ),
       );
 
-      await tester.pumpWidget(app(bloc: explicitCubit));
+      await tester.pumpWidget(app(override: override));
       expect(find.text('isEven: false'), findsOneWidget);
 
       await tester.pumpWidget(app());
       expect(find.text('isEven: true'), findsOneWidget);
 
-      providedCubit.increment();
+      counter.increment();
       await tester.pumpAndSettle();
       expect(find.text('isEven: false'), findsOneWidget);
     });
