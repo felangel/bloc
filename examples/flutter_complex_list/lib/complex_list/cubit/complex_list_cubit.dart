@@ -8,32 +8,31 @@ import 'package:flutter_complex_list/repository.dart';
 part 'complex_list_state.dart';
 
 class ComplexListCubit extends Cubit<ComplexListState> {
-  ComplexListCubit({required this._repository})
-    : super(const ComplexListState.loading());
+  ComplexListCubit({required this._repository}) : super(const .loading());
 
   final Repository _repository;
 
   Future<void> fetchList() async {
     try {
       final items = await _repository.fetchItems();
-      emit(ComplexListState.success(items));
+      emit(.success(items));
     } on Exception {
-      emit(const ComplexListState.failure());
+      emit(const .failure());
     }
   }
 
   Future<void> deleteItem(String id) async {
-    final deleteInProgress = state.items.map((item) {
-      return item.id == id ? item.copyWith(isDeleting: true) : item;
-    }).toList();
+    final deleteInProgress = state.items
+        .map((item) => item.id == id ? item.copyWith(isDeleting: true) : item)
+        .toList();
 
-    emit(ComplexListState.success(deleteInProgress));
+    emit(.success(deleteInProgress));
 
     unawaited(
       _repository.deleteItem(id).then((_) {
-        final deleteSuccess = List.of(state.items)
+        final deleteSuccess = [...state.items]
           ..removeWhere((element) => element.id == id);
-        emit(ComplexListState.success(deleteSuccess));
+        emit(.success(deleteSuccess));
       }),
     );
   }

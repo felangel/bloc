@@ -16,19 +16,13 @@ void main() {
           10,
           (index) => Item(id: '$index', value: 'Item $index'),
         );
-        expect(
-          repository.fetchItems(),
-          completion(equals(items)),
-        );
+        expect(repository.fetchItems(), completion(equals(items)));
       });
     });
 
     group('deleteItem', () {
       test('return null when deleting item', () {
-        expect(
-          repository.deleteItem('2'),
-          completion(equals(null)),
-        );
+        expect(repository.deleteItem('2'), completion(equals(null)));
       });
     });
   });
