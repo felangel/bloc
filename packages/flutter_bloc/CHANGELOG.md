@@ -1,3 +1,7 @@
+# 9.1.4
+
+- fix: use the provided bloc when the explicit bloc is removed ([#5000](https://github.com/felangel/bloc/pull/5000))
+
 # 9.1.3
 
 - refactor(deps): migrate to Dart 3
