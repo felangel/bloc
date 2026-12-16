@@ -1,3 +1,7 @@
+# 0.4.5
+
+- refactor(deps): upgrade minimum Dart SDK version to 3.14
+
 # 0.4.4
 
 - fix: do not split on digits in `prefer_file_naming_conventions`

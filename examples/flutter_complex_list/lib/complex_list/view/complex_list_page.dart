@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_complex_list/complex_list/complex_list.dart';
 import 'package:flutter_complex_list/repository.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ComplexListPage extends StatelessWidget {
   const ComplexListPage({super.key});
@@ -25,14 +25,11 @@ class ComplexListView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final state = context.watch<ComplexListCubit>().state;
-    switch (state.status) {
-      case ListStatus.failure:
-        return const Center(child: Text('Oops something went wrong!'));
-      case ListStatus.success:
-        return ItemView(items: state.items);
-      case ListStatus.loading:
-        return const Center(child: CircularProgressIndicator());
-    }
+    return switch (state.status) {
+      .failure => const Center(child: Text('Oops something went wrong!')),
+      .success => ItemView(items: state.items),
+      .loading => const Center(child: CircularProgressIndicator()),
+    };
   }
 }
 

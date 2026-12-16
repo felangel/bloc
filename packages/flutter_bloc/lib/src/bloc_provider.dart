@@ -35,15 +35,14 @@ class BlocProvider<T extends StateStreamableSource<Object?>>
     extends SingleChildStatelessWidget {
   /// {@macro bloc_provider}
   const BlocProvider({
-    required T Function(BuildContext context) create,
-    Key? key,
+    required T Function(BuildContext context) this._create,
+    super.key,
     this.child,
     this.lazy = true,
-  })  : _create = create,
-        _value = null,
-        super(key: key, child: child);
+  }) : _value = null,
+       super(child: child);
 
-  /// Takes a [value] and a [child] which will have access to the [value] via
+  /// Takes a [_value] and a [child] which will have access to the [_value] via
   /// `BlocProvider.of(context)`.
   /// When `BlocProvider.value` is used, the [Bloc] or [Cubit]
   /// will not be automatically closed.
@@ -61,13 +60,12 @@ class BlocProvider<T extends StateStreamableSource<Object?>>
   /// );
   /// ```
   const BlocProvider.value({
-    required T value,
-    Key? key,
+    required T this._value,
+    super.key,
     this.child,
-  })  : _value = value,
-        _create = null,
-        lazy = true,
-        super(key: key, child: child);
+  }) : _create = null,
+       lazy = true,
+       super(child: child);
 
   /// Widget which will have access to the [Bloc] or [Cubit].
   final Widget? child;

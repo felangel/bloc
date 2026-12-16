@@ -1,8 +1,8 @@
 // ignore_for_file: prefer_file_naming_conventions
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CounterCubit extends Cubit<int> {
   CounterCubit({int seed = 0}) : super(seed);

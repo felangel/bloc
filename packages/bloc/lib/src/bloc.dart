@@ -42,7 +42,7 @@ typedef EventTransformer<Event> = Stream<Event> Function(
 abstract class Bloc<Event, State> extends BlocBase<State>
     implements BlocEventSink<Event> {
   /// {@macro bloc}
-  Bloc(State initialState) : super(initialState);
+  Bloc(super._state);
 
   /// The current [BlocObserver] instance.
   static BlocObserver observer = const _DefaultBlocObserver();

@@ -30,10 +30,9 @@ AnalysisOptionsYaml _$AnalysisOptionsYamlFromJson(Map json) =>
 Map<String, dynamic> _$AnalysisOptionsYamlToJson(
   AnalysisOptionsYaml instance,
 ) => <String, dynamic>{
-  if (const IncludeConverter().toJson(instance.include) case final value?)
-    'include': value,
-  if (instance.analyzer?.toJson() case final value?) 'analyzer': value,
-  if (instance.bloc?.toJson() case final value?) 'bloc': value,
+  'include': ?const IncludeConverter().toJson(instance.include),
+  'analyzer': ?instance.analyzer?.toJson(),
+  'bloc': ?instance.bloc?.toJson(),
 };
 
 AnalyzerOptions _$AnalyzerOptionsFromJson(Map json) =>
@@ -64,7 +63,4 @@ BlocLintOptions _$BlocLintOptionsFromJson(Map json) =>
     });
 
 Map<String, dynamic> _$BlocLintOptionsToJson(BlocLintOptions instance) =>
-    <String, dynamic>{
-      if (const RulesConverter().toJson(instance.rules) case final value?)
-        'rules': value,
-    };
+    <String, dynamic>{'rules': ?const RulesConverter().toJson(instance.rules)};

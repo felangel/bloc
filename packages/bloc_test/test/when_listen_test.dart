@@ -5,7 +5,7 @@ import 'package:test/test.dart';
 
 import 'cubits/cubits.dart';
 
-class MockCounterCubit extends MockCubit<int> implements CounterCubit {}
+class MockCounterCubit extends MockCubit<int> implements CounterCubit;
 
 void unawaited(Future<void>? _) {}
 
@@ -129,8 +129,7 @@ void main() {
       );
     });
 
-    test(
-        'can mock the stream of a cubit dependency '
+    test('can mock the stream of a cubit dependency '
         '(with initial state)', () async {
       final controller = StreamController<int>();
       final counterCubit = MockCounterCubit();

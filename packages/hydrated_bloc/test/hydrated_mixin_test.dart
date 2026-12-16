@@ -3,7 +3,7 @@ import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:test/test.dart';
 
-class MockStorage extends Mock implements Storage {}
+class MockStorage extends Mock implements Storage;
 
 class MyCubit extends Cubit<int> with HydratedMixin<int> {
   MyCubit() : super(0);

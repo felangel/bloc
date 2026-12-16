@@ -81,7 +81,7 @@ void main() {
 
       runZonedGuarded(
         () {
-          droppable<int>()(controller.stream, (v) => Stream.value(v)).listen(
+          droppable<int>()(controller.stream, Stream.value).listen(
             null,
             onError: (Object error, StackTrace stackTrace) {
               errors.add(error);
@@ -260,8 +260,9 @@ void main() {
       await tick();
 
       var cancelCompleted = false;
-      final cancelling =
-          subscription.cancel().then((_) => cancelCompleted = true);
+      final cancelling = subscription.cancel().then(
+        (_) => cancelCompleted = true,
+      );
 
       expect(sourceCancelled, isTrue);
       await tick();
@@ -275,10 +276,7 @@ void main() {
 
     test('releases the source when cancelled while idle', () async {
       final source = StreamController<int>.broadcast();
-      final output = droppable<int>()(
-        source.stream,
-        (event) => Stream<int>.value(event),
-      );
+      final output = droppable<int>()(source.stream, Stream<int>.value);
       final subscription = output.listen((_) {});
 
       expect(source.hasListener, isTrue);

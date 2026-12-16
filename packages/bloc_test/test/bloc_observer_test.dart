@@ -6,7 +6,7 @@ import 'package:test/test.dart';
 import 'blocs/counter_bloc.dart';
 import 'blocs/exception_counter_bloc.dart';
 
-class _MockBlocObserver extends Mock implements BlocObserver {}
+class _MockBlocObserver extends Mock implements BlocObserver;
 
 void main() {
   group('BlocObserver', () {
@@ -21,7 +21,7 @@ void main() {
 
     blocTest<CounterBloc, int>(
       'calls onCreate',
-      build: () => CounterBloc(),
+      build: CounterBloc.new,
       verify: (bloc) {
         // ignore: invalid_use_of_protected_member
         verify(() => blocObserver.onCreate(bloc)).called(1);
@@ -30,8 +30,8 @@ void main() {
 
     blocTest<CounterBloc, int>(
       'calls onEvent',
-      build: () => CounterBloc(),
-      act: (bloc) => bloc.add(CounterEvent.increment),
+      build: CounterBloc.new,
+      act: (bloc) => bloc.add(.increment),
       verify: (bloc) {
         verify(
           // ignore: invalid_use_of_protected_member
@@ -42,8 +42,8 @@ void main() {
 
     blocTest<CounterBloc, int>(
       'calls onChange',
-      build: () => CounterBloc(),
-      act: (bloc) => bloc.add(CounterEvent.increment),
+      build: CounterBloc.new,
+      act: (bloc) => bloc.add(.increment),
       verify: (bloc) {
         const change = Change<int>(currentState: 0, nextState: 1);
         // ignore: invalid_use_of_protected_member
@@ -53,8 +53,8 @@ void main() {
 
     blocTest<CounterBloc, int>(
       'calls onTransition',
-      build: () => CounterBloc(),
-      act: (bloc) => bloc.add(CounterEvent.increment),
+      build: CounterBloc.new,
+      act: (bloc) => bloc.add(.increment),
       verify: (bloc) {
         const transition = Transition<CounterEvent, int>(
           event: CounterEvent.increment,
@@ -68,8 +68,8 @@ void main() {
 
     blocTest<ExceptionCounterBloc, int>(
       'calls onError',
-      build: () => ExceptionCounterBloc(),
-      act: (bloc) => bloc.add(CounterEvent.increment),
+      build: ExceptionCounterBloc.new,
+      act: (bloc) => bloc.add(.increment),
       setUp: () {
         registerFallbackValue(StackTrace.empty);
       },
@@ -88,8 +88,8 @@ void main() {
 
     blocTest<CounterBloc, int>(
       'calls onDone',
-      build: () => CounterBloc(),
-      act: (bloc) => bloc.add(CounterEvent.increment),
+      build: CounterBloc.new,
+      act: (bloc) => bloc.add(.increment),
       verify: (bloc) {
         verify(
           // ignore: invalid_use_of_protected_member
@@ -100,7 +100,7 @@ void main() {
 
     blocTest<CounterBloc, int>(
       'calls onClose',
-      build: () => CounterBloc(),
+      build: CounterBloc.new,
       verify: (bloc) {
         // ignore: invalid_use_of_protected_member
         verify(() => blocObserver.onClose(bloc)).called(1);
