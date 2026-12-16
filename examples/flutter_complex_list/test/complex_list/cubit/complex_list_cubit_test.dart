@@ -4,7 +4,7 @@ import 'package:flutter_complex_list/repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-class _MockRepository extends Mock implements Repository {}
+class _MockRepository extends Mock implements Repository;
 
 void main() {
   const mockItems = [
@@ -35,9 +35,7 @@ void main() {
         },
         build: () => ComplexListCubit(repository: repository),
         act: (cubit) => cubit.fetchList(),
-        expect: () => [
-          const ComplexListState.success(mockItems),
-        ],
+        expect: () => const <ComplexListState>[.success(mockItems)],
         verify: (_) => verify(repository.fetchItems).called(1),
       );
 
@@ -48,9 +46,7 @@ void main() {
         },
         build: () => ComplexListCubit(repository: repository),
         act: (cubit) => cubit.fetchList(),
-        expect: () => [
-          const ComplexListState.failure(),
-        ],
+        expect: () => const <ComplexListState>[.failure()],
         verify: (_) => verify(repository.fetchItems).called(1),
       );
     });
@@ -64,13 +60,13 @@ void main() {
         build: () => ComplexListCubit(repository: repository),
         seed: () => const ComplexListState.success(mockItems),
         act: (cubit) => cubit.deleteItem('2'),
-        expect: () => [
-          const ComplexListState.success([
+        expect: () => const <ComplexListState>[
+          .success([
             Item(id: '1', value: '1'),
             Item(id: '2', value: '2', isDeleting: true),
             Item(id: '3', value: '3'),
           ]),
-          const ComplexListState.success([
+          .success([
             Item(id: '1', value: '1'),
             Item(id: '3', value: '3'),
           ]),

@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_bloc_with_stream/bloc/ticker_bloc.dart';
 import 'package:flutter_bloc_with_stream/ticker/ticker.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(TickerApp());
 
@@ -36,16 +36,14 @@ class TickerPage extends StatelessWidget {
     return Scaffold(
       body: Center(
         child: BlocBuilder<TickerBloc, TickerState>(
-          builder: (context, state) {
-            return switch (state) {
-              TickerInitial() => const Text(
-                'Press the floating button to start.',
-              ),
-              TickerTickSuccess() => Text('Tick #${state.count}'),
-              TickerComplete() => const Text(
-                'Complete! Press the floating button to restart.',
-              ),
-            };
+          builder: (context, state) => switch (state) {
+            TickerInitial() => const Text(
+              'Press the floating button to start.',
+            ),
+            TickerTickSuccess() => Text('Tick #${state.count}'),
+            TickerComplete() => const Text(
+              'Complete! Press the floating button to restart.',
+            ),
           },
         ),
       ),

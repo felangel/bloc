@@ -1,3 +1,7 @@
+# 0.1.0-dev.28
+
+- fix: acknowledge the LSP shutdown request before exit
+
 # 0.1.0-dev.27
 
 - refactor(deps): upgrade minimum Dart SDK version to 3.14

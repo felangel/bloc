@@ -157,8 +157,10 @@ class _BlocListenerBaseState<B extends StateStreamable<S>, S>
   @override
   void didUpdateWidget(BlocListenerBase<B, S> oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final oldBloc = oldWidget.bloc ?? context.read<B>();
-    final currentBloc = widget.bloc ?? oldBloc;
+    B? providedBloc;
+    B getProvidedBloc() => providedBloc ??= context.read<B>();
+    final oldBloc = oldWidget.bloc ?? getProvidedBloc();
+    final currentBloc = widget.bloc ?? getProvidedBloc();
     if (oldBloc != currentBloc) {
       if (_subscription != null) {
         _unsubscribe();

@@ -319,6 +319,15 @@ void main() {
         verify(() => connection.sendDiagnostics(any())).called(1);
       });
 
+      test('onShutdown acknowledges the request without closing', () async {
+        unawaited(languageServer.listen());
+        final onShutdownHandler =
+            verify(() => connection.onShutdown(captureAny())).captured.single
+                as Future<dynamic> Function();
+        await expectLater(onShutdownHandler(), completion(isNull));
+        verifyNever(() => connection.close());
+      });
+
       test('onExit closes the connection', () async {
         unawaited(languageServer.listen());
         final onExitHandler =

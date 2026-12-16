@@ -217,6 +217,35 @@ void main() {
       expect(find.text('Selected: false'), findsOneWidget);
     });
 
+    testWidgets('uses the provided bloc when the explicit bloc is removed', (
+      tester,
+    ) async {
+      final counter = CounterCubit();
+      final override = CounterCubit(seed: 101);
+
+      Widget app({CounterCubit? override}) => Directionality(
+        textDirection: .ltr,
+        child: BlocProvider.value(
+          value: counter,
+          child: BlocSelector<CounterCubit, int, bool>(
+            bloc: override,
+            selector: (state) => state.isEven,
+            builder: (context, state) => Text('isEven: $state'),
+          ),
+        ),
+      );
+
+      await tester.pumpWidget(app(override: override));
+      expect(find.text('isEven: false'), findsOneWidget);
+
+      await tester.pumpWidget(app());
+      expect(find.text('isEven: true'), findsOneWidget);
+
+      counter.increment();
+      await tester.pumpAndSettle();
+      expect(find.text('isEven: false'), findsOneWidget);
+    });
+
     testWidgets('overrides debugFillProperties', (tester) async {
       final builder = DiagnosticPropertiesBuilder();
 

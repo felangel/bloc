@@ -20,13 +20,3 @@ final class TickerStarted extends TickerEvent {
   /// {@macro ticker_started}
   const TickerStarted();
 }
-
-final class _TickerTicked extends TickerEvent {
-  const _TickerTicked(this.tick);
-
-  /// The current tick count.
-  final int tick;
-
-  @override
-  List<Object> get props => [tick];
-}
