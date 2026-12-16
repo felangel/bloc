@@ -29,6 +29,7 @@ final allRules = <String, LintRuleBuilder>{
   PreferBuildContextExtensions.rule: PreferBuildContextExtensions.new,
   PreferCubit.rule: PreferCubit.new,
   PreferFileNamingConventions.rule: PreferFileNamingConventions.new,
+  PreferSealedEvents.rule: PreferSealedEvents.new,
   PreferVoidPublicCubitMethods.rule: PreferVoidPublicCubitMethods.new,
 };
 

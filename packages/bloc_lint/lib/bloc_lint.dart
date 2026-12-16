@@ -16,6 +16,7 @@ export 'src/rules/rules.dart'
         PreferBuildContextExtensions,
         PreferCubit,
         PreferFileNamingConventions,
+        PreferSealedEvents,
         PreferVoidPublicCubitMethods;
 export 'src/text_document.dart'
     show

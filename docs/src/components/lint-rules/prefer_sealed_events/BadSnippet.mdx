@@ -1,0 +1,22 @@
+import { Code } from '@astrojs/starlight/components';
+import { transformerMetaHighlight } from '@shikijs/transformers';
+
+<Code
+	code={`
+  import 'package:bloc/bloc.dart';
+
+  abstract class CounterEvent {
+    const CounterEvent();
+  }
+
+  class CounterIncremented extends CounterEvent {
+    const CounterIncremented();
+  }
+
+  class CounterBloc extends Bloc<CounterEvent, int> {
+    CounterBloc() : super(0);
+  }
+`}
+lang="dart" title="counter_bloc.dart"
+transformers={[transformerMetaHighlight()]} class='warning' meta="{4,8}"
+/>
