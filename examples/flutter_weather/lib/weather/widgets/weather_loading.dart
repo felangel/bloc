@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class WeatherLoading extends StatelessWidget {
   const WeatherLoading({super.key});
@@ -7,17 +7,14 @@ class WeatherLoading extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Column(
-      mainAxisSize: MainAxisSize.min,
+      mainAxisSize: .min,
       children: [
         const Text('⛅', style: TextStyle(fontSize: 64)),
         Text(
           'Loading Weather',
           style: theme.textTheme.headlineSmall,
         ),
-        const Padding(
-          padding: EdgeInsets.all(16),
-          child: CircularProgressIndicator(),
-        ),
+        const Padding(padding: .all(16), child: CircularProgressIndicator()),
       ],
     );
   }

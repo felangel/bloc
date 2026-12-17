@@ -3,13 +3,7 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'weather.g.dart';
 
-enum WeatherCondition {
-  clear,
-  rainy,
-  cloudy,
-  snowy,
-  unknown,
-}
+enum WeatherCondition { clear, rainy, cloudy, snowy, unknown }
 
 @JsonSerializable()
 class Weather extends Equatable {
