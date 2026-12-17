@@ -1,13 +1,13 @@
 import 'package:bloc/bloc.dart';
 
 /// Base counter event.
-sealed class CounterEvent;
+sealed class CounterEvent {}
 
 /// Notifies bloc to increment state.
-final class CounterIncrementPressed extends CounterEvent;
+final class CounterIncrementPressed extends CounterEvent {}
 
 /// Notifies bloc to decrement state.
-final class CounterDecrementPressed extends CounterEvent;
+final class CounterDecrementPressed extends CounterEvent {}
 
 /// {@template counter_bloc}
 /// A simple [Bloc] that manages an `int` as its state.
