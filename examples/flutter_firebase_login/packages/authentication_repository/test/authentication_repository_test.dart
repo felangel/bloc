@@ -138,7 +138,6 @@ void main() {
       setUp(() {
         googleSignInAccount = MockGoogleSignInAccount();
 
-        // v7: `authentication` is a synchronous getter and only has an idToken.
         when(() => googleSignInAccount.authentication).thenReturn(
           const GoogleSignInAuthentication(idToken: idToken),
         );
