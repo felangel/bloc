@@ -28,3 +28,4 @@ workspace:
   - examples/flutter_infinite_list
   - examples/flutter_login
   - examples/flutter_login/packages/**
+  - examples/flutter_shopping_cart

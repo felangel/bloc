@@ -21,7 +21,7 @@ class CatalogBloc extends Bloc<CatalogEvent, CatalogState> {
     try {
       final catalog = await _shoppingRepository.loadCatalog();
       emit(CatalogLoaded(Catalog(itemNames: catalog)));
-    } catch (_) {
+    } on Exception {
       emit(CatalogError());
     }
   }
