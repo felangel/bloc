@@ -1,7 +1,0 @@
-name: authentication_repository
-description: Dart package which manages the authentication domain.
-resolution: workspace
-publish_to: none
-
-environment:
-  sdk: ^3.14.0

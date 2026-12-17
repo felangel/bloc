@@ -39,9 +39,9 @@ inşa edeceğiz.
 
 <FlutterCreateSnippet />
 
-[giriş eğitiminde](/tr/tutorials/flutter-login) olduğu gibi, uygulama mimarimizi
-daha iyi katmanlamak, net sınırlar korumak, yeniden kullanımı en üst düzeye
-çıkarmak ve test edilebilirliği geliştirmek için dahili paketler oluşturacağız.
+olduğu gibi, uygulama mimarimizi daha iyi katmanlamak, net sınırlar korumak,
+yeniden kullanımı en üst düzeye çıkarmak ve test edilebilirliği geliştirmek için
+dahili paketler oluşturacağız.
 
 Bu durumda, [firebase_auth](https://pub.dev/packages/firebase_auth) ve
 [google_sign_in](https://pub.dev/packages/google_sign_in) paketleri bizim veri
@@ -206,11 +206,10 @@ bir constructor bağımlılığıdır.
 
 ## App
 
-[giriş eğitiminde](/tr/tutorials/flutter-login) olduğu gibi, `app.dart` dosyamız
-uygulamaya `RepositoryProvider` aracılığıyla bir `AuthenticationRepository`
-örneği sağlar ve ayrıca bir `AuthenticationBloc` örneği oluşturup sunar.
-Ardından `AppView`, `AuthenticationBloc`'u tüketir ve `AuthenticationState`'e
-göre mevcut rotayı güncellemeyi yönetir.
+olduğu gibi, `app.dart` dosyamız uygulamaya `RepositoryProvider` aracılığıyla
+bir `AuthenticationRepository` örneği sağlar ve ayrıca bir `AuthenticationBloc`
+örneği oluşturup sunar. Ardından `AppView`, `AuthenticationBloc`'u tüketir ve
+`AuthenticationState`'e göre mevcut rotayı güncellemeyi yönetir.
 
 <RemoteCode
 	url="https://raw.githubusercontent.com/felangel/bloc/master/examples/flutter_firebase_login/lib/app/view/app.dart"
