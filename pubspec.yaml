@@ -26,8 +26,6 @@ workspace:
   - examples/flutter_dynamic_form
   - examples/flutter_form_validation
   - examples/flutter_infinite_list
-  - examples/flutter_login
-  - examples/flutter_login/packages/**
   - examples/flutter_shopping_cart
   - examples/flutter_timer
   - examples/flutter_weather
