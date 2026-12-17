@@ -22,3 +22,4 @@ workspace:
   - examples/bloc_concurrency_visualizer
   - examples/flutter_bloc_with_stream
   - examples/flutter_complex_list
+  - examples/flutter_counter
