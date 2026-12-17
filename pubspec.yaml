@@ -25,3 +25,4 @@ workspace:
   - examples/flutter_counter
   - examples/flutter_dynamic_form
   - examples/flutter_form_validation
+  - examples/flutter_infinite_list

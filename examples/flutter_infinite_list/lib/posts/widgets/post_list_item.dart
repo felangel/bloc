@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_infinite_list/posts/posts.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PostListItem extends StatelessWidget {
   const PostListItem({required this.post, super.key});
@@ -8,9 +8,9 @@ class PostListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
     return ListTile(
-      leading: Text('${post.id}', style: textTheme.bodySmall),
+      leading: Text('${post.id}', style: theme.textTheme.bodySmall),
       title: Text(post.title),
       isThreeLine: true,
       subtitle: Text(post.body),

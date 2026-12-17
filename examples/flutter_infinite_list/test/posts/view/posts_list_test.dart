@@ -1,13 +1,12 @@
 // ignore_for_file: prefer_const_constructors
-
 import 'package:bloc_test/bloc_test.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_infinite_list/posts/posts.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockPostBloc extends MockBloc<PostEvent, PostState> implements PostBloc {}
+class MockPostBloc extends MockBloc<PostEvent, PostState> implements PostBloc;
 
 extension on WidgetTester {
   Future<void> pumpPostsList(PostBloc postBloc) {
