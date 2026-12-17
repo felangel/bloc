@@ -8,13 +8,13 @@ import 'package:mocktail/mocktail.dart';
 import 'package:ngdart/angular.dart' show ChangeDetectorRef;
 import 'package:test/test.dart';
 
-class MockChangeDetectorRef extends Mock implements ChangeDetectorRef {}
+class MockChangeDetectorRef extends Mock implements ChangeDetectorRef;
 
-abstract class CounterEvent {}
+abstract class CounterEvent;
 
-class Increment extends CounterEvent {}
+class Increment extends CounterEvent;
 
-class Decrement extends CounterEvent {}
+class Decrement extends CounterEvent;
 
 // ignore: prefer_file_naming_conventions
 class CounterBloc extends Bloc<CounterEvent, int> {

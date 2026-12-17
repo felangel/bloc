@@ -8,13 +8,13 @@ import 'package:ngdart/angular.dart';
   template: '<counter-page></counter-page>',
   directives: [CounterPageComponent],
 )
-class AppComponent {}
+class AppComponent;
 
-abstract class CounterEvent {}
+abstract class CounterEvent;
 
-class CounterIncrementPressed extends CounterEvent {}
+class CounterIncrementPressed extends CounterEvent;
 
-class CounterDecrementPressed extends CounterEvent {}
+class CounterDecrementPressed extends CounterEvent;
 
 // ignore: prefer_file_naming_conventions
 class CounterBloc extends Bloc<CounterEvent, int> {
