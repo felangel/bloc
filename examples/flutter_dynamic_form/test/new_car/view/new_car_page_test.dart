@@ -1,15 +1,15 @@
 import 'package:bloc_test/bloc_test.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dynamic_form/new_car/new_car.dart';
 import 'package:flutter_dynamic_form/new_car_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockNewCarRepository extends Mock implements NewCarRepository {}
+class MockNewCarRepository extends Mock implements NewCarRepository;
 
 class MockNewCarBloc extends MockBloc<NewCarEvent, NewCarState>
-    implements NewCarBloc {}
+    implements NewCarBloc;
 
 extension on WidgetTester {
   Future<void> pumpNewCarPage(NewCarRepository newCarRepository) {

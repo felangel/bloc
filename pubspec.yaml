@@ -23,3 +23,4 @@ workspace:
   - examples/flutter_bloc_with_stream
   - examples/flutter_complex_list
   - examples/flutter_counter
+  - examples/flutter_dynamic_form
