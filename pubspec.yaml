@@ -33,3 +33,5 @@ workspace:
   - examples/flutter_weather
   - examples/flutter_weather/packages/**
   - examples/flutter_wizard
+  - examples/flutter_todos
+  - examples/flutter_todos/packages/**
