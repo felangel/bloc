@@ -30,3 +30,5 @@ workspace:
   - examples/flutter_login/packages/**
   - examples/flutter_shopping_cart
   - examples/flutter_timer
+  - examples/flutter_weather
+  - examples/flutter_weather/packages/**

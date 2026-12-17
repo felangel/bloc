@@ -16,7 +16,7 @@ class WeatherCubit extends HydratedCubit<WeatherState> {
   Future<void> fetchWeather(String? city) async {
     if (city == null || city.isEmpty) return;
 
-    emit(state.copyWith(status: WeatherStatus.loading));
+    emit(state.copyWith(status: .loading));
 
     try {
       final weather = Weather.fromRepository(
@@ -29,19 +29,19 @@ class WeatherCubit extends HydratedCubit<WeatherState> {
 
       emit(
         state.copyWith(
-          status: WeatherStatus.success,
+          status: .success,
           temperatureUnits: units,
           weather: weather.copyWith(temperature: Temperature(value: value)),
         ),
       );
     } on Exception {
-      emit(state.copyWith(status: WeatherStatus.failure));
+      emit(state.copyWith(status: .failure));
     }
   }
 
   Future<void> refreshWeather() async {
     if (!state.status.isSuccess) return;
-    if (state.weather == Weather.empty) return;
+    if (state.weather == .empty) return;
     try {
       final weather = Weather.fromRepository(
         await _weatherRepository.getWeather(state.weather.location),
@@ -53,7 +53,7 @@ class WeatherCubit extends HydratedCubit<WeatherState> {
 
       emit(
         state.copyWith(
-          status: WeatherStatus.success,
+          status: .success,
           temperatureUnits: units,
           weather: weather.copyWith(temperature: Temperature(value: value)),
         ),
@@ -74,7 +74,7 @@ class WeatherCubit extends HydratedCubit<WeatherState> {
     }
 
     final weather = state.weather;
-    if (weather != Weather.empty) {
+    if (weather != .empty) {
       final temperature = weather.temperature;
       final value = units.isCelsius
           ? temperature.value.toCelsius()
