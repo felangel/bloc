@@ -6,7 +6,7 @@ import 'package:formz/formz.dart';
 import 'package:mocktail/mocktail.dart';
 
 class MockAuthenticationRepository extends Mock
-    implements AuthenticationRepository {}
+    implements AuthenticationRepository;
 
 void main() {
   late AuthenticationRepository authenticationRepository;
@@ -33,7 +33,7 @@ void main() {
               username: 'username',
               password: 'password',
             ),
-          ).thenAnswer((_) => Future<String>.value('user'));
+          ).thenAnswer((_) => Future<String>.syncValue('user'));
         },
         build: () => LoginBloc(
           authenticationRepository: authenticationRepository,

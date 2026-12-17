@@ -8,7 +8,6 @@ class Username extends FormzInput<String, UsernameValidationError> {
 
   @override
   UsernameValidationError? validator(String value) {
-    if (value.isEmpty) return UsernameValidationError.empty;
-    return null;
+    return value.isEmpty ? .empty : null;
   }
 }

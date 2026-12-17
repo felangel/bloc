@@ -1,10 +1,10 @@
 import 'package:authentication_repository/authentication_repository.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_login/authentication/authentication.dart';
 import 'package:flutter_login/home/home.dart';
 import 'package:flutter_login/login/login.dart';
 import 'package:flutter_login/splash/splash.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:user_repository/user_repository.dart';
 
 class App extends StatelessWidget {
@@ -52,17 +52,17 @@ class _AppViewState extends State<AppView> {
         return BlocListener<AuthenticationBloc, AuthenticationState>(
           listener: (context, state) {
             switch (state.status) {
-              case AuthenticationStatus.authenticated:
+              case .authenticated:
                 _navigator.pushAndRemoveUntil<void>(
                   HomePage.route(),
                   (route) => false,
                 );
-              case AuthenticationStatus.unauthenticated:
+              case .unauthenticated:
                 _navigator.pushAndRemoveUntil<void>(
                   LoginPage.route(),
                   (route) => false,
                 );
-              case AuthenticationStatus.unknown:
+              case .unknown:
                 break;
             }
           },

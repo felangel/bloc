@@ -2,9 +2,9 @@ part of 'login_bloc.dart';
 
 final class LoginState extends Equatable {
   const LoginState({
-    this.status = FormzSubmissionStatus.initial,
-    this.username = const Username.pure(),
-    this.password = const Password.pure(),
+    this.status = .initial,
+    this.username = const .pure(),
+    this.password = const .pure(),
     this.isValid = false,
   });
 
