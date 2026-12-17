@@ -7,4 +7,4 @@ import 'package:ngdart/angular.dart';
   templateUrl: 'app_component.html',
   directives: [CounterPageComponent],
 )
-class AppComponent {}
+class AppComponent;
