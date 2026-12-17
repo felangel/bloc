@@ -4,7 +4,7 @@ import 'package:flutter_dynamic_form/new_car_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockNewCarRepository extends Mock implements NewCarRepository {}
+class MockNewCarRepository extends Mock implements NewCarRepository;
 
 void main() {
   group('MyApp', () {
