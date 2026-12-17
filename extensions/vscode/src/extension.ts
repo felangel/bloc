@@ -1,12 +1,4 @@
-import * as _ from "lodash";
-
-import {
-  commands,
-  ExtensionContext,
-  languages,
-  window,
-  workspace,
-} from "vscode";
+import { commands, ExtensionContext, languages, workspace } from "vscode";
 import { BlocCodeActionProvider } from "./code-actions";
 import {
   convertToMultiBlocListener,
@@ -35,55 +27,73 @@ export function activate(context: ExtensionContext) {
     analyzeDependencies();
   }
 
-  setShowContextMenu();
+  const pubspecs = workspace.createFileSystemWatcher("**/pubspec.yaml");
+  let refreshing = false;
+  let pending = false;
+
+  async function refreshContextMenu() {
+    if (refreshing) {
+      pending = true;
+      return;
+    }
+    refreshing = true;
+    try {
+      do {
+        pending = false;
+        await setShowContextMenu();
+      } while (pending);
+    } finally {
+      refreshing = false;
+    }
+  }
+
+  refreshContextMenu();
 
   context.subscriptions.push(
-    window.onDidChangeActiveTextEditor((_) => setShowContextMenu()),
-    workspace.onDidChangeWorkspaceFolders((_) => setShowContextMenu()),
-    workspace.onDidChangeTextDocument(async function (event) {
-      if (event.document.uri.fsPath.endsWith("pubspec.yaml")) {
-        setShowContextMenu(event.document.uri);
-      }
-    }),
+    pubspecs,
+    pubspecs.onDidCreate(refreshContextMenu),
+    pubspecs.onDidChange(refreshContextMenu),
+    pubspecs.onDidDelete(refreshContextMenu),
+    workspace.onDidChangeWorkspaceFolders(refreshContextMenu),
     commands.registerCommand("extension.new-bloc", newBloc),
     commands.registerCommand("extension.new-cubit", newCubit),
     commands.registerCommand(
       "extension.convert-multibloclistener",
-      convertToMultiBlocListener
+      convertToMultiBlocListener,
     ),
     commands.registerCommand(
       "extension.convert-multiblocprovider",
-      convertToMultiBlocProvider
+      convertToMultiBlocProvider,
     ),
     commands.registerCommand(
       "extension.convert-multirepositoryprovider",
-      convertToMultiRepositoryProvider
+      convertToMultiRepositoryProvider,
     ),
     commands.registerCommand("extension.wrap-blocbuilder", wrapWithBlocBuilder),
     commands.registerCommand(
       "extension.wrap-blocselector",
-      wrapWithBlocSelector
+      wrapWithBlocSelector,
     ),
     commands.registerCommand(
       "extension.wrap-bloclistener",
-      wrapWithBlocListener
+      wrapWithBlocListener,
     ),
     commands.registerCommand(
       "extension.wrap-blocconsumer",
-      wrapWithBlocConsumer
+      wrapWithBlocConsumer,
     ),
     commands.registerCommand(
       "extension.wrap-blocprovider",
-      wrapWithBlocProvider
+      wrapWithBlocProvider,
     ),
     commands.registerCommand(
       "extension.wrap-repositoryprovider",
-      wrapWithRepositoryProvider
+      wrapWithRepositoryProvider,
     ),
     languages.registerCodeActionsProvider(
       DART_FILE,
-      new BlocCodeActionProvider()
-    )
+      new BlocCodeActionProvider(),
+    ),
   );
 }
 
