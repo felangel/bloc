@@ -24,3 +24,4 @@ workspace:
   - examples/flutter_complex_list
   - examples/flutter_counter
   - examples/flutter_dynamic_form
+  - examples/flutter_form_validation
