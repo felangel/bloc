@@ -38,19 +38,10 @@ class PostBloc extends Bloc<PostEvent, PostState> {
 
     try {
       final posts = await _fetchPosts(startIndex: state.posts.length);
-
-      if (posts.isEmpty) {
-        return emit(state.copyWith(hasReachedMax: true));
-      }
-
-      emit(
-        state.copyWith(
-          status: PostStatus.success,
-          posts: [...state.posts, ...posts],
-        ),
-      );
-    } catch (_) {
-      emit(state.copyWith(status: PostStatus.failure));
+      if (posts.isEmpty) return emit(state.copyWith(hasReachedMax: true));
+      emit(state.copyWith(status: .success, posts: [...state.posts, ...posts]));
+    } on Exception {
+      emit(state.copyWith(status: .failure));
     }
   }
 
