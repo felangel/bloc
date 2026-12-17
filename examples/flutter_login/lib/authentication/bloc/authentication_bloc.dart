@@ -29,16 +29,16 @@ class AuthenticationBloc
       _authenticationRepository.status,
       onData: (status) async {
         switch (status) {
-          case AuthenticationStatus.unauthenticated:
+          case .unauthenticated:
             return emit(const AuthenticationState.unauthenticated());
-          case AuthenticationStatus.authenticated:
+          case .authenticated:
             final user = await _tryGetUser();
             return emit(
               user != null
                   ? AuthenticationState.authenticated(user)
                   : const AuthenticationState.unauthenticated(),
             );
-          case AuthenticationStatus.unknown:
+          case .unknown:
             return emit(const AuthenticationState.unknown());
         }
       },
@@ -57,7 +57,7 @@ class AuthenticationBloc
     try {
       final user = await _userRepository.getUser();
       return user;
-    } catch (_) {
+    } on Exception {
       return null;
     }
   }

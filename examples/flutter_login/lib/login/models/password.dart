@@ -8,7 +8,6 @@ class Password extends FormzInput<String, PasswordValidationError> {
 
   @override
   PasswordValidationError? validator(String value) {
-    if (value.isEmpty) return PasswordValidationError.empty;
-    return null;
+    return value.isEmpty ? .empty : null;
   }
 }

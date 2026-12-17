@@ -5,8 +5,8 @@ class User extends Equatable {
 
   final String id;
 
+  static const empty = User('-');
+
   @override
   List<Object> get props => [id];
-
-  static const empty = User('-');
 }

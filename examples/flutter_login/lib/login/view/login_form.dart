@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_login/login/login.dart';
 import 'package:formz/formz.dart';
+import 'package:material_ui/material_ui.dart';
 
 class LoginForm extends StatelessWidget {
   const LoginForm({super.key});
@@ -21,14 +21,9 @@ class LoginForm extends StatelessWidget {
       child: Align(
         alignment: const Alignment(0, -1 / 3),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _UsernameInput(),
-            const Padding(padding: EdgeInsets.all(12)),
-            _PasswordInput(),
-            const Padding(padding: EdgeInsets.all(12)),
-            _LoginButton(),
-          ],
+          spacing: 12,
+          mainAxisSize: .min,
+          children: [_UsernameInput(), _PasswordInput(), _LoginButton()],
         ),
       ),
     );
@@ -44,9 +39,9 @@ class _UsernameInput extends StatelessWidget {
 
     return TextField(
       key: const Key('loginForm_usernameInput_textField'),
-      onChanged: (username) {
-        context.read<LoginBloc>().add(LoginUsernameChanged(username));
-      },
+      onChanged: (username) => context.read<LoginBloc>().add(
+        LoginUsernameChanged(username),
+      ),
       decoration: InputDecoration(
         labelText: 'username',
         errorText: displayError != null ? 'invalid username' : null,
@@ -64,9 +59,9 @@ class _PasswordInput extends StatelessWidget {
 
     return TextField(
       key: const Key('loginForm_passwordInput_textField'),
-      onChanged: (password) {
-        context.read<LoginBloc>().add(LoginPasswordChanged(password));
-      },
+      onChanged: (password) => context.read<LoginBloc>().add(
+        LoginPasswordChanged(password),
+      ),
       obscureText: true,
       decoration: InputDecoration(
         labelText: 'password',

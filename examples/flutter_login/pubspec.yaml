@@ -1,25 +1,26 @@
 name: flutter_login
 description: A new Flutter project.
 version: 1.0.0+1
+resolution: workspace
 publish_to: none
 
 environment:
-  sdk: ^3.12.0
+  sdk: ^3.14.0
 
 dependencies:
   authentication_repository:
     path: packages/authentication_repository
   bloc: ^9.0.0
-  equatable: ^2.1.0-dev.0
+  equatable: ^3.0.0
   flutter:
     sdk: flutter
-  flutter_bloc: ^9.1.0
+  flutter_bloc: ^9.0.0
   formz: ^0.8.0
+  material_ui: ^1.0.0
   user_repository:
     path: packages/user_repository
 
 dev_dependencies:
-  bloc_lint: ^0.3.0
   bloc_test: ^10.0.0
   flutter_test:
     sdk: flutter

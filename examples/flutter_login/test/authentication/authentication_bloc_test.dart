@@ -6,9 +6,9 @@ import 'package:mocktail/mocktail.dart';
 import 'package:user_repository/user_repository.dart';
 
 class _MockAuthenticationRepository extends Mock
-    implements AuthenticationRepository {}
+    implements AuthenticationRepository;
 
-class _MockUserRepository extends Mock implements UserRepository {}
+class _MockUserRepository extends Mock implements UserRepository;
 
 void main() {
   const user = User('id');
