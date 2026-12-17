@@ -12,28 +12,25 @@ import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 const _mockFirebaseUserUid = 'mock-uid';
 const _mockFirebaseUserEmail = 'mock-email';
 
-class MockCacheClient extends Mock implements CacheClient {}
+class MockCacheClient extends Mock implements CacheClient;
 
-class MockFirebaseAuth extends Mock implements firebase_auth.FirebaseAuth {}
+class MockFirebaseAuth extends Mock implements firebase_auth.FirebaseAuth;
 
 class MockFirebaseCore extends Mock
     with MockPlatformInterfaceMixin
-    implements FirebasePlatform {}
+    implements FirebasePlatform;
 
-class MockFirebaseUser extends Mock implements firebase_auth.User {}
+class MockFirebaseUser extends Mock implements firebase_auth.User;
 
-class MockGoogleSignIn extends Mock implements GoogleSignIn {}
+class MockGoogleSignIn extends Mock implements GoogleSignIn;
 
-class MockGoogleSignInAccount extends Mock implements GoogleSignInAccount {}
+class MockGoogleSignInAccount extends Mock implements GoogleSignInAccount;
 
-class MockGoogleSignInAuthentication extends Mock
-    implements GoogleSignInAuthentication {}
+class MockUserCredential extends Mock implements firebase_auth.UserCredential;
 
-class MockUserCredential extends Mock implements firebase_auth.UserCredential {}
+class FakeAuthCredential extends Fake implements firebase_auth.AuthCredential;
 
-class FakeAuthCredential extends Fake implements firebase_auth.AuthCredential {}
-
-class FakeAuthProvider extends Fake implements AuthProvider {}
+class FakeAuthProvider extends Fake implements AuthProvider;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -98,7 +95,7 @@ void main() {
             email: any(named: 'email'),
             password: any(named: 'password'),
           ),
-        ).thenAnswer((_) => Future.value(MockUserCredential()));
+        ).thenAnswer((_) => Future.syncValue(MockUserCredential()));
       });
 
       test('calls createUserWithEmailAndPassword', () async {
@@ -134,72 +131,124 @@ void main() {
     });
 
     group('loginWithGoogle', () {
-      const accessToken = 'access-token';
       const idToken = 'id-token';
 
+      late GoogleSignInAccount googleSignInAccount;
+
       setUp(() {
-        final googleSignInAuthentication = MockGoogleSignInAuthentication();
-        final googleSignInAccount = MockGoogleSignInAccount();
+        googleSignInAccount = MockGoogleSignInAccount();
+
+        // v7: `authentication` is a synchronous getter and only has an idToken.
+        when(() => googleSignInAccount.authentication).thenReturn(
+          const GoogleSignInAuthentication(idToken: idToken),
+        );
+        when(() => googleSignIn.initialize()).thenAnswer((_) async {});
         when(
-          () => googleSignInAuthentication.accessToken,
-        ).thenReturn(accessToken);
-        when(() => googleSignInAuthentication.idToken).thenReturn(idToken);
-        when(
-          () => googleSignInAccount.authentication,
-        ).thenAnswer((_) async => googleSignInAuthentication);
-        when(
-          () => googleSignIn.signIn(),
+          () => googleSignIn.authenticate(),
         ).thenAnswer((_) async => googleSignInAccount);
         when(
           () => firebaseAuth.signInWithCredential(any()),
-        ).thenAnswer((_) => Future.value(MockUserCredential()));
+        ).thenAnswer((_) => Future.syncValue(MockUserCredential()));
         when(
           () => firebaseAuth.signInWithPopup(any()),
-        ).thenAnswer((_) => Future.value(MockUserCredential()));
+        ).thenAnswer((_) => Future.syncValue(MockUserCredential()));
       });
 
-      test('calls signIn authentication, and signInWithCredential', () async {
+      test(
+        'calls initialize, authenticate, and signInWithCredential',
+        () async {
+          await authenticationRepository.logInWithGoogle();
+          verify(() => googleSignIn.initialize()).called(1);
+          verify(() => googleSignIn.authenticate()).called(1);
+          verify(() => firebaseAuth.signInWithCredential(any())).called(1);
+        },
+      );
+
+      test('passes the Google idToken to signInWithCredential', () async {
         await authenticationRepository.logInWithGoogle();
-        verify(() => googleSignIn.signIn()).called(1);
-        verify(() => firebaseAuth.signInWithCredential(any())).called(1);
+        final credential =
+            verify(
+                  () => firebaseAuth.signInWithCredential(captureAny()),
+                ).captured.single
+                as firebase_auth.OAuthCredential;
+        expect(credential.idToken, equals(idToken));
+        expect(credential.providerId, equals('google.com'));
       });
 
-      test(
-        'throws LogInWithGoogleFailure and calls signIn authentication, and '
-        'signInWithPopup when authCredential is null and kIsWeb is true',
-        () async {
-          authenticationRepository.isWeb = true;
-          await expectLater(
-            () => authenticationRepository.logInWithGoogle(),
-            throwsA(isA<LogInWithGoogleFailure>()),
-          );
-          verifyNever(() => googleSignIn.signIn());
-          verify(() => firebaseAuth.signInWithPopup(any())).called(1);
-        },
-      );
+      test('only initializes GoogleSignIn once across logins', () async {
+        await authenticationRepository.logInWithGoogle();
+        await authenticationRepository.logInWithGoogle();
+        verify(() => googleSignIn.initialize()).called(1);
+        verify(() => googleSignIn.authenticate()).called(2);
+      });
 
-      test(
-        'successfully calls signIn authentication, and '
-        'signInWithPopup when authCredential is not null and kIsWeb is true',
-        () async {
-          final credential = MockUserCredential();
-          when(
-            () => firebaseAuth.signInWithPopup(any()),
-          ).thenAnswer((_) async => credential);
-          when(() => credential.credential).thenReturn(FakeAuthCredential());
-          authenticationRepository.isWeb = true;
-          await expectLater(
-            authenticationRepository.logInWithGoogle(),
-            completes,
-          );
-          verifyNever(() => googleSignIn.signIn());
-          verify(() => firebaseAuth.signInWithPopup(any())).called(1);
-        },
-      );
+      test('retries initialize on the next login if it failed', () async {
+        var initializeCalls = 0;
+        when(() => googleSignIn.initialize()).thenAnswer((_) async {
+          if (initializeCalls++ == 0) throw Exception('init failed');
+        });
 
-      test('succeeds when signIn succeeds', () {
+        await expectLater(
+          authenticationRepository.logInWithGoogle(),
+          throwsA(isA<LogInWithGoogleFailure>()),
+        );
+        await expectLater(
+          authenticationRepository.logInWithGoogle(),
+          completes,
+        );
+
+        verify(() => googleSignIn.initialize()).called(2);
+        verify(() => googleSignIn.authenticate()).called(1);
+      });
+
+      test('succeeds when authenticate succeeds', () {
         expect(authenticationRepository.logInWithGoogle(), completes);
       });
+
+      test(
+        'throws LogInWithGoogleFailure when the user cancels sign in',
+        () async {
+          when(() => googleSignIn.authenticate()).thenThrow(
+            const GoogleSignInException(
+              code: GoogleSignInExceptionCode.canceled,
+            ),
+          );
+          await expectLater(
+            authenticationRepository.logInWithGoogle(),
+            throwsA(
+              isA<LogInWithGoogleFailure>().having(
+                (f) => f.message,
+                'message',
+                'Sign in was cancelled.',
+              ),
+            ),
+          );
+          verifyNever(() => firebaseAuth.signInWithCredential(any()));
+        },
+      );
+
+      test(
+        'throws LogInWithGoogleFailure with the description '
+        'when authenticate throws another GoogleSignInException',
+        () async {
+          when(() => googleSignIn.authenticate()).thenThrow(
+            const GoogleSignInException(
+              code: GoogleSignInExceptionCode.clientConfigurationError,
+              description: 'bad config',
+            ),
+          );
+          await expectLater(
+            authenticationRepository.logInWithGoogle(),
+            throwsA(
+              isA<LogInWithGoogleFailure>().having(
+                (f) => f.message,
+                'message',
+                'bad config',
+              ),
+            ),
+          );
+        },
+      );
 
       test('throws LogInWithGoogleFailure when exception occurs', () async {
         when(
@@ -208,6 +257,39 @@ void main() {
         expect(
           authenticationRepository.logInWithGoogle(),
           throwsA(isA<LogInWithGoogleFailure>()),
+        );
+      });
+
+      group('on web', () {
+        setUp(() => authenticationRepository.isWeb = true);
+
+        test(
+          'calls signInWithPopup only, without GoogleSignIn '
+          'or signInWithCredential',
+          () async {
+            await expectLater(
+              authenticationRepository.logInWithGoogle(),
+              completes,
+            );
+            verify(() => firebaseAuth.signInWithPopup(any())).called(1);
+            verifyNever(() => googleSignIn.initialize());
+            verifyNever(() => googleSignIn.authenticate());
+            verifyNever(() => firebaseAuth.signInWithCredential(any()));
+          },
+        );
+
+        test(
+          'throws LogInWithGoogleFailure when signInWithPopup throws '
+          'FirebaseAuthException',
+          () async {
+            when(() => firebaseAuth.signInWithPopup(any())).thenThrow(
+              firebase_auth.FirebaseAuthException(code: 'popup-closed-by-user'),
+            );
+            await expectLater(
+              authenticationRepository.logInWithGoogle(),
+              throwsA(isA<LogInWithGoogleFailure>()),
+            );
+          },
         );
       });
     });
@@ -219,7 +301,7 @@ void main() {
             email: any(named: 'email'),
             password: any(named: 'password'),
           ),
-        ).thenAnswer((_) => Future.value(MockUserCredential()));
+        ).thenAnswer((_) => Future.syncValue(MockUserCredential()));
       });
 
       test('calls signInWithEmailAndPassword', () async {
@@ -264,12 +346,22 @@ void main() {
     });
 
     group('logOut', () {
-      test('calls signOut', () async {
+      setUp(() {
         when(() => firebaseAuth.signOut()).thenAnswer((_) async {});
-        when(() => googleSignIn.signOut()).thenAnswer((_) async => null);
+        when(() => googleSignIn.signOut()).thenAnswer((_) async {});
+      });
+
+      test('calls signOut', () async {
         await authenticationRepository.logOut();
         verify(() => firebaseAuth.signOut()).called(1);
         verify(() => googleSignIn.signOut()).called(1);
+      });
+
+      test('does not call GoogleSignIn.signOut on web', () async {
+        authenticationRepository.isWeb = true;
+        await authenticationRepository.logOut();
+        verify(() => firebaseAuth.signOut()).called(1);
+        verifyNever(() => googleSignIn.signOut());
       });
 
       test('throws LogOutFailure when signOut throws', () async {

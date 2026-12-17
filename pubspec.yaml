@@ -24,6 +24,8 @@ workspace:
   - examples/flutter_complex_list
   - examples/flutter_counter
   - examples/flutter_dynamic_form
+  - examples/flutter_firebase_login
+  - examples/flutter_firebase_login/packages/**
   - examples/flutter_form_validation
   - examples/flutter_infinite_list
   - examples/flutter_shopping_cart
