@@ -232,10 +232,7 @@ class AuthenticationRepository {
   Future<void> logInWithGoogle() async {
     try {
       if (isWeb) {
-        // signInWithPopup already signs the user in; no second call needed.
-        await _firebaseAuth.signInWithPopup(
-          firebase_auth.GoogleAuthProvider(),
-        );
+        await _firebaseAuth.signInWithPopup(firebase_auth.GoogleAuthProvider());
         return;
       }
 
