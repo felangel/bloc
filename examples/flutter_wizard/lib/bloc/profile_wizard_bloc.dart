@@ -5,7 +5,7 @@ part 'profile_wizard_event.dart';
 part 'profile_wizard_state.dart';
 
 class ProfileWizardBloc extends Bloc<ProfileWizardEvent, ProfileWizardState> {
-  ProfileWizardBloc() : super(ProfileWizardState.initial()) {
+  ProfileWizardBloc() : super(.initial()) {
     on<ProfileWizardNameSubmitted>((event, emit) {
       emit(state.copyWith(profile: state.profile.copyWith(name: event.name)));
     });
