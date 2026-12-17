@@ -8,9 +8,8 @@ part 'app_event.dart';
 part 'app_state.dart';
 
 class AppBloc extends Bloc<AppEvent, AppState> {
-  AppBloc({required AuthenticationRepository authenticationRepository})
-    : _authenticationRepository = authenticationRepository,
-      super(AppState(user: authenticationRepository.currentUser)) {
+  AppBloc({required this._authenticationRepository})
+    : super(AppState(user: _authenticationRepository.currentUser)) {
     on<AppUserSubscriptionRequested>(_onUserSubscriptionRequested);
     on<AppLogoutPressed>(_onLogoutPressed);
   }
@@ -20,18 +19,13 @@ class AppBloc extends Bloc<AppEvent, AppState> {
   Future<void> _onUserSubscriptionRequested(
     AppUserSubscriptionRequested event,
     Emitter<AppState> emit,
-  ) {
-    return emit.onEach(
-      _authenticationRepository.user,
-      onData: (user) => emit(AppState(user: user)),
-      onError: addError,
-    );
-  }
+  ) => emit.onEach(
+    _authenticationRepository.user,
+    onData: (user) => emit(AppState(user: user)),
+    onError: addError,
+  );
 
-  void _onLogoutPressed(
-    AppLogoutPressed event,
-    Emitter<AppState> emit,
-  ) {
+  void _onLogoutPressed(AppLogoutPressed event, Emitter<AppState> emit) {
     _authenticationRepository.logOut();
   }
 }

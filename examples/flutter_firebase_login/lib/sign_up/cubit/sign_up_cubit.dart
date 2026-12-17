@@ -30,7 +30,7 @@ class SignUpCubit extends Cubit<SignUpState> {
       emit(state.withSubmissionSuccess());
     } on SignUpWithEmailAndPasswordFailure catch (e) {
       emit(state.withSubmissionFailure(e.message));
-    } catch (_) {
+    } on Exception {
       emit(state.withSubmissionFailure());
     }
   }

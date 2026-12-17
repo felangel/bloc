@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
-
-const _avatarSize = 48.0;
+import 'package:material_ui/material_ui.dart';
 
 class Avatar extends StatelessWidget {
   const Avatar({super.key, this.photo});
 
   final String? photo;
+
+  static const _avatarSize = 48.0;
 
   @override
   Widget build(BuildContext context) {

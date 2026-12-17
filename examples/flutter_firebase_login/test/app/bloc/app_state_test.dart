@@ -4,7 +4,7 @@ import 'package:flutter_firebase_login/app/app.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockUser extends Mock implements User {}
+class MockUser extends Mock implements User;
 
 void main() {
   group(AppState, () {
