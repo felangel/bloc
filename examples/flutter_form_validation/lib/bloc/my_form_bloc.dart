@@ -21,9 +21,9 @@ class MyFormBloc extends Bloc<MyFormEvent, MyFormState> {
     final email = Email.dirty(event.email);
     emit(
       state.copyWith(
-        email: email.isValid ? email : Email.pure(event.email),
+        email: email.isValid ? email : .pure(event.email),
         isValid: Formz.validate([email, state.password]),
-        status: FormzSubmissionStatus.initial,
+        status: .initial,
       ),
     );
   }
@@ -32,9 +32,9 @@ class MyFormBloc extends Bloc<MyFormEvent, MyFormState> {
     final password = Password.dirty(event.password);
     emit(
       state.copyWith(
-        password: password.isValid ? password : Password.pure(event.password),
+        password: password.isValid ? password : .pure(event.password),
         isValid: Formz.validate([state.email, password]),
-        status: FormzSubmissionStatus.initial,
+        status: .initial,
       ),
     );
   }
@@ -45,7 +45,7 @@ class MyFormBloc extends Bloc<MyFormEvent, MyFormState> {
       state.copyWith(
         email: email,
         isValid: Formz.validate([email, state.password]),
-        status: FormzSubmissionStatus.initial,
+        status: .initial,
       ),
     );
   }
@@ -59,7 +59,7 @@ class MyFormBloc extends Bloc<MyFormEvent, MyFormState> {
       state.copyWith(
         password: password,
         isValid: Formz.validate([state.email, password]),
-        status: FormzSubmissionStatus.initial,
+        status: .initial,
       ),
     );
   }
@@ -75,13 +75,13 @@ class MyFormBloc extends Bloc<MyFormEvent, MyFormState> {
         email: email,
         password: password,
         isValid: Formz.validate([email, password]),
-        status: FormzSubmissionStatus.initial,
+        status: .initial,
       ),
     );
     if (state.isValid) {
-      emit(state.copyWith(status: FormzSubmissionStatus.inProgress));
+      emit(state.copyWith(status: .inProgress));
       await Future<void>.delayed(const Duration(seconds: 1));
-      emit(state.copyWith(status: FormzSubmissionStatus.success));
+      emit(state.copyWith(status: .success));
     }
   }
 }
