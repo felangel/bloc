@@ -32,7 +32,6 @@ export function activate(context: ExtensionContext) {
   let pending = false;
 
   async function refreshContextMenu() {
-    // Coalesce changes during a scan without losing the last update.
     if (refreshing) {
       pending = true;
       return;
@@ -60,41 +59,41 @@ export function activate(context: ExtensionContext) {
     commands.registerCommand("extension.new-cubit", newCubit),
     commands.registerCommand(
       "extension.convert-multibloclistener",
-      convertToMultiBlocListener
+      convertToMultiBlocListener,
     ),
     commands.registerCommand(
       "extension.convert-multiblocprovider",
-      convertToMultiBlocProvider
+      convertToMultiBlocProvider,
     ),
     commands.registerCommand(
       "extension.convert-multirepositoryprovider",
-      convertToMultiRepositoryProvider
+      convertToMultiRepositoryProvider,
     ),
     commands.registerCommand("extension.wrap-blocbuilder", wrapWithBlocBuilder),
     commands.registerCommand(
       "extension.wrap-blocselector",
-      wrapWithBlocSelector
+      wrapWithBlocSelector,
     ),
     commands.registerCommand(
       "extension.wrap-bloclistener",
-      wrapWithBlocListener
+      wrapWithBlocListener,
     ),
     commands.registerCommand(
       "extension.wrap-blocconsumer",
-      wrapWithBlocConsumer
+      wrapWithBlocConsumer,
     ),
     commands.registerCommand(
       "extension.wrap-blocprovider",
-      wrapWithBlocProvider
+      wrapWithBlocProvider,
     ),
     commands.registerCommand(
       "extension.wrap-repositoryprovider",
-      wrapWithRepositoryProvider
+      wrapWithRepositoryProvider,
     ),
     languages.registerCodeActionsProvider(
       DART_FILE,
-      new BlocCodeActionProvider()
-    )
+      new BlocCodeActionProvider(),
+    ),
   );
 }
 

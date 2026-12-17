@@ -24,7 +24,7 @@ export async function setShowContextMenu(): Promise<void> {
     try {
       const pubspecs = await workspace.findFiles(
         "**/pubspec.yaml",
-        "{**/build/**,**/.dart_tool/**,**/.fvm/**,**/ios/Pods/**,**/.symlinks/**}"
+        "{**/build/**,**/.dart_tool/**,**/.fvm/**,**/ios/Pods/**,**/.symlinks/**}",
       );
       for (const pubspec of pubspecs) {
         if (await pubspecIncludesBloc(pubspec)) {
@@ -38,6 +38,6 @@ export async function setShowContextMenu(): Promise<void> {
   commands.executeCommand(
     "setContext",
     "bloc.showContextMenu",
-    await workspaceIncludesBloc()
+    await workspaceIncludesBloc(),
   );
 }
