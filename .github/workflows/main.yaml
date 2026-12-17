@@ -177,11 +177,6 @@ jobs:
               - ./.github/workflows/main.yaml
               - ./.github/actions/flutter_package/action.yaml
               - examples/flutter_infinite_list/**
-            flutter_login:
-              - ./.github/codecov.yml
-              - ./.github/workflows/main.yaml
-              - ./.github/actions/flutter_package/action.yaml
-              - examples/flutter_login/**
             flutter_shopping_cart:
               - ./.github/codecov.yml
               - ./.github/workflows/main.yaml
