@@ -1,0 +1,21 @@
+---
+import { Code } from '@astrojs/starlight/components';
+
+const code = `
+import 'package:bloc/bloc.dart';
+
+sealed class CounterEvent {
+  const CounterEvent();
+}
+
+final class CounterIncremented extends CounterEvent {
+  const CounterIncremented();
+}
+
+class CounterBloc extends Bloc<CounterEvent, int> {
+  CounterBloc() : super(0);
+}
+`;
+---
+
+<Code code={code} lang="dart" title="counter_bloc.dart" />

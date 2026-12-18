@@ -1,0 +1,54 @@
+---
+title: Prefer Sealed Events
+description: The prefer_sealed_events rule.
+---
+
+import { Badge } from '@astrojs/starlight/components';
+import EnableRuleSnippet from '~/components/lint-rules/EnableRuleSnippet.astro';
+import BadSnippet from '~/components/lint-rules/prefer_sealed_events/BadSnippet.mdx';
+import GoodSnippet from '~/components/lint-rules/prefer_sealed_events/GoodSnippet.astro';
+
+<div class="badges">
+	<Badge text="new" />
+	<Badge text="dart" variant="note" />
+</div>
+
+Prefer declaring the events of a `Bloc` as a `sealed` base class with `final`
+subclasses.
+
+:::note
+
+This lint rule was introduced in version `0.4.6` of
+[`package:bloc_lint`](https://pub.dev/packages/bloc_lint)
+
+:::
+
+## Rationale
+
+The events of a `Bloc` are a closed set: the `Bloc` registers a handler for each
+of them. When the events are a `sealed` class with `final` subclasses, a
+`switch` over an event is exhaustive and an event cannot be subclassed outside
+of its library. With an `abstract` class and plain subclasses, neither is true.
+
+The event type is taken from the first type argument of the `Bloc` (`Bloc`,
+`HydratedBloc`, or `ReplayBloc`) declared in the same file, or from the file
+name of a `*_event.dart` file (e.g. `CounterEvent` in `counter_event.dart`).
+
+## Examples
+
+**Prefer** `sealed` event base classes with `final` subclasses.
+
+**BAD**:
+
+<BadSnippet />
+
+**GOOD**:
+
+<GoodSnippet />
+
+## Enable
+
+To enable the `prefer_sealed_events` rule, add it to your
+`analysis_options.yaml` under `bloc` > `rules`:
+
+<EnableRuleSnippet name="prefer_sealed_events" />
