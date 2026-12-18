@@ -1,0 +1,24 @@
+---
+import { Code } from '@astrojs/starlight/components';
+
+const code = `
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class CounterPage extends StatelessWidget {
+  const CounterPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final count = context.select<CounterBloc, int>((bloc) => bloc.state);
+
+    return TextButton(
+      onPressed: () => context.read<CounterBloc>().add(CounterIncrement()),
+      child: Text('Count: \$count'),
+    );
+  }
+}
+`;
+---
+
+<Code code={code} lang="dart" title="counter_page.dart" />
