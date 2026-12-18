@@ -1,16 +1,16 @@
 import 'package:bloc_test/bloc_test.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_todos/home/home.dart';
 import 'package:flutter_todos/stats/stats.dart';
 import 'package:flutter_todos/todos_overview/todos_overview.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mockingjay/mockingjay.dart';
 import 'package:todos_repository/todos_repository.dart';
 
 import '../../helpers/helpers.dart';
 
-class MockHomeCubit extends MockCubit<HomeState> implements HomeCubit {}
+class MockHomeCubit extends MockCubit<HomeState> implements HomeCubit;
 
 void main() {
   late TodosRepository todosRepository;
@@ -18,7 +18,7 @@ void main() {
   group('HomePage', () {
     setUp(() {
       todosRepository = MockTodosRepository();
-      when(todosRepository.getTodos).thenAnswer((_) => const Stream.empty());
+      when(todosRepository.getTodos).thenAnswer((_) => const .empty());
     });
 
     testWidgets('renders HomeView', (tester) async {

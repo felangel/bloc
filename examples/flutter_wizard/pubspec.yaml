@@ -1,20 +1,20 @@
 name: flutter_wizard
 description: A new Flutter project.
 version: 1.0.0+1
+resolution: workspace
 publish_to: none
 
 environment:
-  sdk: ^3.12.0
+  sdk: ^3.14.0
 
 dependencies:
   bloc: ^9.0.0
-  equatable: ^2.1.0-dev.0
+  equatable: ^3.0.0
   flow_builder: ^0.1.0
   flutter:
     sdk: flutter
-  flutter_bloc: ^9.1.0
+  flutter_bloc: ^9.0.0
+  material_ui: ^1.0.0
 
 flutter:
   uses-material-design: true
-dev_dependencies:
-  bloc_lint: ^0.3.0

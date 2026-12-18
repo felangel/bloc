@@ -1,3 +1,12 @@
+# 9.1.4
+
+- fix: use the provided bloc when the explicit bloc is removed ([#5000](https://github.com/felangel/bloc/pull/5000))
+
+# 9.1.3
+
+- refactor(deps): migrate to Dart 3
+- refactor(deps): upgrade minimum Dart SDK version to 3.14
+
 # 9.1.2
 
 - refactor: upgrade to `bloc_lint: ^0.4.0` ([#4995](https://github.com/felangel/bloc/pull/4995))

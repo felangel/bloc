@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_shopping_cart/cart/cart.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CartPage extends StatelessWidget {
   const CartPage({super.key});
@@ -15,10 +15,7 @@ class CartPage extends StatelessWidget {
         child: Column(
           children: [
             Expanded(
-              child: Padding(
-                padding: EdgeInsets.all(32),
-                child: CartList(),
-              ),
+              child: Padding(padding: .all(32), child: CartList()),
             ),
             Divider(height: 4, color: Colors.black),
             CartTotal(),
@@ -35,33 +32,28 @@ class CartList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final itemNameStyle = Theme.of(context).textTheme.titleLarge;
-
     return BlocBuilder<CartBloc, CartState>(
-      builder: (context, state) {
-        return switch (state) {
-          CartLoading() => const CircularProgressIndicator(),
-          CartError() => const Text('Something went wrong!'),
-          CartLoaded() => ListView.separated(
-            itemCount: state.cart.items.length,
-            separatorBuilder: (_, _) => const SizedBox(height: 4),
-            itemBuilder: (context, index) {
-              final item = state.cart.items[index];
-              return Material(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
+      builder: (context, state) => switch (state) {
+        CartLoading() => const CircularProgressIndicator(),
+        CartError() => const Text('Something went wrong!'),
+        CartLoaded() => ListView.separated(
+          itemCount: state.cart.items.length,
+          separatorBuilder: (_, _) => const SizedBox(height: 4),
+          itemBuilder: (context, index) {
+            final item = state.cart.items[index];
+            return Material(
+              shape: RoundedRectangleBorder(borderRadius: .circular(16)),
+              clipBehavior: .hardEdge,
+              child: ListTile(
+                leading: const Icon(Icons.done),
+                title: Text(item.name, style: itemNameStyle),
+                onLongPress: () => context.read<CartBloc>().add(
+                  CartItemRemoved(item),
                 ),
-                clipBehavior: Clip.hardEdge,
-                child: ListTile(
-                  leading: const Icon(Icons.done),
-                  title: Text(item.name, style: itemNameStyle),
-                  onLongPress: () {
-                    context.read<CartBloc>().add(CartItemRemoved(item));
-                  },
-                ),
-              );
-            },
-          ),
-        };
+              ),
+            );
+          },
+        ),
       },
     );
   }
@@ -80,21 +72,19 @@ class CartTotal extends StatelessWidget {
       height: 200,
       child: Center(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: .center,
+          spacing: 24,
           children: [
             BlocBuilder<CartBloc, CartState>(
-              builder: (context, state) {
-                return switch (state) {
-                  CartLoading() => const CircularProgressIndicator(),
-                  CartError() => const Text('Something went wrong!'),
-                  CartLoaded() => Text(
-                    '\$${state.cart.totalPrice}',
-                    style: hugeStyle,
-                  ),
-                };
+              builder: (context, state) => switch (state) {
+                CartLoading() => const CircularProgressIndicator(),
+                CartError() => const Text('Something went wrong!'),
+                CartLoaded() => Text(
+                  '\$${state.cart.totalPrice}',
+                  style: hugeStyle,
+                ),
               },
             ),
-            const SizedBox(width: 24),
             ElevatedButton(
               onPressed: () {
                 ScaffoldMessenger.of(context).showSnackBar(

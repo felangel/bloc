@@ -29,7 +29,7 @@ void main() {
         Directory(
           path.join(Directory.current.path, '.cache'),
         ).deleteSync(recursive: true);
-      } catch (_) {}
+      } on Exception catch (_) {}
     });
 
     test('NIL constructor', () {

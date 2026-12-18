@@ -1,7 +1,7 @@
 import 'package:flutter_shopping_cart/cart/cart.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-class FakeCart extends Fake implements Cart {}
+class FakeCart extends Fake implements Cart;
 
 void main() {
   group('CartState', () {

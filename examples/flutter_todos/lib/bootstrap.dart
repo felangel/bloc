@@ -19,6 +19,5 @@ void bootstrap({required TodosApi todosApi}) {
   };
 
   Bloc.observer = const AppBlocObserver();
-
   runApp(App(createTodosRepository: () => TodosRepository(todosApi: todosApi)));
 }

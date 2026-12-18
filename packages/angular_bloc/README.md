@@ -174,7 +174,7 @@ At this point we have successfully separated our presentational layer from our b
 
 ## Dart Versions
 
-- Dart 2: >= 2.19.0
+- Dart 3: >= 3.14.0
 
 ## Examples
 

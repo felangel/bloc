@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_firebase_login/app/app.dart';
 import 'package:flutter_firebase_login/home/home.dart';
+import 'package:material_ui/material_ui.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -10,31 +10,30 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
     final user = context.select((AppBloc bloc) => bloc.state.user);
     return Scaffold(
       appBar: AppBar(
         title: const Text('Home'),
-        actions: <Widget>[
+        actions: [
           IconButton(
             key: const Key('homePage_logout_iconButton'),
             icon: const Icon(Icons.exit_to_app),
-            onPressed: () {
-              context.read<AppBloc>().add(const AppLogoutPressed());
-            },
+            onPressed: () => context.read<AppBloc>().add(
+              const AppLogoutPressed(),
+            ),
           ),
         ],
       ),
       body: Align(
         alignment: const Alignment(0, -1 / 3),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
+          spacing: 4,
+          mainAxisSize: .min,
+          children: [
             Avatar(photo: user.photo),
-            const SizedBox(height: 4),
-            Text(user.email ?? '', style: textTheme.titleLarge),
-            const SizedBox(height: 4),
-            Text(user.name ?? '', style: textTheme.headlineSmall),
+            Text(user.email ?? '', style: theme.textTheme.titleLarge),
+            Text(user.name ?? '', style: theme.textTheme.headlineSmall),
           ],
         ),
       ),

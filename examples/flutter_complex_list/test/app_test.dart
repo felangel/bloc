@@ -1,17 +1,17 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_complex_list/app.dart';
 import 'package:flutter_complex_list/complex_list/complex_list.dart';
 import 'package:flutter_complex_list/repository.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockRepository extends Mock implements Repository {}
+class _MockRepository extends Mock implements Repository;
 
 void main() {
   late Repository repository;
 
   setUp(() {
-    repository = MockRepository();
+    repository = _MockRepository();
   });
 
   group(App, () {

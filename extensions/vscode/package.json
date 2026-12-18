@@ -2,7 +2,7 @@
   "name": "bloc",
   "displayName": "bloc",
   "description": "Support for the bloc library and provides tools for effectively creating blocs for both Flutter and AngularDart apps.",
-  "version": "6.8.15",
+  "version": "6.8.16",
   "publisher": "FelixAngelov",
   "bugs": {
     "url": "https://github.com/felangel/bloc/issues",
@@ -256,7 +256,7 @@
     "mkdirp": "^0.5.1",
     "node-fetch": "^2.0.0",
     "rimraf": "^3.0.2",
-    "semver": "^6.3.1",
+    "semver": "^6.3.2",
     "uuid": "^14.0.0",
     "vscode-languageclient": "^7.0.0"
   }

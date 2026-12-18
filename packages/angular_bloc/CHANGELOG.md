@@ -1,3 +1,7 @@
+# 10.0.0-dev.7
+
+- refactor(deps): upgrade minimum Dart SDK version to 3.14
+
 # 10.0.0-dev.6
 
 - refactor: minor cleanup and dependency adjustments

@@ -1,7 +1,4 @@
-include: ../../../../analysis_options.yaml
+include: ../../analysis_options.yaml
 analyzer:
   exclude:
     - lib/**/*.g.dart
-linter:
-  rules:
-    public_member_api_docs: false

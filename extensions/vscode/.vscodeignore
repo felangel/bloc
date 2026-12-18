@@ -3,6 +3,7 @@
 node_modules
 out/**
 src/**
+test/**
 .gitignore
 vsc-extension-quickstart.md
 webpack.config.js

@@ -1,21 +1,22 @@
 name: flutter_dynamic_form
 description: A new Flutter project.
+resolution: workspace
 version: 1.0.0+1
 publish_to: none
 
 environment:
-  sdk: ^3.12.0
+  sdk: ^3.14.0
 
 dependencies:
   bloc: ^9.0.0
   bloc_concurrency: ^0.3.0
-  equatable: ^2.1.0-dev.0
+  equatable: ^3.0.0
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.0
+  material_ui: ^1.0.0
 
 dev_dependencies:
-  bloc_lint: ^0.3.0
   bloc_test: ^10.0.0
   flutter_test:
     sdk: flutter

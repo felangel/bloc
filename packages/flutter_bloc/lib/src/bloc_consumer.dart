@@ -64,11 +64,11 @@ class BlocConsumer<B extends StateStreamable<S>, S> extends StatefulWidget {
   const BlocConsumer({
     required this.builder,
     required this.listener,
-    Key? key,
+    super.key,
     this.bloc,
     this.buildWhen,
     this.listenWhen,
-  }) : super(key: key);
+  });
 
   /// The [bloc] that the [BlocConsumer] will interact with.
   /// If omitted, [BlocConsumer] will automatically perform a lookup using
@@ -133,8 +133,10 @@ class _BlocConsumerState<B extends StateStreamable<S>, S>
   @override
   void didUpdateWidget(BlocConsumer<B, S> oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final oldBloc = oldWidget.bloc ?? context.read<B>();
-    final currentBloc = widget.bloc ?? oldBloc;
+    B? providedBloc;
+    B getProvidedBloc() => providedBloc ??= context.read<B>();
+    final oldBloc = oldWidget.bloc ?? getProvidedBloc();
+    final currentBloc = widget.bloc ?? getProvidedBloc();
     if (oldBloc != currentBloc) _bloc = currentBloc;
   }
 

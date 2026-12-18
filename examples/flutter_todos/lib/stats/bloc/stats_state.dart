@@ -4,7 +4,7 @@ enum StatsStatus { initial, loading, success, failure }
 
 final class StatsState extends Equatable {
   const StatsState({
-    this.status = StatsStatus.initial,
+    this.status = .initial,
     this.completedTodos = 0,
     this.activeTodos = 0,
   });

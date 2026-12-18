@@ -8,9 +8,9 @@ import 'package:mocktail/mocktail.dart';
 import 'package:path/path.dart' as path;
 import 'package:test/test.dart';
 
-class _MockLinter extends Mock implements Linter {}
+class _MockLinter extends Mock implements Linter;
 
-class _MockLogger extends Mock implements Logger {}
+class _MockLogger extends Mock implements Logger;
 
 void main() {
   group('bloc lint', () {

@@ -2,7 +2,7 @@ import 'package:flutter_shopping_cart/cart/cart.dart';
 import 'package:flutter_shopping_cart/catalog/catalog.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-class FakeItem extends Fake implements Item {}
+class FakeItem extends Fake implements Item;
 
 void main() {
   group('CartEvent', () {

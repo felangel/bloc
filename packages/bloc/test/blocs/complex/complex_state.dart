@@ -1,7 +1,7 @@
 part of 'complex_bloc.dart';
 
 @immutable
-abstract class ComplexState {}
+abstract class ComplexState;
 
 class ComplexStateA extends ComplexState {
   @override

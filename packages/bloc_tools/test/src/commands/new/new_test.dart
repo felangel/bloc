@@ -5,17 +5,17 @@ import 'package:mason/mason.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:test/test.dart';
 
-class _MockLogger extends Mock implements Logger {}
+class _MockLogger extends Mock implements Logger;
 
-class _MockProgress extends Mock implements Progress {}
+class _MockProgress extends Mock implements Progress;
 
-class _MockMasonBundle extends Mock implements MasonBundle {}
+class _MockMasonBundle extends Mock implements MasonBundle;
 
-class _MockMasonGenerator extends Mock implements MasonGenerator {}
+class _MockMasonGenerator extends Mock implements MasonGenerator;
 
-class _MockGeneratorHooks extends Mock implements GeneratorHooks {}
+class _MockGeneratorHooks extends Mock implements GeneratorHooks;
 
-class _FakeGeneratorTarget extends Fake implements GeneratorTarget {}
+class _FakeGeneratorTarget extends Fake implements GeneratorTarget;
 
 void main() {
   group('bloc new', () {

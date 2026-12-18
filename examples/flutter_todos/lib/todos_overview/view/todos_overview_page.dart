@@ -1,9 +1,9 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_todos/edit_todo/view/edit_todo_page.dart';
 import 'package:flutter_todos/l10n/l10n.dart';
 import 'package:flutter_todos/todos_overview/todos_overview.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:todos_repository/todos_repository.dart';
 
 class TodosOverviewPage extends StatelessWidget {
@@ -41,7 +41,7 @@ class TodosOverviewView extends StatelessWidget {
             listenWhen: (previous, current) =>
                 previous.status != current.status,
             listener: (context, state) {
-              if (state.status == TodosOverviewStatus.failure) {
+              if (state.status == .failure) {
                 ScaffoldMessenger.of(context)
                   ..hideCurrentSnackBar()
                   ..showSnackBar(
@@ -85,9 +85,9 @@ class TodosOverviewView extends StatelessWidget {
         child: BlocBuilder<TodosOverviewBloc, TodosOverviewState>(
           builder: (context, state) {
             if (state.todos.isEmpty) {
-              if (state.status == TodosOverviewStatus.loading) {
+              if (state.status == .loading) {
                 return const Center(child: CupertinoActivityIndicator());
-              } else if (state.status != TodosOverviewStatus.success) {
+              } else if (state.status != .success) {
                 return const SizedBox();
               } else {
                 return Center(

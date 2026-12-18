@@ -30,10 +30,10 @@ Future<void> main() async {
 }
 
 /// The events which `CounterBloc` will react to.
-abstract class CounterEvent {}
+abstract class CounterEvent;
 
 /// Notifies bloc to increment state.
-class CounterIncrementPressed extends CounterEvent {}
+class CounterIncrementPressed extends CounterEvent;
 
 /// A `CounterBloc` which handles converting `CounterEvent`s into `int`s.
 class CounterBloc extends Bloc<CounterEvent, int> {

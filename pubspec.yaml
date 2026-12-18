@@ -1,0 +1,37 @@
+name: root
+description: The workspace root for the bloc library monorepo.
+
+environment:
+  sdk: ^3.14.0
+
+dev_dependencies:
+  bloc_lint: ^0.4.0
+
+workspace:
+  # TODO(felangel): add to workspace once ngdart 8 is stable
+  # - packages/angular_bloc
+  - packages/bloc
+  - packages/bloc_concurrency
+  - packages/bloc_lint
+  - packages/bloc_test
+  - packages/bloc_tools
+  - packages/flutter_bloc
+  - packages/hydrated_bloc
+  - packages/replay_bloc
+
+  - examples/bloc_concurrency_visualizer
+  - examples/flutter_bloc_with_stream
+  - examples/flutter_complex_list
+  - examples/flutter_counter
+  - examples/flutter_dynamic_form
+  - examples/flutter_firebase_login
+  - examples/flutter_firebase_login/packages/**
+  - examples/flutter_form_validation
+  - examples/flutter_infinite_list
+  - examples/flutter_shopping_cart
+  - examples/flutter_timer
+  - examples/flutter_weather
+  - examples/flutter_weather/packages/**
+  - examples/flutter_wizard
+  - examples/flutter_todos
+  - examples/flutter_todos/packages/**

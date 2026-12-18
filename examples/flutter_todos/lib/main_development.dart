@@ -4,10 +4,6 @@ import 'package:local_storage_todos_api/local_storage_todos_api.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
-  final todosApi = LocalStorageTodosApi(
-    plugin: await SharedPreferences.getInstance(),
-  );
-
+  final todosApi = LocalStorageTodosApi(plugin: await .getInstance());
   bootstrap(todosApi: todosApi);
 }

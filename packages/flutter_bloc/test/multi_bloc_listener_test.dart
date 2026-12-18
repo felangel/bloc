@@ -1,7 +1,7 @@
 // ignore_for_file: prefer_file_naming_conventions
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CounterCubit extends Cubit<int> {
   CounterCubit() : super(0);
@@ -50,8 +50,9 @@ void main() {
       expect(statesB, expectedStatesB);
     });
 
-    testWidgets('calls listeners on state changes without explicit types',
-        (tester) async {
+    testWidgets('calls listeners on state changes without explicit types', (
+      tester,
+    ) async {
       final statesA = <int>[];
       const expectedStatesA = [1, 2];
       final counterCubitA = CounterCubit();

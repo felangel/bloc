@@ -4,9 +4,9 @@ import 'package:flutter_todos/todos_overview/todos_overview.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:todos_repository/todos_repository.dart';
 
-class MockTodosRepository extends Mock implements TodosRepository {}
+class MockTodosRepository extends Mock implements TodosRepository;
 
-class FakeTodo extends Fake implements Todo {}
+class FakeTodo extends Fake implements Todo;
 
 void main() {
   final mockTodos = [

@@ -1,8 +1,8 @@
 // ignore_for_file: prefer_file_naming_conventions
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CounterCubit extends Cubit<int> {
   CounterCubit({int seed = 0}) : super(seed);
@@ -215,6 +215,35 @@ void main() {
       counterCubit.increment();
       await tester.pumpAndSettle();
       expect(find.text('Selected: false'), findsOneWidget);
+    });
+
+    testWidgets('uses the provided bloc when the explicit bloc is removed', (
+      tester,
+    ) async {
+      final counter = CounterCubit();
+      final override = CounterCubit(seed: 101);
+
+      Widget app({CounterCubit? override}) => Directionality(
+        textDirection: .ltr,
+        child: BlocProvider.value(
+          value: counter,
+          child: BlocSelector<CounterCubit, int, bool>(
+            bloc: override,
+            selector: (state) => state.isEven,
+            builder: (context, state) => Text('isEven: $state'),
+          ),
+        ),
+      );
+
+      await tester.pumpWidget(app(override: override));
+      expect(find.text('isEven: false'), findsOneWidget);
+
+      await tester.pumpWidget(app());
+      expect(find.text('isEven: true'), findsOneWidget);
+
+      counter.increment();
+      await tester.pumpAndSettle();
+      expect(find.text('isEven: false'), findsOneWidget);
     });
 
     testWidgets('overrides debugFillProperties', (tester) async {

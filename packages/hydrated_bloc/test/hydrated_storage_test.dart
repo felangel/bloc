@@ -9,7 +9,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
-class MockBox extends Mock implements Box<dynamic> {}
+class MockBox extends Mock implements Box<dynamic>;
 
 void main() {
   group('HydratedStorage', () {
@@ -22,6 +22,7 @@ void main() {
       await storage.clear();
       try {
         await HydratedStorage.hive.deleteFromDisk();
+        // ignore: avoid_catches_without_on_clauses
       } catch (_) {}
     });
 

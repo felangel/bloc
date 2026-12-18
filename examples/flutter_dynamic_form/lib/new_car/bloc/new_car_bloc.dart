@@ -7,8 +7,7 @@ part 'new_car_event.dart';
 part 'new_car_state.dart';
 
 class NewCarBloc extends Bloc<NewCarEvent, NewCarState> {
-  NewCarBloc({required this._newCarRepository})
-    : super(const NewCarState.initial()) {
+  NewCarBloc({required this._newCarRepository}) : super(const .initial()) {
     on<NewCarEvent>(_onEvent, transformer: sequential());
   }
 
@@ -36,15 +35,10 @@ class NewCarBloc extends Bloc<NewCarEvent, NewCarState> {
     NewCarBrandChanged event,
     Emitter<NewCarState> emit,
   ) async {
-    emit(
-      NewCarState.modelsLoadInProgress(
-        brands: state.brands,
-        brand: event.brand,
-      ),
-    );
+    emit(.modelsLoadInProgress(brands: state.brands, brand: event.brand));
     final models = await _newCarRepository.fetchModels(brand: event.brand);
     emit(
-      NewCarState.modelsLoadSuccess(
+      .modelsLoadSuccess(
         brands: state.brands,
         brand: event.brand,
         models: models,
@@ -57,7 +51,7 @@ class NewCarBloc extends Bloc<NewCarEvent, NewCarState> {
     Emitter<NewCarState> emit,
   ) async {
     emit(
-      NewCarState.yearsLoadInProgress(
+      .yearsLoadInProgress(
         brands: state.brands,
         brand: state.brand,
         models: state.models,
@@ -69,7 +63,7 @@ class NewCarBloc extends Bloc<NewCarEvent, NewCarState> {
       model: event.model,
     );
     emit(
-      NewCarState.yearsLoadSuccess(
+      .yearsLoadSuccess(
         brands: state.brands,
         brand: state.brand,
         models: state.models,

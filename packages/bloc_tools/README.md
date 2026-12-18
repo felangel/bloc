@@ -110,3 +110,11 @@ Available commands:
 
 Run "bloc help <command>" for more information about a command.
 ```
+
+## Dart Versions
+
+- Dart 3: >= 3.14.0
+
+## Maintainers
+
+- [Felix Angelov](https://github.com/felangel)

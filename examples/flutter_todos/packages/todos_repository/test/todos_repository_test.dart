@@ -3,9 +3,9 @@ import 'package:test/test.dart';
 import 'package:todos_api/todos_api.dart';
 import 'package:todos_repository/todos_repository.dart';
 
-class MockTodosApi extends Mock implements TodosApi {}
+class MockTodosApi extends Mock implements TodosApi;
 
-class FakeTodo extends Fake implements Todo {}
+class FakeTodo extends Fake implements Todo;
 
 void main() {
   group('TodosRepository', () {

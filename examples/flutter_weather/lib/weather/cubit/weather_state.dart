@@ -3,19 +3,19 @@ part of 'weather_cubit.dart';
 enum WeatherStatus { initial, loading, success, failure }
 
 extension WeatherStatusX on WeatherStatus {
-  bool get isInitial => this == WeatherStatus.initial;
-  bool get isLoading => this == WeatherStatus.loading;
-  bool get isSuccess => this == WeatherStatus.success;
-  bool get isFailure => this == WeatherStatus.failure;
+  bool get isInitial => this == .initial;
+  bool get isLoading => this == .loading;
+  bool get isSuccess => this == .success;
+  bool get isFailure => this == .failure;
 }
 
 @JsonSerializable()
 final class WeatherState extends Equatable {
   WeatherState({
-    this.status = WeatherStatus.initial,
-    this.temperatureUnits = TemperatureUnits.celsius,
+    this.status = .initial,
+    this.temperatureUnits = .celsius,
     Weather? weather,
-  }) : weather = weather ?? Weather.empty;
+  }) : weather = weather ?? .empty;
 
   factory WeatherState.fromJson(Map<String, dynamic> json) =>
       _$WeatherStateFromJson(json);

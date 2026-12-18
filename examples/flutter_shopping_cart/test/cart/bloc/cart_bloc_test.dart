@@ -5,7 +5,7 @@ import 'package:flutter_shopping_cart/shopping_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockShoppingRepository extends Mock implements ShoppingRepository {}
+class MockShoppingRepository extends Mock implements ShoppingRepository;
 
 void main() {
   group('CartBloc', () {

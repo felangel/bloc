@@ -1,21 +1,18 @@
 import 'package:replay_bloc/replay_bloc.dart';
 
-abstract class CounterEvent extends ReplayEvent {}
+abstract class CounterEvent extends ReplayEvent;
 
-class Increment extends CounterEvent {}
+class Increment extends CounterEvent;
 
-class Decrement extends CounterEvent {}
+class Decrement extends CounterEvent;
 
 class CounterBloc extends ReplayBloc<CounterEvent, int> {
   CounterBloc({
-    int? limit,
-    void Function(ReplayEvent)? onEventCallback,
-    void Function(Transition<ReplayEvent, int>)? onTransitionCallback,
-    bool Function(int)? shouldReplayCallback,
-  })  : _onEventCallback = onEventCallback,
-        _onTransitionCallback = onTransitionCallback,
-        _shouldReplayCallback = shouldReplayCallback,
-        super(0, limit: limit) {
+    super.limit,
+    this._onEventCallback,
+    this._onTransitionCallback,
+    this._shouldReplayCallback,
+  }) : super(0) {
     on<Increment>((event, emit) => emit(state + 1));
     on<Decrement>((event, emit) => emit(state - 1));
   }

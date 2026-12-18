@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:todos_repository/todos_repository.dart';
 
 class TodoListTile extends StatelessWidget {
@@ -23,37 +23,31 @@ class TodoListTile extends StatelessWidget {
     return Dismissible(
       key: Key('todoListTile_dismissible_${todo.id}'),
       onDismissed: onDismissed,
-      direction: DismissDirection.endToStart,
+      direction: .endToStart,
       background: Container(
-        alignment: Alignment.centerRight,
+        alignment: .centerRight,
         color: theme.colorScheme.error,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: const Icon(
-          Icons.delete,
-          color: Color(0xAAFFFFFF),
-        ),
+        padding: const .symmetric(horizontal: 16),
+        child: const Icon(Icons.delete, color: Color(0xAAFFFFFF)),
       ),
       child: ListTile(
         onTap: onTap,
         title: Text(
           todo.title,
           maxLines: 1,
-          overflow: TextOverflow.ellipsis,
+          overflow: .ellipsis,
           style: !todo.isCompleted
               ? null
-              : TextStyle(
-                  color: captionColor,
-                  decoration: TextDecoration.lineThrough,
-                ),
+              : TextStyle(color: captionColor, decoration: .lineThrough),
         ),
         subtitle: Text(
           todo.description,
           maxLines: 1,
-          overflow: TextOverflow.ellipsis,
+          overflow: .ellipsis,
         ),
         leading: Checkbox(
           shape: const ContinuousRectangleBorder(
-            borderRadius: BorderRadius.all(Radius.circular(8)),
+            borderRadius: .all(.circular(8)),
           ),
           value: todo.isCompleted,
           onChanged: onToggleCompleted == null

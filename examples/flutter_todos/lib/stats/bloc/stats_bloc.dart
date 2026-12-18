@@ -16,16 +16,16 @@ class StatsBloc extends Bloc<StatsEvent, StatsState> {
     StatsSubscriptionRequested event,
     Emitter<StatsState> emit,
   ) async {
-    emit(state.copyWith(status: StatsStatus.loading));
+    emit(state.copyWith(status: .loading));
 
     await emit.forEach<List<Todo>>(
       _todosRepository.getTodos(),
       onData: (todos) => state.copyWith(
-        status: StatsStatus.success,
+        status: .success,
         completedTodos: todos.where((todo) => todo.isCompleted).length,
         activeTodos: todos.where((todo) => !todo.isCompleted).length,
       ),
-      onError: (_, _) => state.copyWith(status: StatsStatus.failure),
+      onError: (_, _) => state.copyWith(status: .failure),
     );
   }
 }

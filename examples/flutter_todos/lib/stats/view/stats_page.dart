@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_todos/l10n/l10n.dart';
 import 'package:flutter_todos/stats/stats.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:todos_repository/todos_repository.dart';
 
 class StatsPage extends StatelessWidget {
@@ -28,9 +28,7 @@ class StatsView extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.statsAppBarTitle),
-      ),
+      appBar: AppBar(title: Text(l10n.statsAppBarTitle)),
       body: Column(
         children: [
           ListTile(

@@ -10,9 +10,7 @@ import 'package:path/path.dart' as p;
 /// {@endtemplate}
 class LintCommand extends Command<int> {
   /// {@macro new_command}
-  LintCommand({required Logger logger, required Linter linter})
-    : _linter = linter,
-      _logger = logger;
+  LintCommand({required this._logger, required this._linter});
 
   @override
   String get summary => '$invocation\n$description';

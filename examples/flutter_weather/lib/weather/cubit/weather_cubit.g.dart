@@ -7,33 +7,27 @@ part of 'weather_cubit.dart';
 // **************************************************************************
 
 WeatherState _$WeatherStateFromJson(Map<String, dynamic> json) =>
-    $checkedCreate(
-      'WeatherState',
-      json,
-      ($checkedConvert) {
-        final val = WeatherState(
-          status: $checkedConvert(
-            'status',
-            (v) =>
-                $enumDecodeNullable(_$WeatherStatusEnumMap, v) ??
-                WeatherStatus.initial,
-          ),
-          temperatureUnits: $checkedConvert(
-            'temperature_units',
-            (v) =>
-                $enumDecodeNullable(_$TemperatureUnitsEnumMap, v) ??
-                TemperatureUnits.celsius,
-          ),
-          weather: $checkedConvert(
-            'weather',
-            (v) =>
-                v == null ? null : Weather.fromJson(v as Map<String, dynamic>),
-          ),
-        );
-        return val;
-      },
-      fieldKeyMap: const {'temperatureUnits': 'temperature_units'},
-    );
+    $checkedCreate('WeatherState', json, ($checkedConvert) {
+      final val = WeatherState(
+        status: $checkedConvert(
+          'status',
+          (v) =>
+              $enumDecodeNullable(_$WeatherStatusEnumMap, v) ??
+              WeatherStatus.initial,
+        ),
+        temperatureUnits: $checkedConvert(
+          'temperature_units',
+          (v) =>
+              $enumDecodeNullable(_$TemperatureUnitsEnumMap, v) ??
+              TemperatureUnits.celsius,
+        ),
+        weather: $checkedConvert(
+          'weather',
+          (v) => v == null ? null : Weather.fromJson(v as Map<String, dynamic>),
+        ),
+      );
+      return val;
+    }, fieldKeyMap: const {'temperatureUnits': 'temperature_units'});
 
 Map<String, dynamic> _$WeatherStateToJson(
   WeatherState instance,
