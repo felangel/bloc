@@ -14,6 +14,7 @@ export 'src/rules/rules.dart'
         AvoidPublicFields,
         PreferBloc,
         PreferBuildContextExtensions,
+        PreferContextSelect,
         PreferCubit,
         PreferFileNamingConventions,
         PreferVoidPublicCubitMethods;
