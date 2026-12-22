@@ -27,6 +27,7 @@ final allRules = <String, LintRuleBuilder>{
   AvoidPublicFields.rule: AvoidPublicFields.new,
   PreferBloc.rule: PreferBloc.new,
   PreferBuildContextExtensions.rule: PreferBuildContextExtensions.new,
+  PreferContextSelect.rule: PreferContextSelect.new,
   PreferCubit.rule: PreferCubit.new,
   PreferFileNamingConventions.rule: PreferFileNamingConventions.new,
   PreferVoidPublicCubitMethods.rule: PreferVoidPublicCubitMethods.new,

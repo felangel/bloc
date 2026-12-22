@@ -1,0 +1,58 @@
+---
+title: Prefer Context Select
+description: The prefer_context_select rule.
+---
+
+import { Badge } from '@astrojs/starlight/components';
+import EnableRuleSnippet from '~/components/lint-rules/EnableRuleSnippet.astro';
+import BadSnippet from '~/components/lint-rules/prefer_context_select/BadSnippet.mdx';
+import GoodSnippet from '~/components/lint-rules/prefer_context_select/GoodSnippet.astro';
+
+<div class="badges">
+	<Badge text="new" />
+	<Badge text="dart" variant="note" />
+</div>
+
+Prefer `context.select` over `context.watch` when a widget only uses some of
+the properties of a `Bloc` or `Cubit` state.
+
+:::note
+
+This lint rule was introduced in version `0.5.0` of
+[`package:bloc_lint`](https://pub.dev/packages/bloc_lint)
+
+:::
+
+## Rationale
+
+`context.watch` rebuilds the widget every time the `Bloc` or `Cubit` emits a
+new state, even when the properties the widget uses did not change.
+`context.select` only rebuilds the widget when the selected value changes, and
+makes it clear in `build` what the widget depends on.
+
+The rule reports `context.watch` when the watched state is only used to read
+its properties, either directly (`context.watch<MyBloc>().state.property`) or
+through a local variable. Watching the whole state, for example to pass it to
+another widget, is not reported.
+
+This rule is not part of the `recommended` set, because watching the whole
+state is often the right choice for small states.
+
+## Examples
+
+**Avoid** watching the whole state to read one of its properties.
+
+**BAD**:
+
+<BadSnippet />
+
+**GOOD**:
+
+<GoodSnippet />
+
+## Enable
+
+To enable the `prefer_context_select` rule, add it to your
+`analysis_options.yaml` under `bloc` > `rules`:
+
+<EnableRuleSnippet name="prefer_context_select" />
