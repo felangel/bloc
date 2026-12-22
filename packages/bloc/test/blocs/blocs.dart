@@ -1,3 +1,4 @@
+export 'add_error/add_error_bloc.dart';
 export 'async/async_bloc.dart';
 export 'complex/complex_bloc.dart';
 export 'counter/counter.dart';

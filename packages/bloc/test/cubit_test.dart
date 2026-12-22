@@ -65,6 +65,32 @@ void main() {
           () => observer.onError(cubit, expectedError, expectedStackTrace),
         ).called(1);
       });
+
+      test('captures a stack trace that starts at the caller '
+          'when no stack trace is provided', () {
+        late StackTrace capturedStackTrace;
+        AddErrorCubit(
+          onErrorCallback: (_, stackTrace) => capturedStackTrace = stackTrace,
+        ).reportError(Exception('fatal exception'));
+
+        expect(
+          '$capturedStackTrace'.split('\n').first,
+          contains('AddErrorCubit.reportError'),
+        );
+      }, testOn: 'vm');
+
+      test('captures a stack trace that starts at the override '
+          'when no stack trace is provided', () {
+        late StackTrace capturedStackTrace;
+        AddErrorOverrideCubit(
+          onErrorCallback: (_, stackTrace) => capturedStackTrace = stackTrace,
+        ).reportError(Exception('fatal exception'));
+
+        expect(
+          '$capturedStackTrace'.split('\n').first,
+          contains('AddErrorOverrideCubit.addError'),
+        );
+      }, testOn: 'vm');
     });
 
     group('onChange', () {
