@@ -84,15 +84,19 @@ class _Listener extends Listener {
     var usages = 0;
     Token? current = start.next;
     while (current != null && !current.isEof) {
-      if (current.type == TokenType.OPEN_CURLY_BRACKET) {
+      // `${` in a string interpolation is closed by a regular `}`.
+      if (current.type == TokenType.OPEN_CURLY_BRACKET ||
+          current.type == TokenType.STRING_INTERPOLATION_EXPRESSION) {
         depth++;
       } else if (current.type == TokenType.CLOSE_CURLY_BRACKET) {
         if (depth == 0) break;
         depth--;
       } else if (current.lexeme == name && current.isIdentifier) {
         final previous = current.previous;
-        // Skip `other.name`, which is a member of something else.
-        if (previous == null || !previous.isMemberAccess) {
+        // Skip `other.name`, which is a member of something else, and
+        // `name: value`, which is a named argument label.
+        if ((previous == null || !previous.isMemberAccess) &&
+            !current.isNamedArgumentLabel) {
           final next = current.next;
           if (next == null || !next.isMemberAccess) return false;
           if (!(next.next?.isPropertyRead ?? false)) return false;
@@ -123,6 +127,16 @@ extension on Token {
 
   bool get isMemberAccess {
     return type == TokenType.PERIOD || type == TokenType.QUESTION_PERIOD;
+  }
+
+  /// Whether this token is the label of a named argument, e.g. `state` in
+  /// `Details(state: value)`.
+  bool get isNamedArgumentLabel {
+    if (next?.type != TokenType.COLON) return false;
+    final previous = this.previous;
+    return previous != null &&
+        (previous.type == TokenType.OPEN_PAREN ||
+            previous.type == TokenType.COMMA);
   }
 
   /// Whether this token is the name of a property being read, as opposed to a

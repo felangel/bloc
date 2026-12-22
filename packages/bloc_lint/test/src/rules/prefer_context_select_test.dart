@@ -89,9 +89,111 @@ class MyWidget extends StatelessWidget {
 }
 ''',
       );
+
+      lintTest(
+        'a local variable of the watched state reads properties in closures',
+        rule: PreferContextSelect.new,
+        path: 'my_widget.dart',
+        content: '''
+import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class MyWidget extends StatelessWidget {
+  const MyWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final state = context.watch<CounterBloc>().state;
+                  ^^^^^^^^^^^^^
+    return GestureDetector(
+      onTap: () => print(state.count),
+      child: Builder(
+        builder: (context) {
+          return Text('\${state.count}');
+        },
+      ),
+    );
+  }
+}
+''',
+      );
+
+      lintTest(
+        'a local variable of the watched state reads a property in a named '
+        'argument with the same name',
+        rule: PreferContextSelect.new,
+        path: 'my_widget.dart',
+        content: '''
+import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class MyWidget extends StatelessWidget {
+  const MyWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final state = context.watch<CounterBloc>().state;
+                  ^^^^^^^^^^^^^
+    return Header(state: state.count);
+  }
+}
+''',
+      );
     });
 
     group('does not lint when', () {
+      lintTest(
+        'a local variable of the watched state reads a property and is '
+        'later passed as a whole',
+        rule: PreferContextSelect.new,
+        path: 'my_widget.dart',
+        content: '''
+import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class MyWidget extends StatelessWidget {
+  const MyWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final state = context.watch<CounterBloc>().state;
+    return Column(
+      children: [
+        Text('\${state.count}'),
+        Details(state: state),
+      ],
+    );
+  }
+}
+''',
+      );
+
+      lintTest(
+        'a local variable of the watched state is passed as a whole inside '
+        'a closure',
+        rule: PreferContextSelect.new,
+        path: 'my_widget.dart',
+        content: '''
+import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class MyWidget extends StatelessWidget {
+  const MyWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final state = context.watch<CounterBloc>().state;
+    return Builder(
+      builder: (context) {
+        if (state.isLoading) return const SizedBox();
+        return Details(state: state);
+      },
+    );
+  }
+}
+''',
+      );
+
       lintTest(
         'the whole watched state is used',
         rule: PreferContextSelect.new,
