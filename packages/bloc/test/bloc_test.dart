@@ -1434,6 +1434,20 @@ void main() {
         );
       });
 
+      test('addError captures a stack trace that starts at the event handler '
+          'when no stack trace is provided', () async {
+        late StackTrace capturedStackTrace;
+        final bloc = AddErrorBloc(
+          onErrorCallback: (_, stackTrace) => capturedStackTrace = stackTrace,
+        )..add(Exception('fatal exception'));
+        await bloc.close();
+
+        expect(
+          '$capturedStackTrace'.split('\n').first,
+          contains('AddErrorBloc._onException'),
+        );
+      }, testOn: 'vm');
+
       test('triggers onError from on<E>', () {
         final exception = Exception('fatal exception');
         runZonedGuarded(

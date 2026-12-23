@@ -137,6 +137,8 @@ abstract class BlocBase<State>
   }
 
   /// Reports an [error] which triggers [onError] with an optional [StackTrace].
+  // Breakpoints in this method only pause with `--show-invisible-frames`.
+  @pragma('vm:invisible')
   @protected
   @mustCallSuper
   @override
