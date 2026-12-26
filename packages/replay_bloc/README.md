@@ -61,6 +61,7 @@ void main() {
   // trigger a state change
   cubit.increment();
   print(cubit.state); // 1
+  print(cubit.history); // [0]
 
   // undo the change
   cubit.undo();
@@ -118,6 +119,7 @@ void main() {
   // wait for state to update
   await bloc.stream.first;
   print(bloc.state); // 1
+  print(bloc.history); // [0]
 
   // undo the change
   bloc.undo();

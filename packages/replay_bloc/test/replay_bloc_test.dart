@@ -13,6 +13,19 @@ void main() {
       });
     });
 
+    test('history is a read-only snapshot of previous states', () async {
+      final bloc = CounterBloc()..add(Increment());
+      await bloc.stream.first;
+      final history = bloc.history;
+      expect(history, [0]);
+      expect(() => history.add(42), throwsUnsupportedError);
+
+      bloc.clearHistory();
+      expect(bloc.history, isEmpty);
+      expect(history, [0]);
+      await bloc.close();
+    });
+
     group('canUndo', () {
       test('is false when no state changes have occurred', () async {
         final bloc = CounterBloc();

@@ -12,6 +12,29 @@ void main() {
       });
     });
 
+    test('history tracks the bounded undo stack in order', () async {
+      final cubit = CounterCubit(limit: 2);
+      expect(cubit.history, isEmpty);
+
+      cubit
+        ..increment()
+        ..increment()
+        ..increment();
+      expect(cubit.history, [1, 2]);
+      cubit.undo();
+      expect(cubit.history, [1]);
+      cubit.redo();
+      expect(cubit.history, [1, 2]);
+
+      cubit
+        ..undo()
+        ..set(10)
+        ..increment();
+      expect(cubit.history, [2, 10]);
+      expect(cubit.canRedo, isFalse);
+      await cubit.close();
+    });
+
     group('canUndo', () {
       test('is false when no state changes have occurred', () async {
         final cubit = CounterCubit();
@@ -100,6 +123,7 @@ void main() {
           ..increment()
           ..increment()
           ..increment();
+        expect(cubit.history, [0, 1, 2]);
         await Future<void>.delayed(Duration.zero);
         cubit
           ..undo()

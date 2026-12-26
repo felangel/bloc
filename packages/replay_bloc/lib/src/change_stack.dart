@@ -16,6 +16,8 @@ class _ChangeStack<T> {
     _trimHistory();
   }
 
+  List<T> get history => List<T>.unmodifiable(_history.map((c) => c._oldValue));
+
   bool get canRedo => _redos.any((c) => _shouldReplay(c._newValue));
   bool get canUndo => _history.any((c) => _shouldReplay(c._oldValue));
 
