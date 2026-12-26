@@ -80,6 +80,12 @@ mixin ReplayBlocMixin<Event extends ReplayEvent, State> on Bloc<Event, State> {
   /// By default there is no limit.
   set limit(int limit) => _changeStack.limit = limit;
 
+  /// An unmodifiable snapshot of previous states, oldest first.
+  ///
+  /// Excludes the current state and redo stack. States skipped by
+  /// [shouldReplay] are still included.
+  List<State> get history => _changeStack.history;
+
   @override
   // ignore: must_call_super
   void onTransition(covariant Transition<ReplayEvent, State> transition) {
