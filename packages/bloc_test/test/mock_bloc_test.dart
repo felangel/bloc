@@ -10,9 +10,9 @@ import 'blocs/blocs.dart';
 import 'cubits/cubits.dart';
 
 class MockCounterBloc extends MockBloc<CounterEvent, int>
-    implements CounterBloc {}
+    implements CounterBloc;
 
-class MockCounterCubit extends MockCubit<int> implements CounterCubit {}
+class MockCounterCubit extends MockCubit<int> implements CounterCubit;
 
 void main() {
   group('MockBloc', () {

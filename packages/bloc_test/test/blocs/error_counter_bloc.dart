@@ -2,7 +2,7 @@ import 'package:bloc/bloc.dart';
 
 import 'blocs.dart';
 
-class ErrorCounterBlocError extends Error {}
+class ErrorCounterBlocError extends Error;
 
 class ErrorCounterBloc extends Bloc<CounterEvent, int> {
   ErrorCounterBloc() : super(0) {

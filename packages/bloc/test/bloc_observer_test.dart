@@ -5,7 +5,7 @@ import 'package:test/test.dart';
 
 import 'blocs/blocs.dart';
 
-class _MockBlocObserver extends Mock implements BlocObserver {}
+class _MockBlocObserver extends Mock implements BlocObserver;
 
 class DefaultBlocObserver extends BlocObserver {
   const DefaultBlocObserver();

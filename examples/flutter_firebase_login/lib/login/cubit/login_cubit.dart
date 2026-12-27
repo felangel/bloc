@@ -26,7 +26,7 @@ class LoginCubit extends Cubit<LoginState> {
       emit(state.withSubmissionSuccess());
     } on LogInWithEmailAndPasswordFailure catch (e) {
       emit(state.withSubmissionFailure(e.message));
-    } catch (_) {
+    } on Exception {
       emit(state.withSubmissionFailure());
     }
   }
@@ -38,7 +38,7 @@ class LoginCubit extends Cubit<LoginState> {
       emit(state.withSubmissionSuccess());
     } on LogInWithGoogleFailure catch (e) {
       emit(state.withSubmissionFailure(e.message));
-    } catch (_) {
+    } on Exception {
       emit(state.withSubmissionFailure());
     }
   }

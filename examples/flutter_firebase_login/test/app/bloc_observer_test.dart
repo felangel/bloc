@@ -6,17 +6,17 @@ import 'package:bloc/bloc.dart';
 import 'package:flutter_firebase_login/app/app.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-class FakeBloc extends Fake implements Bloc<Object, Object> {}
+class FakeBloc extends Fake implements Bloc<Object, Object>;
 
-class FakeCubit extends Fake implements Cubit<Object> {}
+class FakeCubit extends Fake implements Cubit<Object>;
 
-class FakeEvent extends Fake implements Object {}
+class FakeEvent extends Fake implements Object;
 
-class FakeStackTrace extends Fake implements StackTrace {}
+class FakeStackTrace extends Fake implements StackTrace;
 
-class FakeChange extends Fake implements Change<Object> {}
+class FakeChange extends Fake implements Change<Object>;
 
-class FakeTransition extends Fake implements Transition<Object, Object> {}
+class FakeTransition extends Fake implements Transition<Object, Object>;
 
 void main() {
   group('AppBlocObserver', () {

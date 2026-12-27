@@ -108,8 +108,7 @@ void main() {
         expect(states, const <int>[1, 2, 3, 1]);
       });
 
-      test(
-          "doesn't skip states that would be filtered out by shouldReplay "
+      test("doesn't skip states that would be filtered out by shouldReplay "
           'at transition time but not at undo time', () async {
         var replayEvens = false;
         final states = <int>[];
@@ -285,8 +284,7 @@ void main() {
         expect(states, const <int>[1, 2, 1, 2]);
       });
 
-      test(
-          'does nothing when undos has occurred '
+      test('does nothing when undos has occurred '
           'followed by a new state change', () async {
         final states = <int>[];
         final bloc = CounterBloc();
@@ -305,8 +303,7 @@ void main() {
         expect(states, const <int>[1, 2, 1, 0]);
       });
 
-      test(
-          'redo does not redo states which were'
+      test('redo does not redo states which were'
           ' filtered out by shouldReplay at undo time', () async {
         final states = <int>[];
         final bloc = CounterBloc(shouldReplayCallback: (i) => !i.isEven);
@@ -328,8 +325,7 @@ void main() {
         expect(states, const <int>[1, 2, 3, 1, 3]);
       });
 
-      test(
-          'redo does not redo states which were'
+      test('redo does not redo states which were'
           ' filtered out by shouldReplay at transition time', () async {
         var replayEvens = false;
         final states = <int>[];
@@ -543,8 +539,7 @@ void main() {
         expect(states, const <int>[1, 2, 1, 2]);
       });
 
-      test(
-          'does nothing when undos has occurred '
+      test('does nothing when undos has occurred '
           'followed by a new state change', () async {
         final states = <int>[];
         final bloc = CounterBlocMixin();
@@ -563,5 +558,76 @@ void main() {
         expect(states, const <int>[1, 2, 1, 0]);
       });
     });
+
+    group('Bloc.observer', () {
+      test('uses the observer set at creation time', () async {
+        final previous = Bloc.observer;
+        addTearDown(() => Bloc.observer = previous);
+
+        final factories = {
+          'ReplayBloc': CounterBloc.new,
+          'ReplayBlocMixin': CounterBlocMixin.new,
+        };
+
+        for (final entry in factories.entries) {
+          final name = entry.key;
+          final create = entry.value;
+
+          final created = _RecordingObserver();
+          final replaced = _RecordingObserver();
+
+          Bloc.observer = created;
+          final bloc = create();
+          Bloc.observer = replaced;
+
+          bloc.add(Increment());
+          await Future<void>.delayed(Duration.zero);
+          bloc.undo();
+          await bloc.close();
+
+          expect(
+            created.events,
+            [
+              isA<Increment>(),
+              isA<ReplayEvent>().having((e) => '$e', 'toString', 'Undo'),
+            ],
+            reason: name,
+          );
+          expect(created.transitions, equals(2));
+          expect(created.changes, equals(2));
+
+          expect(replaced.events, isEmpty);
+          expect(replaced.transitions, equals(0));
+          expect(replaced.changes, equals(0));
+        }
+      });
+    });
   });
+}
+
+class _RecordingObserver extends BlocObserver {
+  final events = <Object?>[];
+  int transitions = 0;
+  int changes = 0;
+
+  @override
+  void onEvent(Bloc<dynamic, dynamic> bloc, Object? event) {
+    super.onEvent(bloc, event);
+    events.add(event);
+  }
+
+  @override
+  void onTransition(
+    Bloc<dynamic, dynamic> bloc,
+    Transition<dynamic, dynamic> transition,
+  ) {
+    super.onTransition(bloc, transition);
+    transitions++;
+  }
+
+  @override
+  void onChange(BlocBase<dynamic> bloc, Change<dynamic> change) {
+    super.onChange(bloc, change);
+    changes++;
+  }
 }

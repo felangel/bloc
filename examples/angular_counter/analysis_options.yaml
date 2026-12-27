@@ -4,3 +4,7 @@ analyzer:
   exclude: [build/**]
   errors:
     uri_has_not_been_generated: ignore
+
+linter:
+  rules:
+    empty_container_bodies: false

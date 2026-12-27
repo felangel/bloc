@@ -4,7 +4,7 @@ import 'counter_bloc.dart';
 
 class OnEventErrorBloc extends Bloc<CounterEvent, int> {
   OnEventErrorBloc({required this.exception}) : super(0) {
-    on<CounterEvent>((_, __) {});
+    on<CounterEvent>((_, _) {});
   }
 
   final Exception exception;

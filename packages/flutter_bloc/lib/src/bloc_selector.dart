@@ -30,9 +30,9 @@ class BlocSelector<B extends StateStreamable<S>, S, T> extends StatefulWidget {
   const BlocSelector({
     required this.selector,
     required this.builder,
-    Key? key,
+    super.key,
     this.bloc,
-  }) : super(key: key);
+  });
 
   /// The [bloc] that the [BlocSelector] will interact with.
   /// If omitted, [BlocSelector] will automatically perform a lookup using
@@ -84,8 +84,10 @@ class _BlocSelectorState<B extends StateStreamable<S>, S, T>
   @override
   void didUpdateWidget(BlocSelector<B, S, T> oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final oldBloc = oldWidget.bloc ?? context.read<B>();
-    final currentBloc = widget.bloc ?? oldBloc;
+    B? providedBloc;
+    B getProvidedBloc() => providedBloc ??= context.read<B>();
+    final oldBloc = oldWidget.bloc ?? getProvidedBloc();
+    final currentBloc = widget.bloc ?? getProvidedBloc();
     if (oldBloc != currentBloc) {
       _bloc = currentBloc;
       _state = widget.selector(_bloc.state);

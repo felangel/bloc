@@ -1,16 +1,16 @@
 import 'package:bloc/bloc.dart';
 
-abstract class ComplexEvent {}
+abstract class ComplexEvent;
 
-class ComplexEventA extends ComplexEvent {}
+class ComplexEventA extends ComplexEvent;
 
-class ComplexEventB extends ComplexEvent {}
+class ComplexEventB extends ComplexEvent;
 
-abstract class ComplexState {}
+abstract class ComplexState;
 
-class ComplexStateA extends ComplexState {}
+class ComplexStateA extends ComplexState;
 
-class ComplexStateB extends ComplexState {}
+class ComplexStateB extends ComplexState;
 
 class ComplexBloc extends Bloc<ComplexEvent, ComplexState> {
   ComplexBloc() : super(ComplexStateA()) {

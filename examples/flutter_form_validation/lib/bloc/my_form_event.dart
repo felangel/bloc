@@ -16,7 +16,7 @@ final class EmailChanged extends MyFormEvent {
   List<Object> get props => [email];
 }
 
-final class EmailUnfocused extends MyFormEvent {}
+final class EmailUnfocused extends MyFormEvent;
 
 final class PasswordChanged extends MyFormEvent {
   const PasswordChanged({required this.password});
@@ -27,6 +27,6 @@ final class PasswordChanged extends MyFormEvent {
   List<Object> get props => [password];
 }
 
-final class PasswordUnfocused extends MyFormEvent {}
+final class PasswordUnfocused extends MyFormEvent;
 
-final class FormSubmitted extends MyFormEvent {}
+final class FormSubmitted extends MyFormEvent;

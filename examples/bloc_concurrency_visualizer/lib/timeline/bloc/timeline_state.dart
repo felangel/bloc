@@ -1,6 +1,6 @@
 part of 'timeline_bloc.dart';
 
-class TimelineState extends Equatable {
+final class TimelineState extends Equatable {
   const TimelineState({this.tasks = const {}});
 
   final Map<String, Task> tasks;

@@ -1,12 +1,12 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_shopping_cart/app.dart';
 import 'package:flutter_shopping_cart/cart/cart.dart';
 import 'package:flutter_shopping_cart/catalog/catalog.dart';
 import 'package:flutter_shopping_cart/shopping_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockShoppingRepository extends Mock implements ShoppingRepository {}
+class MockShoppingRepository extends Mock implements ShoppingRepository;
 
 void main() {
   group('App', () {
@@ -17,6 +17,7 @@ void main() {
       when(shoppingRepository.loadCatalog).thenAnswer(
         (_) async => <String>['Orange Juice', 'Milk'],
       );
+      when(shoppingRepository.loadCartItems).thenAnswer((_) async => []);
     });
 
     testWidgets('renders CatalogPage', (tester) async {

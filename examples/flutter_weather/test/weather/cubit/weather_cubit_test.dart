@@ -13,9 +13,9 @@ const weatherCondition = weather_repository.WeatherCondition.rainy;
 const weatherTemperature = 9.8;
 
 class MockWeatherRepository extends Mock
-    implements weather_repository.WeatherRepository {}
+    implements weather_repository.WeatherRepository;
 
-class MockWeather extends Mock implements weather_repository.Weather {}
+class MockWeather extends Mock implements weather_repository.Weather;
 
 void main() {
   initHydratedStorage();
@@ -85,9 +85,9 @@ void main() {
         },
         build: () => weatherCubit,
         act: (cubit) => cubit.fetchWeather(weatherLocation),
-        expect: () => <WeatherState>[
-          WeatherState(status: WeatherStatus.loading),
-          WeatherState(status: WeatherStatus.failure),
+        expect: () => [
+          WeatherState(status: .loading),
+          WeatherState(status: .failure),
         ],
       );
 
@@ -96,7 +96,7 @@ void main() {
         build: () => weatherCubit,
         act: (cubit) => cubit.fetchWeather(weatherLocation),
         expect: () => <dynamic>[
-          WeatherState(status: WeatherStatus.loading),
+          WeatherState(status: .loading),
           isA<WeatherState>()
               .having((w) => w.status, 'status', WeatherStatus.success)
               .having(
@@ -118,13 +118,10 @@ void main() {
       blocTest<WeatherCubit, WeatherState>(
         'emits [loading, success] when getWeather returns (fahrenheit)',
         build: () => weatherCubit,
-        seed: () => WeatherState(temperatureUnits: TemperatureUnits.fahrenheit),
+        seed: () => WeatherState(temperatureUnits: .fahrenheit),
         act: (cubit) => cubit.fetchWeather(weatherLocation),
         expect: () => <dynamic>[
-          WeatherState(
-            status: WeatherStatus.loading,
-            temperatureUnits: TemperatureUnits.fahrenheit,
-          ),
+          WeatherState(status: .loading, temperatureUnits: .fahrenheit),
           isA<WeatherState>()
               .having((w) => w.status, 'status', WeatherStatus.success)
               .having(
@@ -158,7 +155,7 @@ void main() {
       blocTest<WeatherCubit, WeatherState>(
         'emits nothing when location is null',
         build: () => weatherCubit,
-        seed: () => WeatherState(status: WeatherStatus.success),
+        seed: () => WeatherState(status: .success),
         act: (cubit) => cubit.refreshWeather(),
         expect: () => <WeatherState>[],
         verify: (_) {
@@ -170,7 +167,7 @@ void main() {
         'invokes getWeather with correct location',
         build: () => weatherCubit,
         seed: () => WeatherState(
-          status: WeatherStatus.success,
+          status: .success,
           weather: Weather(
             location: weatherLocation,
             temperature: Temperature(value: weatherTemperature),
@@ -193,7 +190,7 @@ void main() {
         },
         build: () => weatherCubit,
         seed: () => WeatherState(
-          status: WeatherStatus.success,
+          status: .success,
           weather: Weather(
             location: weatherLocation,
             temperature: Temperature(value: weatherTemperature),
@@ -209,7 +206,7 @@ void main() {
         'emits updated weather (celsius)',
         build: () => weatherCubit,
         seed: () => WeatherState(
-          status: WeatherStatus.success,
+          status: .success,
           weather: Weather(
             location: weatherLocation,
             temperature: Temperature(value: 0),
@@ -241,8 +238,8 @@ void main() {
         'emits updated weather (fahrenheit)',
         build: () => weatherCubit,
         seed: () => WeatherState(
-          temperatureUnits: TemperatureUnits.fahrenheit,
-          status: WeatherStatus.success,
+          temperatureUnits: .fahrenheit,
+          status: .success,
           weather: Weather(
             location: weatherLocation,
             temperature: Temperature(value: 0),
@@ -277,7 +274,7 @@ void main() {
         build: () => weatherCubit,
         act: (cubit) => cubit.toggleUnits(),
         expect: () => <WeatherState>[
-          WeatherState(temperatureUnits: TemperatureUnits.fahrenheit),
+          WeatherState(temperatureUnits: .fahrenheit),
         ],
       );
 
@@ -286,24 +283,24 @@ void main() {
         'when status is success (celsius)',
         build: () => weatherCubit,
         seed: () => WeatherState(
-          status: WeatherStatus.success,
-          temperatureUnits: TemperatureUnits.fahrenheit,
+          status: .success,
+          temperatureUnits: .fahrenheit,
           weather: Weather(
             location: weatherLocation,
             temperature: Temperature(value: weatherTemperature),
             lastUpdated: DateTime(2020),
-            condition: WeatherCondition.rainy,
+            condition: .rainy,
           ),
         ),
         act: (cubit) => cubit.toggleUnits(),
         expect: () => <WeatherState>[
           WeatherState(
-            status: WeatherStatus.success,
+            status: .success,
             weather: Weather(
               location: weatherLocation,
               temperature: Temperature(value: weatherTemperature.toCelsius()),
               lastUpdated: DateTime(2020),
-              condition: WeatherCondition.rainy,
+              condition: .rainy,
             ),
           ),
         ],
@@ -314,26 +311,26 @@ void main() {
         'when status is success (fahrenheit)',
         build: () => weatherCubit,
         seed: () => WeatherState(
-          status: WeatherStatus.success,
+          status: .success,
           weather: Weather(
             location: weatherLocation,
             temperature: Temperature(value: weatherTemperature),
             lastUpdated: DateTime(2020),
-            condition: WeatherCondition.rainy,
+            condition: .rainy,
           ),
         ),
         act: (cubit) => cubit.toggleUnits(),
         expect: () => <WeatherState>[
           WeatherState(
-            status: WeatherStatus.success,
-            temperatureUnits: TemperatureUnits.fahrenheit,
+            status: .success,
+            temperatureUnits: .fahrenheit,
             weather: Weather(
               location: weatherLocation,
               temperature: Temperature(
                 value: weatherTemperature.toFahrenheit(),
               ),
               lastUpdated: DateTime(2020),
-              condition: WeatherCondition.rainy,
+              condition: .rainy,
             ),
           ),
         ],

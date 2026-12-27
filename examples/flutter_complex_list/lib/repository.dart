@@ -10,15 +10,13 @@ class Repository {
 
   Future<List<Item>> fetchItems() async {
     await Future<void>.delayed(Duration(seconds: _randomRange(1, 5)));
-    return List.of(_generateItemsList(10));
+    return _generateItemsList(10);
   }
 
-  List<Item> _generateItemsList(int length) {
-    return List.generate(
-      length,
-      (index) => Item(id: '$index', value: 'Item $index'),
-    );
-  }
+  List<Item> _generateItemsList(int length) => List.generate(
+    length,
+    (index) => Item(id: '$index', value: 'Item $index'),
+  );
 
   Future<void> deleteItem(String id) async {
     await Future<void>.delayed(Duration(seconds: _randomRange(1, 5)));

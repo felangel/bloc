@@ -5,11 +5,11 @@ import 'package:test/test.dart';
 import 'package:weather_repository/weather_repository.dart';
 
 class MockOpenMeteoApiClient extends Mock
-    implements open_meteo_api.OpenMeteoApiClient {}
+    implements open_meteo_api.OpenMeteoApiClient;
 
-class MockLocation extends Mock implements open_meteo_api.Location {}
+class MockLocation extends Mock implements open_meteo_api.Location;
 
-class MockWeather extends Mock implements open_meteo_api.Weather {}
+class MockWeather extends Mock implements open_meteo_api.Weather;
 
 void main() {
   group('WeatherRepository', () {
@@ -37,7 +37,7 @@ void main() {
       test('calls locationSearch with correct city', () async {
         try {
           await weatherRepository.getWeather(city);
-        } catch (_) {}
+        } on Exception catch (_) {}
         verify(() => weatherApiClient.locationSearch(city)).called(1);
       });
 
@@ -59,7 +59,7 @@ void main() {
         );
         try {
           await weatherRepository.getWeather(city);
-        } catch (_) {}
+        } on Exception catch (_) {}
         verify(
           () => weatherApiClient.getWeather(
             latitude: latitude,

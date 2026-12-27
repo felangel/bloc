@@ -39,10 +39,9 @@ Inizieremo creando un nuovo progetto Flutter.
 
 <FlutterCreateSnippet />
 
-Proprio come nel [tutorial login](/it/tutorials/flutter-login), creeremo
-pacchetti interni per strutturare meglio l'architettura dell'applicazione e
-mantenere confini chiari, massimizzando la riutilizzabilità e migliorando la
-testabilità.
+creeremo pacchetti interni per strutturare meglio l'architettura
+dell'applicazione e mantenere confini chiari, massimizzando la riutilizzabilità
+e migliorando la testabilità.
 
 In questo caso, i pacchetti
 [firebase_auth](https://pub.dev/packages/firebase_auth) e
@@ -214,10 +213,9 @@ come dipendenza esplicita del costruttore.
 
 ## App
 
-Proprio come nel [tutorial login](/it/tutorials/flutter-login), il nostro file
-`app.dart` fornisce all'applicazione un'istanza di `AuthenticationRepository`
-tramite `RepositoryProvider` e crea un'istanza di `AuthenticationBloc`
-rendendola disponibile.
+il nostro file `app.dart` fornisce all'applicazione un'istanza di
+`AuthenticationRepository` tramite `RepositoryProvider` e crea un'istanza di
+`AuthenticationBloc` rendendola disponibile.
 
 Successivamente, `AppView` utilizza l'`AuthenticationBloc` per gestire
 l'aggiornamento della route corrente in base all'`AuthenticationState`.

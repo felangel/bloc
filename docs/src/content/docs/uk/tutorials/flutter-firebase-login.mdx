@@ -41,9 +41,9 @@ import FlutterPubGetSnippet from '~/components/tutorials/FlutterPubGetSnippet.as
 
 <FlutterCreateSnippet />
 
-Як і в [підручнику з входу](/uk/tutorials/flutter-login), ми створимо внутрішні
-пакети для кращого шарування архітектури додатку та підтримки чітких меж, а
-також для максимального повторного використання та покращення тестованості.
+ми створимо внутрішні пакети для кращого шарування архітектури додатку та
+підтримки чітких меж, а також для максимального повторного використання та
+покращення тестованості.
 
 У цьому випадку пакети [firebase_auth](https://pub.dev/packages/firebase_auth)
 та [google_sign_in](https://pub.dev/packages/google_sign_in) будуть нашим шаром
@@ -205,11 +205,10 @@ import FlutterPubGetSnippet from '~/components/tutorials/FlutterPubGetSnippet.as
 
 ## App
 
-Як і в [підручнику з входу](/uk/tutorials/flutter-login), наш `app.dart` надає
-екземпляр `AuthenticationRepository` додатку через `RepositoryProvider`, а також
-створює та надає екземпляр `AuthenticationBloc`. Потім `AppView` споживає
-`AuthenticationBloc` та обробляє оновлення поточного маршруту на основі
-`AuthenticationState`.
+наш `app.dart` надає екземпляр `AuthenticationRepository` додатку через
+`RepositoryProvider`, а також створює та надає екземпляр `AuthenticationBloc`.
+Потім `AppView` споживає `AuthenticationBloc` та обробляє оновлення поточного
+маршруту на основі `AuthenticationState`.
 
 <RemoteCode
 	url="https://raw.githubusercontent.com/felangel/bloc/master/examples/flutter_firebase_login/lib/app/view/app.dart"

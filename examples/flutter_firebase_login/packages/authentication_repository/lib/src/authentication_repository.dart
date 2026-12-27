@@ -145,7 +145,7 @@ class LogInWithGoogleFailure implements Exception {
 }
 
 /// Thrown during the logout process if a failure occurs.
-class LogOutFailure implements Exception {}
+class LogOutFailure implements Exception;
 
 /// {@template authentication_repository}
 /// Repository which manages user authentication.
@@ -157,12 +157,14 @@ class AuthenticationRepository {
     firebase_auth.FirebaseAuth? firebaseAuth,
     GoogleSignIn? googleSignIn,
   }) : _cache = cache ?? CacheClient(),
-       _firebaseAuth = firebaseAuth ?? firebase_auth.FirebaseAuth.instance,
-       _googleSignIn = googleSignIn ?? GoogleSignIn.standard();
+       _firebaseAuth = firebaseAuth ?? .instance,
+       _googleSignIn = googleSignIn ?? .instance;
 
   final CacheClient _cache;
   final firebase_auth.FirebaseAuth _firebaseAuth;
   final GoogleSignIn _googleSignIn;
+
+  Future<void>? _googleSignInInitialization;
 
   /// Whether or not the current environment is web
   /// Should only be overridden for testing purposes. Otherwise,
@@ -215,31 +217,44 @@ class AuthenticationRepository {
     }
   }
 
+  Future<void> _ensureGoogleSignInInitialized() {
+    return _googleSignInInitialization ??= _googleSignIn
+        .initialize()
+        .catchError((Object error, StackTrace stackTrace) {
+          _googleSignInInitialization = null;
+          Error.throwWithStackTrace(error, stackTrace);
+        });
+  }
+
   /// Starts the Sign In with Google Flow.
   ///
   /// Throws a [LogInWithGoogleFailure] if an exception occurs.
   Future<void> logInWithGoogle() async {
     try {
-      late final firebase_auth.AuthCredential credential;
       if (isWeb) {
-        final googleProvider = firebase_auth.GoogleAuthProvider();
-        final userCredential = await _firebaseAuth.signInWithPopup(
-          googleProvider,
-        );
-        credential = userCredential.credential!;
-      } else {
-        final googleUser = await _googleSignIn.signIn();
-        final googleAuth = await googleUser!.authentication;
-        credential = firebase_auth.GoogleAuthProvider.credential(
-          accessToken: googleAuth.accessToken,
-          idToken: googleAuth.idToken,
-        );
+        await _firebaseAuth.signInWithPopup(firebase_auth.GoogleAuthProvider());
+        return;
       }
+
+      await _ensureGoogleSignInInitialized();
+
+      final googleUser = await _googleSignIn.authenticate();
+      final idToken = googleUser.authentication.idToken;
+      final credential = firebase_auth.GoogleAuthProvider.credential(
+        idToken: idToken,
+      );
 
       await _firebaseAuth.signInWithCredential(credential);
     } on firebase_auth.FirebaseAuthException catch (e, stackTrace) {
       Error.throwWithStackTrace(
         LogInWithGoogleFailure.fromCode(e.code),
+        stackTrace,
+      );
+    } on GoogleSignInException catch (e, stackTrace) {
+      Error.throwWithStackTrace(
+        e.code == GoogleSignInExceptionCode.canceled
+            ? const LogInWithGoogleFailure('Sign in was cancelled.')
+            : LogInWithGoogleFailure(e.description ?? 'Google sign in failed.'),
         stackTrace,
       );
     } on Exception catch (_, stackTrace) {
@@ -283,7 +298,7 @@ class AuthenticationRepository {
     try {
       await Future.wait([
         _firebaseAuth.signOut(),
-        _googleSignIn.signOut(),
+        if (!isWeb) _googleSignIn.signOut(),
       ]);
     } on Exception catch (_, stackTrace) {
       Error.throwWithStackTrace(LogOutFailure(), stackTrace);

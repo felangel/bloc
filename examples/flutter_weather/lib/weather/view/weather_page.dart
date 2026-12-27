@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_weather/search/search.dart';
 import 'package:flutter_weather/settings/settings.dart';
 import 'package:flutter_weather/weather/weather.dart';
+import 'package:material_ui/material_ui.dart';
 
 class WeatherPage extends StatelessWidget {
   const WeatherPage({super.key});
@@ -23,19 +23,15 @@ class WeatherPage extends StatelessWidget {
       ),
       body: Center(
         child: BlocBuilder<WeatherCubit, WeatherState>(
-          builder: (context, state) {
-            return switch (state.status) {
-              WeatherStatus.initial => const WeatherEmpty(),
-              WeatherStatus.loading => const WeatherLoading(),
-              WeatherStatus.failure => const WeatherError(),
-              WeatherStatus.success => WeatherPopulated(
-                weather: state.weather,
-                units: state.temperatureUnits,
-                onRefresh: () {
-                  return context.read<WeatherCubit>().refreshWeather();
-                },
-              ),
-            };
+          builder: (context, state) => switch (state.status) {
+            .initial => const WeatherEmpty(),
+            .loading => const WeatherLoading(),
+            .failure => const WeatherError(),
+            .success => WeatherPopulated(
+              weather: state.weather,
+              units: state.temperatureUnits,
+              onRefresh: () => context.read<WeatherCubit>().refreshWeather(),
+            ),
           },
         ),
       ),

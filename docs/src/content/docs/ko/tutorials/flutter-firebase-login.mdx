@@ -35,9 +35,8 @@ import FlutterPubGetSnippet from '~/components/tutorials/FlutterPubGetSnippet.as
 
 <FlutterCreateSnippet />
 
-[로그인 튜토리얼](/ko/tutorials/flutter-login)처럼 내부 패키지를 만들어서 앱
-아키텍처를 더 잘 계층화하고, 명확한 경계를 유지하며, 재사용성과 테스트 용이성을
-높입니다.
+처럼 내부 패키지를 만들어서 앱 아키텍처를 더 잘 계층화하고, 명확한 경계를
+유지하며, 재사용성과 테스트 용이성을 높입니다.
 
 이 경우 [firebase_auth](https://pub.dev/packages/firebase_auth)와
 [google_sign_in](https://pub.dev/packages/google_sign_in) 패키지가 데이터
@@ -192,11 +191,10 @@ Android에서 `google-services.json`을, iOS에서 `GoogleService-Info.plist`와
 
 ## App
 
-[로그인 튜토리얼](/ko/tutorials/flutter-login)처럼 `app.dart`는
-`RepositoryProvider`를 통해 앱에 `AuthenticationRepository` 인스턴스를 제공하고,
-`AuthenticationBloc` 인스턴스도 생성해서 제공합니다. 그런 다음 `AppView`가
-`AuthenticationBloc`을 사용하고 `AuthenticationState`에 따라 현재 라우트를
-업데이트합니다.
+처럼 `app.dart`는 `RepositoryProvider`를 통해 앱에 `AuthenticationRepository`
+인스턴스를 제공하고, `AuthenticationBloc` 인스턴스도 생성해서 제공합니다. 그런
+다음 `AppView`가 `AuthenticationBloc`을 사용하고 `AuthenticationState`에 따라
+현재 라우트를 업데이트합니다.
 
 <RemoteCode
 	url="https://raw.githubusercontent.com/felangel/bloc/master/examples/flutter_firebase_login/lib/app/view/app.dart"

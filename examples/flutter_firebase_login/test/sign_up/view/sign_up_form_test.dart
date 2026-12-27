@@ -1,11 +1,11 @@
 import 'package:bloc_test/bloc_test.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_firebase_login/sign_up/sign_up.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockSignUpCubit extends MockCubit<SignUpState> implements SignUpCubit {}
+class MockSignUpCubit extends MockCubit<SignUpState> implements SignUpCubit;
 
 void main() {
   const signUpButtonKey = Key('signUpForm_continue_raisedButton');

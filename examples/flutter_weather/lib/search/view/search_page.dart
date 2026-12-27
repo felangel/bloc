@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SearchPage extends StatefulWidget {
   const SearchPage._();
@@ -30,7 +30,7 @@ class _SearchPageState extends State<SearchPage> {
         children: [
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.all(8),
+              padding: const .all(8),
               child: TextField(
                 controller: _textController,
                 decoration: const InputDecoration(

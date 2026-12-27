@@ -68,6 +68,7 @@ class LanguageServer {
       ..onInitialized((params) async {
         if (_root != null) _reportDiagnostics(uri: _root!);
       })
+      ..onShutdown(() async {})
       ..onExit(_connection.close);
 
     await _connection.listen();

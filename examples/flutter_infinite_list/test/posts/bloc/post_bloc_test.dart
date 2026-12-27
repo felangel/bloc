@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:mocktail/mocktail.dart';
 
-class MockClient extends Mock implements http.Client {}
+class MockClient extends Mock implements http.Client;
 
 Uri _postsUrl({required int start}) {
   return Uri.https(

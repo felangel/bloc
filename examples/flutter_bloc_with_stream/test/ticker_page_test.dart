@@ -1,24 +1,22 @@
 // ignore_for_file: prefer_const_constructors
 
 import 'package:bloc_test/bloc_test.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_bloc_with_stream/bloc/ticker_bloc.dart';
 import 'package:flutter_bloc_with_stream/main.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockTickerBloc extends MockBloc<TickerEvent, TickerState>
-    implements TickerBloc {}
+    implements TickerBloc;
 
 extension on WidgetTester {
-  Future<void> pumpTickerPage(TickerBloc tickerBloc) {
-    return pumpWidget(
-      MaterialApp(
-        home: BlocProvider.value(value: tickerBloc, child: TickerPage()),
-      ),
-    );
-  }
+  Future<void> pumpTickerPage(TickerBloc tickerBloc) => pumpWidget(
+    MaterialApp(
+      home: BlocProvider.value(value: tickerBloc, child: TickerPage()),
+    ),
+  );
 }
 
 void main() {
@@ -59,7 +57,7 @@ void main() {
         'every 1 second', (tester) async {
       whenListen(
         tickerBloc,
-        Stream.periodic(Duration(seconds: 1), TickerTickSuccess.new).take(3),
+        .periodic(Duration(seconds: 1), TickerTickSuccess.new).take(3),
         initialState: TickerInitial(),
       );
 

@@ -1,7 +1,7 @@
 import 'package:flow_builder/flow_builder.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_wizard/bloc/profile_wizard_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const MyApp());
 
@@ -107,7 +107,7 @@ class _ProfileNameFormState extends State<ProfileNameForm> {
       appBar: AppBar(title: const Text('Name')),
       body: Center(
         child: Padding(
-          padding: const EdgeInsets.all(8),
+          padding: const .all(8),
           child: Column(
             children: <Widget>[
               TextField(
@@ -151,16 +151,16 @@ class _ProfileAgeFormState extends State<ProfileAgeForm> {
       appBar: AppBar(title: const Text('Age')),
       body: Center(
         child: Padding(
-          padding: const EdgeInsets.all(8),
+          padding: const .all(8),
           child: Column(
             children: <Widget>[
               TextField(
-                onChanged: (value) => setState(() => _age = int.parse(value)),
+                onChanged: (value) => setState(() => _age = .parse(value)),
                 decoration: const InputDecoration(
                   labelText: 'Age',
                   hintText: '42',
                 ),
-                keyboardType: TextInputType.number,
+                keyboardType: .number,
               ),
               ElevatedButton(
                 onPressed: _age != null

@@ -8,7 +8,7 @@ import 'package:uuid/uuid.dart';
 
 void unawaited(Future<void>? _) {}
 
-class MockStorage extends Mock implements Storage {}
+class MockStorage extends Mock implements Storage;
 
 class MyUuidHydratedBloc extends HydratedBloc<String, String?> {
   MyUuidHydratedBloc() : super(const Uuid().v4());
@@ -21,7 +21,7 @@ class MyUuidHydratedBloc extends HydratedBloc<String, String?> {
     try {
       // ignore: avoid_dynamic_calls
       return json['value'] as String;
-    } catch (_) {
+    } on Exception catch (_) {
       return null;
     }
   }
@@ -39,14 +39,12 @@ class MyHydratedBlocWithCustomStorage extends HydratedBloc<int, int> {
   int? fromJson(Map<String, dynamic> json) => json['value'] as int?;
 }
 
-abstract class CounterEvent {}
+abstract class CounterEvent;
 
-class Increment extends CounterEvent {}
+class Increment extends CounterEvent;
 
 class MyCallbackHydratedBloc extends HydratedBloc<CounterEvent, int> {
-  MyCallbackHydratedBloc({void Function(dynamic)? onFromJsonCalled})
-      : _onFromJsonCalled = onFromJsonCalled,
-        super(0) {
+  MyCallbackHydratedBloc({this._onFromJsonCalled}) : super(0) {
     on<Increment>((event, emit) => emit(state + 1));
   }
 
@@ -84,9 +82,7 @@ class MyHydratedBloc extends HydratedBloc<int, int> {
 }
 
 class MyMultiHydratedBloc extends HydratedBloc<int, int> {
-  MyMultiHydratedBloc(String id)
-      : _id = id,
-        super(0);
+  MyMultiHydratedBloc(String id) : _id = id, super(0);
 
   final String _id;
 
@@ -104,12 +100,8 @@ class MyMultiHydratedBloc extends HydratedBloc<int, int> {
 }
 
 class MyErrorThrowingBloc extends HydratedBloc<Object, int> {
-  MyErrorThrowingBloc({
-    void Function(Object error, StackTrace stackTrace)? onErrorCallback,
-    bool superOnError = true,
-  })  : _onErrorCallback = onErrorCallback,
-        _superOnError = superOnError,
-        super(0) {
+  MyErrorThrowingBloc({this._onErrorCallback, this._superOnError = true})
+    : super(0) {
     on<Object>((event, emit) => emit(state + 1));
   }
 
@@ -163,29 +155,31 @@ void main() {
     });
 
     test(
-        'reads from storage once upon initialization w/custom storagePrefix/id',
-        () {
-      const storagePrefix = '__storagePrefix__';
-      const id = '__id__';
-      MyHydratedBloc(id, storagePrefix);
-      verify<dynamic>(() => storage.read('$storagePrefix$id')).called(1);
-    });
-
-    test('writes to storage when onChange is called w/custom storagePrefix/id',
-        () {
-      const change = Change(
-        currentState: 0,
-        nextState: 0,
-      );
-      const expected = <String, int>{'value': 0};
-      const storagePrefix = '__storagePrefix__';
-      const id = '__id__';
-      MyHydratedBloc(id, storagePrefix).onChange(change);
-      verify(() => storage.write('$storagePrefix$id', expected)).called(2);
-    });
+      'reads from storage once upon initialization w/custom storagePrefix/id',
+      () {
+        const storagePrefix = '__storagePrefix__';
+        const id = '__id__';
+        MyHydratedBloc(id, storagePrefix);
+        verify<dynamic>(() => storage.read('$storagePrefix$id')).called(1);
+      },
+    );
 
     test(
-        'does not read from storage on subsequent state changes '
+      'writes to storage when onChange is called w/custom storagePrefix/id',
+      () {
+        const change = Change(
+          currentState: 0,
+          nextState: 0,
+        );
+        const expected = <String, int>{'value': 0};
+        const storagePrefix = '__storagePrefix__';
+        const id = '__id__';
+        MyHydratedBloc(id, storagePrefix).onChange(change);
+        verify(() => storage.write('$storagePrefix$id', expected)).called(2);
+      },
+    );
+
+    test('does not read from storage on subsequent state changes '
         'when cache value exists', () async {
       when<dynamic>(() => storage.read(any())).thenReturn({'value': 42});
       final bloc = MyCallbackHydratedBloc();
@@ -195,8 +189,7 @@ void main() {
       verify<dynamic>(() => storage.read('MyCallbackHydratedBloc')).called(1);
     });
 
-    test(
-        'does not deserialize state on subsequent state changes '
+    test('does not deserialize state on subsequent state changes '
         'when cache value exists', () async {
       final fromJsonCalls = <dynamic>[];
       when<dynamic>(() => storage.read(any())).thenReturn({'value': 42});
@@ -211,8 +204,7 @@ void main() {
       ]);
     });
 
-    test(
-        'does not read from storage on subsequent state changes '
+    test('does not read from storage on subsequent state changes '
         'when cache is empty', () async {
       when<dynamic>(() => storage.read(any())).thenReturn(null);
       final bloc = MyCallbackHydratedBloc();
@@ -234,32 +226,38 @@ void main() {
       expect(fromJsonCalls, isEmpty);
     });
 
-    test(
-        'does not read from storage on subsequent state changes '
+    test('does not read from storage on subsequent state changes '
         'when cache is malformed', () async {
       unawaited(
-        runZonedGuarded(() async {
-          when<dynamic>(() => storage.read(any())).thenReturn('{');
-          MyCallbackHydratedBloc().add(Increment());
-        }, (_, __) {
-          verify<dynamic>(() => storage.read('MyCallbackHydratedBloc'))
-              .called(1);
-        }),
+        runZonedGuarded(
+          () async {
+            when<dynamic>(() => storage.read(any())).thenReturn('{');
+            MyCallbackHydratedBloc().add(Increment());
+          },
+          (_, _) {
+            verify<dynamic>(
+              () => storage.read('MyCallbackHydratedBloc'),
+            ).called(1);
+          },
+        ),
       );
     });
 
     test('does not deserialize state when cache is malformed', () async {
       final fromJsonCalls = <dynamic>[];
       unawaited(
-        runZonedGuarded(() async {
-          when<dynamic>(() => storage.read(any())).thenReturn('{');
-          MyCallbackHydratedBloc(
-            onFromJsonCalled: fromJsonCalls.add,
-          ).add(Increment());
-          expect(fromJsonCalls, isEmpty);
-        }, (_, __) {
-          expect(fromJsonCalls, isEmpty);
-        }),
+        runZonedGuarded(
+          () async {
+            when<dynamic>(() => storage.read(any())).thenReturn('{');
+            MyCallbackHydratedBloc(
+              onFromJsonCalled: fromJsonCalls.add,
+            ).add(Increment());
+            expect(fromJsonCalls, isEmpty);
+          },
+          (_, _) {
+            expect(fromJsonCalls, isEmpty);
+          },
+        ),
       );
     });
 
@@ -274,36 +272,41 @@ void main() {
         verify(() => storage.write('MyHydratedBloc', expected)).called(2);
       });
 
-      test('should call storage.write when onChange is called with bloc id',
-          () {
-        final bloc = MyHydratedBloc('A');
-        const change = Change(
-          currentState: 0,
-          nextState: 0,
-        );
-        const expected = <String, int>{'value': 0};
-        bloc.onChange(change);
-        verify(() => storage.write('MyHydratedBlocA', expected)).called(2);
-      });
-
-      test('should call onError when storage.write throws', () {
-        runZonedGuarded(() async {
-          final expectedError = Exception('oops');
+      test(
+        'should call storage.write when onChange is called with bloc id',
+        () {
+          final bloc = MyHydratedBloc('A');
           const change = Change(
             currentState: 0,
             nextState: 0,
           );
-          final bloc = MyHydratedBloc();
-          when(
-            () => storage.write(any(), any<dynamic>()),
-          ).thenThrow(expectedError);
+          const expected = <String, int>{'value': 0};
           bloc.onChange(change);
-          await Future<void>.delayed(const Duration(milliseconds: 300));
-          // ignore: invalid_use_of_protected_member
-          verify(() => bloc.onError(expectedError, any())).called(2);
-        }, (error, _) {
-          expect(error.toString(), 'Exception: oops');
-        });
+          verify(() => storage.write('MyHydratedBlocA', expected)).called(2);
+        },
+      );
+
+      test('should call onError when storage.write throws', () {
+        runZonedGuarded(
+          () async {
+            final expectedError = Exception('oops');
+            const change = Change(
+              currentState: 0,
+              nextState: 0,
+            );
+            final bloc = MyHydratedBloc();
+            when(
+              () => storage.write(any(), any<dynamic>()),
+            ).thenThrow(expectedError);
+            bloc.onChange(change);
+            await Future<void>.delayed(const Duration(milliseconds: 300));
+            // ignore: invalid_use_of_protected_member
+            verify(() => bloc.onError(expectedError, any())).called(2);
+          },
+          (error, _) {
+            expect(error.toString(), 'Exception: oops');
+          },
+        );
       });
 
       test('stores initial state when instantiated', () {
@@ -343,20 +346,22 @@ void main() {
         verify<dynamic>(() => storage.read('MyMultiHydratedBlocB')).called(1);
       });
 
-      test('initial state should return 101/102 when fromJson returns 101/102',
-          () {
-        when<dynamic>(
-          () => storage.read('MyMultiHydratedBlocA'),
-        ).thenReturn({'value': 101});
-        expect(MyMultiHydratedBloc('A').state, 101);
-        verify<dynamic>(() => storage.read('MyMultiHydratedBlocA')).called(1);
+      test(
+        'initial state should return 101/102 when fromJson returns 101/102',
+        () {
+          when<dynamic>(
+            () => storage.read('MyMultiHydratedBlocA'),
+          ).thenReturn({'value': 101});
+          expect(MyMultiHydratedBloc('A').state, 101);
+          verify<dynamic>(() => storage.read('MyMultiHydratedBlocA')).called(1);
 
-        when<dynamic>(
-          () => storage.read('MyMultiHydratedBlocB'),
-        ).thenReturn({'value': 102});
-        expect(MyMultiHydratedBloc('B').state, 102);
-        verify<dynamic>(() => storage.read('MyMultiHydratedBlocB')).called(1);
-      });
+          when<dynamic>(
+            () => storage.read('MyMultiHydratedBlocB'),
+          ).thenReturn({'value': 102});
+          expect(MyMultiHydratedBloc('B').state, 102);
+          verify<dynamic>(() => storage.read('MyMultiHydratedBlocB')).called(1);
+        },
+      );
 
       group('clear', () {
         test('calls delete on storage', () async {
@@ -419,62 +424,73 @@ void main() {
             bloc.add(Object);
             await bloc.close();
           },
-          (_, __) {},
+          (_, _) {},
         );
       });
 
       test('calls onError when json decode fails', () async {
         Object? lastError;
         StackTrace? lastStackTrace;
-        await runZonedGuarded(() async {
-          when<dynamic>(() => storage.read(any())).thenReturn('invalid json');
-          MyErrorThrowingBloc(
-            onErrorCallback: (error, stackTrace) {
-              lastError = error;
-              lastStackTrace = stackTrace;
-            },
-          );
-        }, (_, __) {
-          expect(lastStackTrace, isNotNull);
-          expect(
-            lastError.toString().startsWith(
-              '''Unhandled error type 'String' is not a subtype of type 'Map<dynamic, dynamic>?' in type cast''',
-            ),
-            isTrue,
-          );
-        });
+        await runZonedGuarded(
+          () async {
+            when<dynamic>(() => storage.read(any())).thenReturn('invalid json');
+            MyErrorThrowingBloc(
+              onErrorCallback: (error, stackTrace) {
+                lastError = error;
+                lastStackTrace = stackTrace;
+              },
+            );
+          },
+          (_, _) {
+            expect(lastStackTrace, isNotNull);
+            expect(
+              lastError.toString().startsWith(
+                '''Unhandled error type 'String' is not a subtype of type 'Map<dynamic, dynamic>?' in type cast''',
+              ),
+              isTrue,
+            );
+          },
+        );
       });
 
       test('returns super.state when json decode fails', () async {
         MyErrorThrowingBloc? bloc;
-        await runZonedGuarded(() async {
-          when<dynamic>(() => storage.read(any())).thenReturn('invalid json');
-          bloc = MyErrorThrowingBloc(superOnError: false);
-        }, (_, __) {
-          expect(bloc?.state, 0);
-        });
+        await runZonedGuarded(
+          () async {
+            when<dynamic>(() => storage.read(any())).thenReturn('invalid json');
+            bloc = MyErrorThrowingBloc(superOnError: false);
+          },
+          (_, _) {
+            expect(bloc?.state, 0);
+          },
+        );
       });
 
       test('calls onError when storage.write fails', () async {
         Object? lastError;
         StackTrace? lastStackTrace;
         final exception = Exception('oops');
-        await runZonedGuarded(() async {
-          when(() => storage.write(any(), any<dynamic>())).thenThrow(exception);
-          MyErrorThrowingBloc(
-            onErrorCallback: (error, stackTrace) {
-              lastError = error;
-              lastStackTrace = stackTrace;
-            },
-          );
-        }, (error, _) {
-          expect(lastError, isA<HydratedUnsupportedError>());
-          expect(lastStackTrace, isNotNull);
-          expect(
-            error.toString(),
-            '''Converting object to an encodable object failed: Object''',
-          );
-        });
+        await runZonedGuarded(
+          () async {
+            when(
+              () => storage.write(any(), any<dynamic>()),
+            ).thenThrow(exception);
+            MyErrorThrowingBloc(
+              onErrorCallback: (error, stackTrace) {
+                lastError = error;
+                lastStackTrace = stackTrace;
+              },
+            );
+          },
+          (error, _) {
+            expect(lastError, isA<HydratedUnsupportedError>());
+            expect(lastStackTrace, isNotNull);
+            expect(
+              error.toString(),
+              '''Converting object to an encodable object failed: Object''',
+            );
+          },
+        );
       });
 
       test('calls onError when json encode fails', () async {
@@ -495,7 +511,7 @@ void main() {
             );
             expect(lastStackTrace, isNotNull);
           },
-          (_, __) {},
+          (_, _) {},
         );
       });
     });
@@ -515,21 +531,24 @@ void main() {
       });
 
       test('should call onError when storage.write throws', () {
-        runZonedGuarded(() async {
-          final expectedError = Exception('oops');
-          const change = Change(currentState: 0, nextState: 0);
-          final bloc = MyHydratedBlocWithCustomStorage(storage);
-          when(
-            () => storage.write(any(), any<dynamic>()),
-          ).thenThrow(expectedError);
-          bloc.onChange(change);
-          await Future<void>.delayed(const Duration(milliseconds: 300));
-          // ignore: invalid_use_of_protected_member
-          verify(() => bloc.onError(expectedError, any())).called(2);
-        }, (error, stackTrace) {
-          expect(error.toString(), 'Exception: oops');
-          expect(stackTrace, isNotNull);
-        });
+        runZonedGuarded(
+          () async {
+            final expectedError = Exception('oops');
+            const change = Change(currentState: 0, nextState: 0);
+            final bloc = MyHydratedBlocWithCustomStorage(storage);
+            when(
+              () => storage.write(any(), any<dynamic>()),
+            ).thenThrow(expectedError);
+            bloc.onChange(change);
+            await Future<void>.delayed(const Duration(milliseconds: 300));
+            // ignore: invalid_use_of_protected_member
+            verify(() => bloc.onError(expectedError, any())).called(2);
+          },
+          (error, stackTrace) {
+            expect(error.toString(), 'Exception: oops');
+            expect(stackTrace, isNotNull);
+          },
+        );
       });
 
       test('stores initial state when instantiated', () {

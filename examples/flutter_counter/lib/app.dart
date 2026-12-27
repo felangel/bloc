@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_counter/counter/counter.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// {@template counter_app}
 /// A [MaterialApp] which sets the `home` to [CounterPage].

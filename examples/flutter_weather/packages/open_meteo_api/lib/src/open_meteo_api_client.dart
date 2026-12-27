@@ -5,16 +5,16 @@ import 'package:http/http.dart' as http;
 import 'package:open_meteo_api/open_meteo_api.dart';
 
 /// Exception thrown when locationSearch fails.
-class LocationRequestFailure implements Exception {}
+class LocationRequestFailure implements Exception;
 
 /// Exception thrown when the provided location is not found.
-class LocationNotFoundFailure implements Exception {}
+class LocationNotFoundFailure implements Exception;
 
 /// Exception thrown when getWeather fails.
-class WeatherRequestFailure implements Exception {}
+class WeatherRequestFailure implements Exception;
 
 /// Exception thrown when weather for provided location is not found.
-class WeatherNotFoundFailure implements Exception {}
+class WeatherNotFoundFailure implements Exception;
 
 /// {@template open_meteo_api_client}
 /// Dart API Client which wraps the [Open Meteo API](https://open-meteo.com).

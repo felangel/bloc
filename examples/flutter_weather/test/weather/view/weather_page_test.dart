@@ -1,21 +1,20 @@
 // ignore_for_file: prefer_const_constructors
 
 import 'package:bloc_test/bloc_test.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_weather/search/search.dart';
 import 'package:flutter_weather/settings/settings.dart';
 import 'package:flutter_weather/weather/weather.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:weather_repository/weather_repository.dart' hide Weather;
 
 import '../../helpers/hydrated_bloc.dart';
 
-class MockWeatherRepository extends Mock implements WeatherRepository {}
+class MockWeatherRepository extends Mock implements WeatherRepository;
 
-class MockWeatherCubit extends MockCubit<WeatherState>
-    implements WeatherCubit {}
+class MockWeatherCubit extends MockCubit<WeatherState> implements WeatherCubit;
 
 void main() {
   initHydratedStorage();
@@ -23,7 +22,7 @@ void main() {
   group('WeatherPage', () {
     final weather = Weather(
       temperature: Temperature(value: 4.2),
-      condition: WeatherCondition.cloudy,
+      condition: .cloudy,
       lastUpdated: DateTime(2020),
       location: 'London',
     );
@@ -49,11 +48,7 @@ void main() {
     testWidgets('renders WeatherLoading for WeatherStatus.loading', (
       tester,
     ) async {
-      when(() => weatherCubit.state).thenReturn(
-        WeatherState(
-          status: WeatherStatus.loading,
-        ),
-      );
+      when(() => weatherCubit.state).thenReturn(WeatherState(status: .loading));
       await tester.pumpWidget(
         BlocProvider.value(
           value: weatherCubit,
@@ -67,10 +62,7 @@ void main() {
       tester,
     ) async {
       when(() => weatherCubit.state).thenReturn(
-        WeatherState(
-          status: WeatherStatus.success,
-          weather: weather,
-        ),
+        WeatherState(status: .success, weather: weather),
       );
       await tester.pumpWidget(
         BlocProvider.value(
@@ -84,11 +76,7 @@ void main() {
     testWidgets('renders WeatherError for WeatherStatus.failure', (
       tester,
     ) async {
-      when(() => weatherCubit.state).thenReturn(
-        WeatherState(
-          status: WeatherStatus.failure,
-        ),
-      );
+      when(() => weatherCubit.state).thenReturn(WeatherState(status: .failure));
       await tester.pumpWidget(
         BlocProvider.value(
           value: weatherCubit,
@@ -101,9 +89,9 @@ void main() {
     testWidgets('state is cached', (tester) async {
       when<dynamic>(() => hydratedStorage.read('$WeatherCubit')).thenReturn(
         WeatherState(
-          status: WeatherStatus.success,
+          status: .success,
           weather: weather,
-          temperatureUnits: TemperatureUnits.fahrenheit,
+          temperatureUnits: .fahrenheit,
         ).toJson(),
       );
       await tester.pumpWidget(
@@ -147,10 +135,7 @@ void main() {
 
     testWidgets('triggers refreshWeather on pull to refresh', (tester) async {
       when(() => weatherCubit.state).thenReturn(
-        WeatherState(
-          status: WeatherStatus.success,
-          weather: weather,
-        ),
+        WeatherState(status: .success, weather: weather),
       );
       when(() => weatherCubit.refreshWeather()).thenAnswer((_) async {});
       await tester.pumpWidget(
@@ -159,11 +144,7 @@ void main() {
           child: MaterialApp(home: WeatherPage()),
         ),
       );
-      await tester.fling(
-        find.text('London'),
-        const Offset(0, 500),
-        1000,
-      );
+      await tester.fling(find.text('London'), const Offset(0, 500), 1000);
       await tester.pumpAndSettle();
       verify(() => weatherCubit.refreshWeather()).called(1);
     });

@@ -38,12 +38,11 @@ class AnalysisOptions {
       final options = AnalysisOptions.parse(file);
       for (final include in options.yaml.include ?? <String>[]) {
         final isPackageInclude = include.startsWith('package:');
-        final parsedOptions =
-            isPackageInclude
-                ? AnalysisOptions.tryInclude(include, cwd: root)
-                : AnalysisOptions.tryParse(
-                  File(p.normalize(p.join(options.file.parent.path, include))),
-                );
+        final parsedOptions = isPackageInclude
+            ? AnalysisOptions.tryInclude(include, cwd: root)
+            : AnalysisOptions.tryParse(
+                File(p.normalize(p.join(options.file.parent.path, include))),
+              );
         if (parsedOptions == null) continue;
         final resolved = recursiveResolver(
           parsedOptions.file,
@@ -88,9 +87,9 @@ class AnalysisOptions {
     final packageName = packagePrefix.split('package:').last;
     final packageConfigFile = findPackageConfigFile(cwd);
     if (packageConfigFile == null) return null;
-    final packageConfig =
-        json.decode(packageConfigFile.readAsStringSync())
-            as Map<String, dynamic>;
+    final packageConfig = json.decode(
+      packageConfigFile.readAsStringSync(),
+    ) as Map<String, dynamic>;
     final packages = packageConfig['packages'] as List;
     final package = packages.cast<Map<String, dynamic>>().firstWhereOrNull(
       (entry) => entry['name'] == packageName,

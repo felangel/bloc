@@ -1,7 +1,6 @@
-// ignore_for_file: avoid_print
-
-import 'package:flutter/material.dart';
+// ignore_for_file: avoid_print, prefer_file_naming_conventions
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   Bloc.observer = const AppBlocObserver();
@@ -43,10 +42,7 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => ThemeCubit(),
-      child: const AppView(),
-    );
+    return BlocProvider(create: (_) => ThemeCubit(), child: const AppView());
   }
 }
 
@@ -63,12 +59,10 @@ class AppView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<ThemeCubit, ThemeData>(
-      builder: (_, theme) {
-        return MaterialApp(
-          theme: theme,
-          home: const CounterPage(),
-        );
-      },
+      builder: (_, theme) => MaterialApp(
+        theme: theme,
+        home: const CounterPage(),
+      ),
     );
   }
 }
@@ -104,17 +98,15 @@ class CounterView extends StatelessWidget {
       appBar: AppBar(title: const Text('Counter')),
       body: Center(
         child: BlocBuilder<CounterBloc, int>(
-          builder: (context, count) {
-            return Text(
-              '$count',
-              style: Theme.of(context).textTheme.displayLarge,
-            );
-          },
+          builder: (context, count) => Text(
+            '$count',
+            style: Theme.of(context).textTheme.displayLarge,
+          ),
         ),
       ),
       floatingActionButton: Column(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        mainAxisAlignment: MainAxisAlignment.end,
+        crossAxisAlignment: .end,
+        mainAxisAlignment: .end,
         children: <Widget>[
           FloatingActionButton(
             child: const Icon(Icons.add),
@@ -143,13 +135,13 @@ class CounterView extends StatelessWidget {
 }
 
 /// Event being processed by [CounterBloc].
-abstract class CounterEvent {}
+sealed class CounterEvent;
 
 /// Notifies bloc to increment state.
-class CounterIncrementPressed extends CounterEvent {}
+final class CounterIncrementPressed extends CounterEvent;
 
 /// Notifies bloc to decrement state.
-class CounterDecrementPressed extends CounterEvent {}
+final class CounterDecrementPressed extends CounterEvent;
 
 /// {@template counter_bloc}
 /// A simple [Bloc] that manages an `int` as its state.
@@ -170,7 +162,6 @@ class ThemeCubit extends Cubit<ThemeData> {
   ThemeCubit() : super(_lightTheme);
 
   static final _lightTheme = ThemeData.light();
-
   static final _darkTheme = ThemeData.dark();
 
   /// Toggles the current brightness between light and dark.

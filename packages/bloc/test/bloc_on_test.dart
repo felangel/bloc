@@ -3,17 +3,17 @@ import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'package:test/test.dart';
 
-abstract class TestEvent {}
+abstract class TestEvent;
 
-class TestEventA extends TestEvent {}
+class TestEventA extends TestEvent;
 
-class TestEventAA extends TestEventA {}
+class TestEventAA extends TestEventA;
 
-class TestEventB extends TestEvent {}
+class TestEventB extends TestEvent;
 
-class TestEventBA extends TestEventB {}
+class TestEventBA extends TestEventB;
 
-class TestState {}
+class TestState;
 
 typedef OnEvent<E, S> = void Function(E event, Emitter<S> emit);
 
@@ -55,12 +55,13 @@ class MissingHandlerBloc extends Bloc<TestEvent, TestState> {
 void main() {
   group('on<Event>', () {
     test('throws StateError when handler is registered more than once', () {
-      const expectedMessage = 'on<TestEvent> was called multiple times. '
+      const expectedMessage =
+          'on<TestEvent> was called multiple times. '
           'There should only be a single event handler per event type.';
       final expected = throwsA(
         isA<StateError>().having((e) => e.message, 'message', expectedMessage),
       );
-      expect(() => DuplicateHandlerBloc(), expected);
+      expect(DuplicateHandlerBloc.new, expected);
     });
 
     test('throws StateError when handler is missing', () {
@@ -81,11 +82,11 @@ void main() {
       var onBACallCount = 0;
 
       final bloc = TestBloc(
-        onTestEvent: (_, __) => onEventCallCount++,
-        onTestEventA: (_, __) => onACallCount++,
-        onTestEventB: (_, __) => onBCallCount++,
-        onTestEventAA: (_, __) => onAACallCount++,
-        onTestEventBA: (_, __) => onBACallCount++,
+        onTestEvent: (_, _) => onEventCallCount++,
+        onTestEventA: (_, _) => onACallCount++,
+        onTestEventB: (_, _) => onBCallCount++,
+        onTestEventAA: (_, _) => onAACallCount++,
+        onTestEventBA: (_, _) => onBACallCount++,
       )..add(TestEventA());
 
       await Future<void>.delayed(Duration.zero);

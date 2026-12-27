@@ -15,8 +15,10 @@ Future<dynamic> migrate(String directory, Box<dynamic> box) async {
           final string = cache[key];
           final dynamic object = json.decode(string ?? '');
           await box.put(key, object);
+          // ignore: avoid_catches_without_on_clauses
         } catch (_) {}
       }
+      // ignore: avoid_catches_without_on_clauses
     } catch (_) {}
     await file.delete();
   }

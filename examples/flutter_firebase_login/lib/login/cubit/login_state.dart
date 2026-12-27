@@ -4,44 +4,38 @@ final class LoginState extends Equatable {
   const LoginState() : this._();
 
   const LoginState._({
-    this.email = const Email.pure(),
-    this.password = const Password.pure(),
-    this.status = FormzSubmissionStatus.initial,
+    this.email = const .pure(),
+    this.password = const .pure(),
+    this.status = .initial,
     this.errorMessage,
   });
 
   LoginState withEmail(String email) {
-    return LoginState._(email: Email.dirty(email), password: password);
+    return LoginState._(email: .dirty(email), password: password);
   }
 
   LoginState withPassword(String password) {
-    return LoginState._(email: email, password: Password.dirty(password));
+    return LoginState._(email: email, password: .dirty(password));
   }
 
-  LoginState withSubmissionInProgress() {
-    return LoginState._(
-      email: email,
-      password: password,
-      status: FormzSubmissionStatus.inProgress,
-    );
-  }
+  LoginState withSubmissionInProgress() => LoginState._(
+    email: email,
+    password: password,
+    status: .inProgress,
+  );
 
-  LoginState withSubmissionSuccess() {
-    return LoginState._(
-      email: email,
-      password: password,
-      status: FormzSubmissionStatus.success,
-    );
-  }
+  LoginState withSubmissionSuccess() => LoginState._(
+    email: email,
+    password: password,
+    status: .success,
+  );
 
-  LoginState withSubmissionFailure([String? error]) {
-    return LoginState._(
-      email: email,
-      password: password,
-      status: FormzSubmissionStatus.failure,
-      errorMessage: error,
-    );
-  }
+  LoginState withSubmissionFailure([String? error]) => LoginState._(
+    email: email,
+    password: password,
+    status: .failure,
+    errorMessage: error,
+  );
 
   final Email email;
   final Password password;

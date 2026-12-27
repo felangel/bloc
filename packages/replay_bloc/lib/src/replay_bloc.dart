@@ -59,9 +59,10 @@ class _Undo extends ReplayEvent {
 ///
 /// {@endtemplate}
 abstract class ReplayBloc<Event extends ReplayEvent, State>
-    extends Bloc<Event, State> with ReplayBlocMixin<Event, State> {
+    extends Bloc<Event, State>
+    with ReplayBlocMixin<Event, State> {
   /// {@macro replay_bloc}
-  ReplayBloc(State state, {int? limit}) : super(state) {
+  ReplayBloc(super._state, {int? limit}) {
     if (limit != null) {
       this.limit = limit;
     }
@@ -73,7 +74,7 @@ abstract class ReplayBloc<Event extends ReplayEvent, State>
 mixin ReplayBlocMixin<Event extends ReplayEvent, State> on Bloc<Event, State> {
   late final _changeStack = _ChangeStack<State>(shouldReplay: shouldReplay);
 
-  BlocObserver get _observer => Bloc.observer;
+  final BlocObserver _observer = Bloc.observer;
 
   /// Sets the internal `undo`/`redo` size limit.
   /// By default there is no limit.

@@ -37,10 +37,9 @@ We'll start off by creating a brand new Flutter project.
 
 <FlutterCreateSnippet />
 
-Just like in the [login tutorial](/tutorials/flutter-login), we're going to
-create internal packages to better layer our application architecture and
-maintain clear boundaries and to maximize both reusability as well as improve
-testability.
+We're going to create internal packages to better layer our application
+architecture and maintain clear boundaries and to maximize both reusability as
+well as improve testability.
 
 In this case, the [firebase_auth](https://pub.dev/packages/firebase_auth) and
 [google_sign_in](https://pub.dev/packages/google_sign_in) packages are going to
@@ -245,10 +244,9 @@ and it is an explicit constructor dependency.
 
 ## App
 
-Just like in the [login tutorial](/tutorials/flutter-login), our `app.dart` will
-provide an instance of the `AuthenticationRepository` to the application via
-`RepositoryProvider` and also creates and provides an instance of
-`AuthenticationBloc`. Then `AppView` consumes the `AuthenticationBloc` and
+Our `app.dart` will provide an instance of the `AuthenticationRepository` to the
+application via `RepositoryProvider` and also creates and provides an instance
+of `AuthenticationBloc`. Then `AppView` consumes the `AuthenticationBloc` and
 handles updating the current route based on the `AuthenticationState`.
 
 <RemoteCode

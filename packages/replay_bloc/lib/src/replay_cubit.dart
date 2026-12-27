@@ -46,7 +46,7 @@ part 'replay_bloc.dart';
 abstract class ReplayCubit<State> extends Cubit<State>
     with ReplayCubitMixin<State> {
   /// {@macro replay_cubit}
-  ReplayCubit(State state, {int? limit}) : super(state) {
+  ReplayCubit(super._state, {int? limit}) {
     if (limit != null) {
       this.limit = limit;
     }
@@ -64,14 +64,16 @@ mixin ReplayCubitMixin<State> on Cubit<State> {
 
   @override
   void emit(State state) {
-    _changeStack.add(
-      _Change<State>(
-        this.state,
-        state,
-        () => super.emit(state),
-        (val) => super.emit(val),
-      ),
-    );
+    if (!isClosed && state != this.state) {
+      _changeStack.add(
+        _Change<State>(
+          this.state,
+          state,
+          () => super.emit(state),
+          (val) => super.emit(val),
+        ),
+      );
+    }
     super.emit(state);
   }
 

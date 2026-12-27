@@ -1,11 +1,10 @@
 // ignore_for_file: avoid_redundant_argument_values
-
 import 'package:bloc_test/bloc_test.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_todos/todos_overview/todos_overview.dart'
     hide TodosViewFilter;
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:todos_repository/todos_repository.dart';
 
@@ -13,7 +12,7 @@ import '../../helpers/helpers.dart';
 
 class MockTodosOverviewBloc
     extends MockBloc<TodosOverviewEvent, TodosOverviewState>
-    implements TodosOverviewBloc {}
+    implements TodosOverviewBloc;
 
 extension on CommonFinders {
   Finder optionMenuItem({

@@ -22,7 +22,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     try {
       final items = await _shoppingRepository.loadCartItems();
       emit(CartLoaded(cart: Cart(items: [...items])));
-    } catch (_) {
+    } on Exception {
       emit(CartError());
     }
   }
@@ -36,7 +36,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
       try {
         _shoppingRepository.addItemToCart(event.item);
         emit(CartLoaded(cart: Cart(items: [...state.cart.items, event.item])));
-      } catch (_) {
+      } on Exception {
         emit(CartError());
       }
     }
@@ -54,7 +54,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
             ),
           ),
         );
-      } catch (_) {
+      } on Exception {
         emit(CartError());
       }
     }

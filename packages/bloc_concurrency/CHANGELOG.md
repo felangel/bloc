@@ -1,3 +1,7 @@
+# 0.3.2
+
+- refactor(deps): upgrade minimum Dart SDK version to 3.14
+
 # 0.3.1
 
 - fix: correct `droppable` error propagation

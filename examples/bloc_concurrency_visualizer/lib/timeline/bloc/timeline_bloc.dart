@@ -80,15 +80,13 @@ class TimelineBloc extends Bloc<TimelineEvent, TimelineState> {
 }
 
 extension on Transformer {
-  bool get isDroppable => this == Transformer.droppable;
-  bool get isRestartable => this == Transformer.restartable;
+  bool get isDroppable => this == .droppable;
+  bool get isRestartable => this == .restartable;
 
-  EventTransformer<_TimelineTaskAdded> create() {
-    return switch (this) {
-      Transformer.concurrent => concurrent(),
-      Transformer.sequential => sequential(),
-      Transformer.droppable => droppable(),
-      Transformer.restartable => restartable(),
-    };
-  }
+  EventTransformer<_TimelineTaskAdded> create() => switch (this) {
+    .concurrent => concurrent(),
+    .sequential => sequential(),
+    .droppable => droppable(),
+    .restartable => restartable(),
+  };
 }

@@ -14,7 +14,7 @@ abstract class StateStreamable<State> implements Streamable<State> {
 
 /// A [StateStreamable] that must be closed when no longer in use.
 abstract class StateStreamableSource<State>
-    implements StateStreamable<State>, Closable {}
+    implements StateStreamable<State>, Closable;
 
 /// An object that must be closed when no longer in use.
 abstract class Closable {
@@ -29,7 +29,6 @@ abstract class Closable {
 }
 
 /// An object that can emit new states.
-// ignore: one_member_abstracts
 abstract class Emittable<State extends Object?> {
   /// Emits a new [state].
   void emit(State state);
@@ -47,7 +46,7 @@ abstract class ErrorSink implements Closable {
 
 /// A [StateStreamableSource] that can emit new states.
 abstract class EmittableStateStreamableSource<State>
-    implements StateStreamableSource<State>, Emittable<State> {}
+    implements StateStreamableSource<State>, Emittable<State>;
 
 /// {@template bloc_base}
 /// An interface for the core functionality implemented by

@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 
-class UnawaitedEvent {}
+class UnawaitedEvent;
 
-class UnawaitedState {}
+class UnawaitedState;
 
 class UnawaitedBloc extends Bloc<UnawaitedEvent, UnawaitedState> {
   UnawaitedBloc(Future<void> future) : super(UnawaitedState()) {

@@ -3,15 +3,14 @@ part of 'edit_todo_bloc.dart';
 enum EditTodoStatus { initial, loading, success, failure }
 
 extension EditTodoStatusX on EditTodoStatus {
-  bool get isLoadingOrSuccess => [
-    EditTodoStatus.loading,
-    EditTodoStatus.success,
-  ].contains(this);
+  bool get isLoadingOrSuccess {
+    return <EditTodoStatus>[.loading, .success].contains(this);
+  }
 }
 
 final class EditTodoState extends Equatable {
   const EditTodoState({
-    this.status = EditTodoStatus.initial,
+    this.status = .initial,
     this.initialTodo,
     this.title = '',
     this.description = '',

@@ -9,7 +9,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
-class MockBox extends Mock implements Box<dynamic> {}
+class MockBox extends Mock implements Box<dynamic>;
 
 void main() {
   group('HydratedStorage', () {
@@ -22,6 +22,7 @@ void main() {
       await storage.clear();
       try {
         await HydratedStorage.hive.deleteFromDisk();
+        // ignore: avoid_catches_without_on_clauses
       } catch (_) {}
     });
 
@@ -70,8 +71,7 @@ void main() {
         expect(instanceA, isNot(instanceB));
       });
 
-      test(
-          'does not call Hive.init '
+      test('does not call Hive.init '
           'when storageDirectory is webStorageDirectory', () async {
         final completer = Completer<void>();
         await runZonedGuarded(
@@ -81,7 +81,7 @@ void main() {
             ).whenComplete(completer.complete);
             return completer.future;
           },
-          (Object _, StackTrace __) {},
+          (Object _, StackTrace _) {},
         );
         expect(HiveImpl().homePath, isNull);
         storage = await HydratedStorage.build(

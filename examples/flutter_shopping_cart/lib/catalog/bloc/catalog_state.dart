@@ -7,7 +7,7 @@ sealed class CatalogState extends Equatable {
   List<Object> get props => [];
 }
 
-final class CatalogLoading extends CatalogState {}
+final class CatalogLoading extends CatalogState;
 
 final class CatalogLoaded extends CatalogState {
   const CatalogLoaded(this.catalog);
@@ -18,4 +18,4 @@ final class CatalogLoaded extends CatalogState {
   List<Object> get props => [catalog];
 }
 
-final class CatalogError extends CatalogState {}
+final class CatalogError extends CatalogState;

@@ -110,8 +110,7 @@ void main() {
         expect(states, const <int>[1, 2, 3, 1]);
       });
 
-      test(
-          "doesn't skip states that would be filtered out by shouldReplay "
+      test("doesn't skip states that would be filtered out by shouldReplay "
           'at transition time but not at undo time', () async {
         var replayEvens = false;
         final states = <int>[];
@@ -148,6 +147,38 @@ void main() {
         expect(states, const <int>[1, 2, 1]);
       });
 
+      test('loses history outside of a lowered limit', () async {
+        final states = <int>[];
+        final cubit = CounterCubit();
+        final subscription = cubit.stream.listen(states.add);
+        cubit
+          ..increment()
+          ..increment()
+          ..limit = 1
+          ..undo()
+          ..undo();
+        await cubit.close();
+        await subscription.cancel();
+        expect(states, const <int>[1, 2, 1]);
+      });
+
+      test('trims history to a lowered limit on redo', () async {
+        final states = <int>[];
+        final cubit = CounterCubit();
+        final subscription = cubit.stream.listen(states.add);
+        cubit
+          ..increment()
+          ..increment()
+          ..undo()
+          ..limit = 1
+          ..redo()
+          ..undo()
+          ..undo();
+        await cubit.close();
+        await subscription.cancel();
+        expect(states, const <int>[1, 2, 1, 2, 1]);
+      });
+
       test('reverts to initial state', () async {
         final states = <int>[];
         final cubit = CounterCubit();
@@ -171,6 +202,41 @@ void main() {
         await cubit.close();
         await subscription.cancel();
         expect(states, const <int>[1, 2, 1]);
+      });
+
+      test('ignores emitting the current state', () async {
+        final states = <int>[];
+        final cubit = CounterCubit();
+        final subscription = cubit.stream.listen(states.add);
+        cubit
+          ..increment()
+          ..set(1)
+          ..undo();
+        expect(cubit.canUndo, isFalse);
+        await cubit.close();
+        await subscription.cancel();
+        expect(states, const <int>[1, 0]);
+      });
+
+      test('ignores emitting the initial state', () async {
+        final states = <int>[];
+        final cubit = CounterCubit();
+        final subscription = cubit.stream.listen(states.add);
+        cubit
+          ..set(0)
+          ..set(0)
+          ..undo();
+        expect(cubit.canUndo, isFalse);
+        await cubit.close();
+        await subscription.cancel();
+        expect(states, const <int>[0]);
+      });
+
+      test('does not record when the cubit is closed', () async {
+        final cubit = CounterCubit();
+        await cubit.close();
+        expect(() => cubit.set(1), throwsStateError);
+        expect(cubit.canUndo, isFalse);
       });
     });
 
@@ -227,8 +293,7 @@ void main() {
         expect(states, const <int>[1, 2, 1, 2]);
       });
 
-      test(
-          'does nothing when undos has occurred '
+      test('does nothing when undos has occurred '
           'followed by a new state change', () async {
         final states = <int>[];
         final cubit = CounterCubit();
@@ -244,8 +309,7 @@ void main() {
         expect(states, const <int>[1, 2, 1, 0]);
       });
 
-      test(
-          'redo does not redo states which were'
+      test('redo does not redo states which were'
           ' filtered out by shouldReplay at undo time', () async {
         final states = <int>[];
         final cubit = CounterCubit(shouldReplayCallback: (i) => !i.isEven);
@@ -265,8 +329,7 @@ void main() {
         expect(states, const <int>[1, 2, 3, 1, 3]);
       });
 
-      test(
-          'redo does not redo states which were'
+      test('redo does not redo states which were'
           ' filtered out by shouldReplay at transition time', () async {
         var replayEvens = false;
         final states = <int>[];
@@ -289,6 +352,21 @@ void main() {
         await cubit.close();
         await subscription.cancel();
         expect(states, const <int>[1, 2, 3, 1, 2, 3]);
+      });
+
+      test('keeps redo history when the current state is emitted', () async {
+        final states = <int>[];
+        final cubit = CounterCubit();
+        final subscription = cubit.stream.listen(states.add);
+        cubit
+          ..increment()
+          ..undo()
+          ..set(0);
+        expect(cubit.canRedo, isTrue);
+        cubit.redo();
+        await cubit.close();
+        await subscription.cancel();
+        expect(states, const <int>[1, 0, 1]);
       });
     });
   });
@@ -472,8 +550,7 @@ void main() {
         expect(states, const <int>[1, 2, 1, 2]);
       });
 
-      test(
-          'does nothing when undos has occurred '
+      test('does nothing when undos has occurred '
           'followed by a new state change', () async {
         final states = <int>[];
         final cubit = CounterCubitMixin();

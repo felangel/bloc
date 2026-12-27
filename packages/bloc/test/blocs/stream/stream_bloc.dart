@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 
-abstract class StreamEvent {}
+abstract class StreamEvent;
 
-class Subscribe extends StreamEvent {}
+class Subscribe extends StreamEvent;
 
 class OnData extends StreamEvent {
   OnData(this.data);

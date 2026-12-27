@@ -5,6 +5,10 @@ analyzer:
   errors:
     uri_has_not_been_generated: ignore
 
+formatter:
+  page_width: 80
+  trailing_commas: preserve
+
 linter:
   rules:
     public_member_api_docs: false

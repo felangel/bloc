@@ -1,3 +1,13 @@
+# 11.0.2
+
+- refactor(deps): migrate to Dart 3
+- refactor(deps): upgrade minimum Dart SDK version to 3.14
+
+# 11.0.1
+
+- refactor: various dependency upgrades and bump minimum Dart SDK to 3.8.0 ([#4967](https://github.com/felangel/bloc/pull/4967))
+- docs: adjust custom storage usage in `README` ([#4911](https://github.com/felangel/bloc/pull/4911))
+
 # 11.0.0
 
 - **BREAKING** fix: `HydratedCubit` storage override should be a named paramter ([#4537](https://github.com/felangel/bloc/pull/4537))

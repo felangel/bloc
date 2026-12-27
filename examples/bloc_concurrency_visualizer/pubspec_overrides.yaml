@@ -1,3 +1,0 @@
-dependency_overrides:
-  bloc_concurrency:
-    path: ../../packages/bloc_concurrency

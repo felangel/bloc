@@ -2,10 +2,10 @@ part of 'my_form_bloc.dart';
 
 final class MyFormState extends Equatable {
   const MyFormState({
-    this.email = const Email.pure(),
-    this.password = const Password.pure(),
+    this.email = const .pure(),
+    this.password = const .pure(),
     this.isValid = false,
-    this.status = FormzSubmissionStatus.initial,
+    this.status = .initial,
   });
 
   final Email email;

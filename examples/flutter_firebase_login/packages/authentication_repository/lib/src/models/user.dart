@@ -7,12 +7,7 @@ import 'package:equatable/equatable.dart';
 /// {@endtemplate}
 class User extends Equatable {
   /// {@macro user}
-  const User({
-    required this.id,
-    this.email,
-    this.name,
-    this.photo,
-  });
+  const User({required this.id, this.email, this.name, this.photo});
 
   /// The current user's email address.
   final String? email;

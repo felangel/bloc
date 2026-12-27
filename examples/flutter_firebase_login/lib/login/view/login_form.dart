@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_firebase_login/login/login.dart';
 import 'package:flutter_firebase_login/sign_up/sign_up.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:formz/formz.dart';
+import 'package:material_ui/material_ui.dart';
 
 class LoginForm extends StatelessWidget {
   const LoginForm({super.key});
@@ -26,12 +26,9 @@ class LoginForm extends StatelessWidget {
         alignment: const Alignment(0, -1 / 3),
         child: SingleChildScrollView(
           child: Column(
-            mainAxisSize: MainAxisSize.min,
+            mainAxisSize: .min,
             children: [
-              Image.asset(
-                'assets/bloc_logo_small.png',
-                height: 120,
-              ),
+              Image.asset('assets/bloc_logo_small.png', height: 120),
               const SizedBox(height: 16),
               _EmailInput(),
               const SizedBox(height: 8),
@@ -56,11 +53,10 @@ class _EmailInput extends StatelessWidget {
     final displayError = context.select(
       (LoginCubit cubit) => cubit.state.email.displayError,
     );
-
     return TextField(
       key: const Key('loginForm_emailInput_textField'),
       onChanged: (email) => context.read<LoginCubit>().emailChanged(email),
-      keyboardType: TextInputType.emailAddress,
+      keyboardType: .emailAddress,
       decoration: InputDecoration(
         labelText: 'email',
         helperText: '',
@@ -107,9 +103,7 @@ class _LoginButton extends StatelessWidget {
     return ElevatedButton(
       key: const Key('loginForm_continue_raisedButton'),
       style: ElevatedButton.styleFrom(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(30),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: .circular(30)),
         backgroundColor: const Color(0xFFFFD600),
       ),
       onPressed: isValid
@@ -131,9 +125,7 @@ class _GoogleLoginButton extends StatelessWidget {
         style: TextStyle(color: Colors.white),
       ),
       style: ElevatedButton.styleFrom(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(30),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: .circular(30)),
         backgroundColor: theme.colorScheme.secondary,
       ),
       icon: const FaIcon(FontAwesomeIcons.google, color: Colors.white),

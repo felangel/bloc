@@ -6,7 +6,7 @@ import 'package:flutter_bloc_with_stream/ticker/ticker.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-class _MockTicker extends Mock implements Ticker {}
+class _MockTicker extends Mock implements Ticker;
 
 void main() {
   group(TickerBloc, () {
@@ -14,9 +14,7 @@ void main() {
 
     setUp(() {
       ticker = _MockTicker();
-      when(ticker.tick).thenAnswer(
-        (_) => Stream<int>.fromIterable([1, 2, 3]),
-      );
+      when(ticker.tick).thenAnswer((_) => .fromIterable([1, 2, 3]));
     });
 
     test('initial state is $TickerInitial', () {

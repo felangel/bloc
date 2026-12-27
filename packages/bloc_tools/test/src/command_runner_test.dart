@@ -12,13 +12,15 @@ import 'package:mocktail/mocktail.dart';
 import 'package:pub_updater/pub_updater.dart';
 import 'package:test/test.dart';
 
-class _MockLogger extends Mock implements Logger {}
+class _MockLogger extends Mock implements Logger;
 
-class _MockProgress extends Mock implements Progress {}
+class _MockProgress extends Mock implements Progress;
 
-class _MockPubUpdater extends Mock implements PubUpdater {}
+class _MockPubUpdater extends Mock implements PubUpdater;
 
-class _MockLanguageServer extends Mock implements LanguageServer {}
+class _MockLanguageServer extends Mock implements LanguageServer;
+
+class _MockStdout extends Mock implements Stdout;
 
 const expectedUsage = [
   'Command Line Tools for the Bloc Library.\n'
@@ -38,7 +40,8 @@ const expectedUsage = [
       'Run "bloc help <command>" for more information about a command.',
 ];
 
-final updatePrompt = '''
+final updatePrompt =
+    '''
 +------------------------------------------------------------------------------------+
 |                                                                                    |
 |                    ${lightYellow.wrap('Update available!')} ${lightCyan.wrap(packageVersion)} \u2192 ${lightCyan.wrap(latestVersion)}                     |
@@ -55,6 +58,7 @@ void main() {
     late Logger logger;
     late PubUpdater pubUpdater;
     late LanguageServer languageServer;
+    late Stdout stdout;
     late BlocToolsCommandRunner commandRunner;
 
     void Function() overridePrint(void Function() fn) {
@@ -68,11 +72,16 @@ void main() {
       };
     }
 
+    R runWithStdoutOverride<R>(R Function() fn) {
+      return IOOverrides.runZoned(fn, stdout: () => stdout);
+    }
+
     setUp(() {
       printLogs = [];
       logger = _MockLogger();
       pubUpdater = _MockPubUpdater();
       languageServer = _MockLanguageServer();
+      stdout = _MockStdout();
 
       when(
         () => pubUpdater.getLatestVersion(any()),
@@ -81,11 +90,15 @@ void main() {
         (_) async => ProcessResult(0, ExitCode.success.code, null, null),
       );
       when(languageServer.listen).thenAnswer((_) async {});
+      when(() => stdout.hasTerminal).thenReturn(true);
+      when(() => stdout.supportsAnsiEscapes).thenReturn(true);
 
-      commandRunner = BlocToolsCommandRunner(
-        logger: logger,
-        pubUpdater: pubUpdater,
-        languageServerBuilder: () => languageServer,
+      commandRunner = runWithStdoutOverride(
+        () => BlocToolsCommandRunner(
+          logger: logger,
+          pubUpdater: pubUpdater,
+          languageServerBuilder: () => languageServer,
+        ),
       );
     });
 
@@ -102,7 +115,9 @@ void main() {
 
         when(() => logger.confirm(any())).thenReturn(false);
 
-        final result = await commandRunner.run(['--version']);
+        final result = await runWithStdoutOverride(
+          () => commandRunner.run(['--version']),
+        );
         expect(result, equals(ExitCode.success.code));
         verify(() => logger.info(updatePrompt)).called(1);
         verify(() => logger.confirm('Would you like to update?')).called(1);
@@ -110,11 +125,13 @@ void main() {
 
       test('prompts for update when newer version exists '
           'and $updateCheckEnv=true', () async {
-        commandRunner = BlocToolsCommandRunner(
-          logger: logger,
-          pubUpdater: pubUpdater,
-          languageServerBuilder: () => languageServer,
-          environment: {updateCheckEnv: 'true'},
+        commandRunner = runWithStdoutOverride(
+          () => BlocToolsCommandRunner(
+            logger: logger,
+            pubUpdater: pubUpdater,
+            languageServerBuilder: () => languageServer,
+            environment: {updateCheckEnv: 'true'},
+          ),
         );
 
         when(
@@ -123,7 +140,9 @@ void main() {
 
         when(() => logger.confirm(any())).thenReturn(false);
 
-        final result = await commandRunner.run(['--version']);
+        final result = await runWithStdoutOverride(
+          () => commandRunner.run(['--version']),
+        );
         expect(result, equals(ExitCode.success.code));
         verify(() => logger.info(updatePrompt)).called(1);
         verify(() => logger.confirm('Would you like to update?')).called(1);
@@ -136,7 +155,9 @@ void main() {
 
         when(() => logger.confirm(any())).thenReturn(false);
 
-        final result = await commandRunner.run(['language-server']);
+        final result = await runWithStdoutOverride(
+          () => commandRunner.run(['language-server']),
+        );
         expect(result, equals(ExitCode.success.code));
         verifyNever(() => logger.info(updatePrompt));
         verifyNever(() => logger.confirm('Would you like to update?'));
@@ -147,16 +168,34 @@ void main() {
           () => pubUpdater.getLatestVersion(any()),
         ).thenAnswer((_) async => latestVersion);
 
-        commandRunner = BlocToolsCommandRunner(
-          logger: logger,
-          pubUpdater: pubUpdater,
-          languageServerBuilder: () => languageServer,
-          environment: {updateCheckEnv: 'false'},
+        commandRunner = runWithStdoutOverride(
+          () => BlocToolsCommandRunner(
+            logger: logger,
+            pubUpdater: pubUpdater,
+            languageServerBuilder: () => languageServer,
+            environment: {updateCheckEnv: 'false'},
+          ),
         );
 
-        final result = await commandRunner.run(['--version']);
+        final result = await runWithStdoutOverride(
+          () => commandRunner.run(['--version']),
+        );
         expect(result, equals(ExitCode.success.code));
         verifyNever(() => logger.info(updatePrompt));
+        verifyNever(() => logger.confirm('Would you like to update?'));
+      });
+
+      test('displays but does not prompt when there is no terminal', () async {
+        when(
+          () => pubUpdater.getLatestVersion(any()),
+        ).thenAnswer((_) async => latestVersion);
+        when(() => stdout.hasTerminal).thenReturn(false);
+
+        final result = await runWithStdoutOverride(
+          () => commandRunner.run(['--version']),
+        );
+        expect(result, equals(ExitCode.success.code));
+        verify(() => logger.info(updatePrompt)).called(1);
         verifyNever(() => logger.confirm('Would you like to update?'));
       });
 
@@ -165,7 +204,9 @@ void main() {
           () => pubUpdater.getLatestVersion(any()),
         ).thenThrow(Exception('oops'));
 
-        final result = await commandRunner.run(['--version']);
+        final result = await runWithStdoutOverride(
+          () => commandRunner.run(['--version']),
+        );
         expect(result, equals(ExitCode.success.code));
         verifyNever(() => logger.info(updatePrompt));
       });
@@ -179,7 +220,9 @@ void main() {
         when(() => logger.confirm(any())).thenReturn(true);
         when(() => logger.progress(any())).thenReturn(progress);
 
-        final result = await commandRunner.run(['--version']);
+        final result = await runWithStdoutOverride(
+          () => commandRunner.run(['--version']),
+        );
         expect(result, equals(ExitCode.success.code));
         verify(() => logger.progress('Updating to $latestVersion')).called(1);
       });
@@ -193,7 +236,9 @@ void main() {
             throw exception;
           }
         });
-        final result = await commandRunner.run(['--version']);
+        final result = await runWithStdoutOverride(
+          () => commandRunner.run(['--version']),
+        );
         expect(result, equals(ExitCode.usage.code));
         verify(() => logger.err(exception.message)).called(1);
         verify(() => logger.info(commandRunner.usage)).called(1);
@@ -208,7 +253,9 @@ void main() {
             throw exception;
           }
         });
-        final result = await commandRunner.run(['--version']);
+        final result = await runWithStdoutOverride(
+          () => commandRunner.run(['--version']),
+        );
         expect(result, equals(ExitCode.usage.code));
         verify(() => logger.err(exception.message)).called(1);
         verify(() => logger.info(commandRunner.usage)).called(1);
@@ -217,7 +264,9 @@ void main() {
       test(
         'handles no command',
         overridePrint(() async {
-          final result = await commandRunner.run([]);
+          final result = await runWithStdoutOverride(
+            () => commandRunner.run([]),
+          );
           expect(printLogs, equals(expectedUsage));
           expect(result, equals(ExitCode.success.code));
         }),
@@ -227,7 +276,9 @@ void main() {
         test(
           'outputs usage',
           overridePrint(() async {
-            final result = await commandRunner.run(['--help']);
+            final result = await runWithStdoutOverride(
+              () => commandRunner.run(['--help']),
+            );
             expect(printLogs, equals(expectedUsage));
             expect(result, equals(ExitCode.success.code));
 
@@ -242,7 +293,9 @@ void main() {
 
       group('--version', () {
         test('outputs current version', () async {
-          final result = await commandRunner.run(['--version']);
+          final result = await runWithStdoutOverride(
+            () => commandRunner.run(['--version']),
+          );
           expect(result, equals(ExitCode.success.code));
           verify(() => logger.info(packageVersion)).called(1);
         });

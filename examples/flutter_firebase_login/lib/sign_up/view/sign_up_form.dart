@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_firebase_login/sign_up/sign_up.dart';
 import 'package:formz/formz.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SignUpForm extends StatelessWidget {
   const SignUpForm({super.key});
@@ -23,14 +23,12 @@ class SignUpForm extends StatelessWidget {
       child: Align(
         alignment: const Alignment(0, -1 / 3),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
+          spacing: 8,
+          mainAxisSize: .min,
           children: [
             _EmailInput(),
-            const SizedBox(height: 8),
             _PasswordInput(),
-            const SizedBox(height: 8),
             _ConfirmPasswordInput(),
-            const SizedBox(height: 8),
             _SignUpButton(),
           ],
         ),
@@ -49,7 +47,7 @@ class _EmailInput extends StatelessWidget {
     return TextField(
       key: const Key('signUpForm_emailInput_textField'),
       onChanged: (email) => context.read<SignUpCubit>().emailChanged(email),
-      keyboardType: TextInputType.emailAddress,
+      keyboardType: .emailAddress,
       decoration: InputDecoration(
         labelText: 'email',
         helperText: '',
@@ -117,9 +115,7 @@ class _SignUpButton extends StatelessWidget {
     return ElevatedButton(
       key: const Key('signUpForm_continue_raisedButton'),
       style: ElevatedButton.styleFrom(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(30),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: .circular(30)),
         backgroundColor: Colors.orangeAccent,
       ),
       onPressed: isValid

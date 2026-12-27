@@ -365,7 +365,7 @@ Bloc.observer = MultiBlocObserver(
 
 ## Dart Versions
 
-- Dart 2: >= 2.14
+- Dart 3: >= 3.14.0
 
 ## Examples
 

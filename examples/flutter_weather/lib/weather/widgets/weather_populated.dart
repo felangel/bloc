@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_weather/weather/weather.dart';
+import 'package:material_ui/material_ui.dart';
 
 class WeatherPopulated extends StatelessWidget {
   const WeatherPopulated({
@@ -25,22 +25,22 @@ class WeatherPopulated extends StatelessWidget {
             alignment: const Alignment(0, -1 / 3),
             child: SingleChildScrollView(
               physics: const AlwaysScrollableScrollPhysics(),
-              clipBehavior: Clip.none,
+              clipBehavior: .none,
               child: Column(
-                mainAxisSize: MainAxisSize.min,
+                mainAxisSize: .min,
                 children: [
                   const SizedBox(height: 48),
                   _WeatherIcon(condition: weather.condition),
                   Text(
                     weather.location,
                     style: theme.textTheme.displayMedium?.copyWith(
-                      fontWeight: FontWeight.w200,
+                      fontWeight: .w200,
                     ),
                   ),
                   Text(
                     weather.formattedTemperature(units),
                     style: theme.textTheme.displaySmall?.copyWith(
-                      fontWeight: FontWeight.bold,
+                      fontWeight: .bold,
                     ),
                   ),
                   Text(
@@ -73,20 +73,13 @@ class _WeatherIcon extends StatelessWidget {
 }
 
 extension on WeatherCondition {
-  String get toEmoji {
-    switch (this) {
-      case WeatherCondition.clear:
-        return '☀️';
-      case WeatherCondition.rainy:
-        return '🌧️';
-      case WeatherCondition.cloudy:
-        return '☁️';
-      case WeatherCondition.snowy:
-        return '🌨️';
-      case WeatherCondition.unknown:
-        return '❓';
-    }
-  }
+  String get toEmoji => switch (this) {
+    .clear => '☀️',
+    .rainy => '🌧️',
+    .cloudy => '☁️',
+    .snowy => '🌨️',
+    .unknown => '❓',
+  };
 }
 
 class _WeatherBackground extends StatelessWidget {
@@ -97,8 +90,8 @@ class _WeatherBackground extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
+            begin: .topCenter,
+            end: .bottomCenter,
             stops: const [0.25, 0.75, 0.90, 1.0],
             colors: [
               color,

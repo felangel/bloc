@@ -40,10 +40,9 @@ import FlutterPubGetSnippet from '~/components/tutorials/FlutterPubGetSnippet.as
 
 <FlutterCreateSnippet />
 
-وكما فعلنا في [دليل تسجيل الدخول](/ar/tutorials/flutter-login)، سننشئ حزمًا
-داخلية لتقسيم معمارية التطبيق (application architecture) إلى طبقات أوضح، مع
-الحفاظ على حدود واضحة بين الطبقات، وتحسين قابلية إعادة الاستخدام (reusability)
-والاختبار (testability).
+سننشئ حزمًا داخلية لتقسيم معمارية التطبيق (application architecture) إلى طبقات
+أوضح، مع الحفاظ على حدود واضحة بين الطبقات، وتحسين قابلية إعادة الاستخدام
+(reusability) والاختبار (testability).
 
 في هذا المثال، ستكون حزمتا
 [firebase_auth](https://pub.dev/packages/firebase_auth) و
@@ -204,11 +203,10 @@ Flutter الذي أنشأناه.
 
 ## التطبيق (App)
 
-كما في [دليل تسجيل الدخول](/ar/tutorials/flutter-login)، يوفّر `app.dart` نسخة
-`AuthenticationRepository` للتطبيق عبر `RepositoryProvider`، كما ينشئ نسخة من
-`AuthenticationBloc` ويجعلها متاحة. بعد ذلك، تتعامل `AppView` مع
-`AuthenticationBloc` وتحدّث المسار الحالي (current route) بناءً على
-`AuthenticationState`.
+يوفّر `app.dart` نسخة `AuthenticationRepository` للتطبيق عبر
+`RepositoryProvider`، كما ينشئ نسخة من `AuthenticationBloc` ويجعلها متاحة. بعد
+ذلك، تتعامل `AppView` مع `AuthenticationBloc` وتحدّث المسار الحالي (current
+route) بناءً على `AuthenticationState`.
 
 <RemoteCode
 	url="https://raw.githubusercontent.com/felangel/bloc/master/examples/flutter_firebase_login/lib/app/view/app.dart"

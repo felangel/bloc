@@ -4,10 +4,10 @@ final class SignUpState extends Equatable {
   const SignUpState() : this._();
 
   const SignUpState._({
-    this.email = const Email.pure(),
-    this.password = const Password.pure(),
-    this.confirmedPassword = const ConfirmedPassword.pure(),
-    this.status = FormzSubmissionStatus.initial,
+    this.email = const .pure(),
+    this.password = const .pure(),
+    this.confirmedPassword = const .pure(),
+    this.status = .initial,
     this.errorMessage,
   });
 
@@ -17,63 +17,51 @@ final class SignUpState extends Equatable {
   final FormzSubmissionStatus status;
   final String? errorMessage;
 
-  SignUpState withEmail(String email) {
-    return SignUpState._(
-      email: Email.dirty(email),
-      password: password,
-      confirmedPassword: confirmedPassword,
-    );
-  }
+  SignUpState withEmail(String email) => SignUpState._(
+    email: .dirty(email),
+    password: password,
+    confirmedPassword: confirmedPassword,
+  );
 
-  SignUpState withPassword(String password) {
-    return SignUpState._(
-      email: email,
-      password: Password.dirty(password),
-      confirmedPassword: ConfirmedPassword.dirty(
-        password: password,
-        value: confirmedPassword.value,
-      ),
-    );
-  }
-
-  SignUpState withConfirmedPassword(String confirmedPassword) {
-    return SignUpState._(
-      email: email,
+  SignUpState withPassword(String password) => SignUpState._(
+    email: email,
+    password: .dirty(password),
+    confirmedPassword: .dirty(
       password: password,
-      confirmedPassword: ConfirmedPassword.dirty(
-        password: password.value,
-        value: confirmedPassword,
-      ),
-    );
-  }
+      value: confirmedPassword.value,
+    ),
+  );
 
-  SignUpState withSubmissionInProgress() {
-    return SignUpState._(
-      email: email,
-      password: password,
-      confirmedPassword: confirmedPassword,
-      status: FormzSubmissionStatus.inProgress,
-    );
-  }
+  SignUpState withConfirmedPassword(String confirmedPassword) => SignUpState._(
+    email: email,
+    password: password,
+    confirmedPassword: .dirty(
+      password: password.value,
+      value: confirmedPassword,
+    ),
+  );
 
-  SignUpState withSubmissionSuccess() {
-    return SignUpState._(
-      email: email,
-      password: password,
-      confirmedPassword: confirmedPassword,
-      status: FormzSubmissionStatus.success,
-    );
-  }
+  SignUpState withSubmissionInProgress() => SignUpState._(
+    email: email,
+    password: password,
+    confirmedPassword: confirmedPassword,
+    status: .inProgress,
+  );
 
-  SignUpState withSubmissionFailure([String? error]) {
-    return SignUpState._(
-      email: email,
-      password: password,
-      confirmedPassword: confirmedPassword,
-      status: FormzSubmissionStatus.failure,
-      errorMessage: error,
-    );
-  }
+  SignUpState withSubmissionSuccess() => SignUpState._(
+    email: email,
+    password: password,
+    confirmedPassword: confirmedPassword,
+    status: .success,
+  );
+
+  SignUpState withSubmissionFailure([String? error]) => SignUpState._(
+    email: email,
+    password: password,
+    confirmedPassword: confirmedPassword,
+    status: .failure,
+    errorMessage: error,
+  );
 
   bool get isValid => Formz.validate([email, password, confirmedPassword]);
 

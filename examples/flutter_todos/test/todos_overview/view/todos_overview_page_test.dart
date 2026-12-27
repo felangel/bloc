@@ -1,19 +1,19 @@
 import 'package:bloc_test/bloc_test.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_todos/todos_overview/todos_overview.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mockingjay/mockingjay.dart';
 import 'package:todos_repository/todos_repository.dart';
 
 import '../../helpers/helpers.dart';
 
-class MockTodosRepository extends Mock implements TodosRepository {}
+class MockTodosRepository extends Mock implements TodosRepository;
 
 class MockTodosOverviewBloc
     extends MockBloc<TodosOverviewEvent, TodosOverviewState>
-    implements TodosOverviewBloc {}
+    implements TodosOverviewBloc;
 
 void main() {
   final mockTodos = [

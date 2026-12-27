@@ -1,3 +1,8 @@
+# 10.0.2
+
+- refactor(deps): migrate to Dart 3
+- refactor(deps): upgrade minimum Dart SDK version to 3.14
+
 # 10.0.1
 
 - fix: propagate lifecycle events to registered `BlocObserver`

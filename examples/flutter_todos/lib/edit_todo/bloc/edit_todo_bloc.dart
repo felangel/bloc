@@ -39,7 +39,7 @@ class EditTodoBloc extends Bloc<EditTodoEvent, EditTodoState> {
     EditTodoSubmitted event,
     Emitter<EditTodoState> emit,
   ) async {
-    emit(state.copyWith(status: EditTodoStatus.loading));
+    emit(state.copyWith(status: .loading));
     final todo = (state.initialTodo ?? Todo(title: '')).copyWith(
       title: state.title,
       description: state.description,
@@ -47,9 +47,9 @@ class EditTodoBloc extends Bloc<EditTodoEvent, EditTodoState> {
 
     try {
       await _todosRepository.saveTodo(todo);
-      emit(state.copyWith(status: EditTodoStatus.success));
-    } catch (e) {
-      emit(state.copyWith(status: EditTodoStatus.failure));
+      emit(state.copyWith(status: .success));
+    } on Exception {
+      emit(state.copyWith(status: .failure));
     }
   }
 }

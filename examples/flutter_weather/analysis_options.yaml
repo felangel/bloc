@@ -5,6 +5,8 @@ include:
 analyzer:
   exclude:
     - lib/**/*.g.dart
+    - build/**
+    - web/**
 
 linter:
   rules:

@@ -4,7 +4,7 @@ import 'package:flutter_dynamic_form/new_car_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockNewCarRepository extends Mock implements NewCarRepository {}
+class MockNewCarRepository extends Mock implements NewCarRepository;
 
 void main() {
   const mockBrands = ['Chevy', 'Toyota', 'Honda'];
@@ -107,13 +107,13 @@ void main() {
       setUp: () {
         when(
           newCarRepository.fetchBrands,
-        ).thenAnswer((_) => Future.value(mockBrands));
+        ).thenAnswer((_) => Future.syncValue(mockBrands));
         when(
           () => newCarRepository.fetchModels(brand: mockBrand),
-        ).thenAnswer((_) => Future.value(mockModels));
+        ).thenAnswer((_) => Future.syncValue(mockModels));
         when(
           () => newCarRepository.fetchYears(brand: mockBrand, model: mockModel),
-        ).thenAnswer((_) => Future.value(mockYears));
+        ).thenAnswer((_) => Future.syncValue(mockYears));
       },
       build: () => NewCarBloc(newCarRepository: newCarRepository),
       act: (bloc) => bloc

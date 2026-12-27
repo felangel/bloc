@@ -1,10 +1,10 @@
 import 'package:bloc/bloc.dart';
 
-abstract class ComplexState {}
+abstract class ComplexState;
 
-class ComplexStateA extends ComplexState {}
+class ComplexStateA extends ComplexState;
 
-class ComplexStateB extends ComplexState {}
+class ComplexStateB extends ComplexState;
 
 class ComplexCubit extends Cubit<ComplexState> {
   ComplexCubit() : super(ComplexStateA());

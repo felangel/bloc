@@ -23,6 +23,6 @@ class ConfirmedPassword
 
   @override
   ConfirmedPasswordValidationError? validator(String? value) {
-    return password == value ? null : ConfirmedPasswordValidationError.invalid;
+    return password == value ? null : .invalid;
   }
 }

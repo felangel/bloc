@@ -3,11 +3,11 @@ import 'package:mocktail/mocktail.dart';
 import 'package:open_meteo_api/open_meteo_api.dart';
 import 'package:test/test.dart';
 
-class MockHttpClient extends Mock implements http.Client {}
+class MockHttpClient extends Mock implements http.Client;
 
-class MockResponse extends Mock implements http.Response {}
+class MockResponse extends Mock implements http.Response;
 
-class FakeUri extends Fake implements Uri {}
+class FakeUri extends Fake implements Uri;
 
 void main() {
   group('OpenMeteoApiClient', () {
@@ -38,7 +38,7 @@ void main() {
         when(() => httpClient.get(any())).thenAnswer((_) async => response);
         try {
           await apiClient.locationSearch(query);
-        } catch (_) {}
+        } on Exception catch (_) {}
         verify(
           () => httpClient.get(
             Uri.https(
@@ -122,7 +122,7 @@ void main() {
         when(() => httpClient.get(any())).thenAnswer((_) async => response);
         try {
           await apiClient.getWeather(latitude: latitude, longitude: longitude);
-        } catch (_) {}
+        } on Exception catch (_) {}
         verify(
           () => httpClient.get(
             Uri.https('api.open-meteo.com', 'v1/forecast', {

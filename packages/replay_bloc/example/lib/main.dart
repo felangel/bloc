@@ -1,7 +1,6 @@
-// ignore_for_file: avoid_print
-
-import 'package:flutter/material.dart';
+// ignore_for_file: avoid_print, prefer_file_naming_conventions
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:replay_bloc/replay_bloc.dart';
 
 void main() {
@@ -90,29 +89,29 @@ class CounterPage extends StatelessWidget {
       ),
       body: Center(
         child: BlocBuilder<CounterBloc, int>(
-          builder: (context, state) {
-            return Text('$state', style: textTheme.displayMedium);
-          },
+          builder: (context, state) => Text(
+            '$state',
+            style: textTheme.displayMedium,
+          ),
         ),
       ),
       floatingActionButton: Column(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: <Widget>[
+        crossAxisAlignment: .end,
+        mainAxisAlignment: .end,
+        spacing: 4,
+        children: [
           FloatingActionButton(
             child: const Icon(Icons.add),
             onPressed: () {
               context.read<CounterBloc>().add(CounterIncrementPressed());
             },
           ),
-          const SizedBox(height: 4),
           FloatingActionButton(
             child: const Icon(Icons.remove),
             onPressed: () {
               context.read<CounterBloc>().add(CounterDecrementPressed());
             },
           ),
-          const SizedBox(height: 4),
           FloatingActionButton(
             child: const Icon(Icons.delete_forever),
             onPressed: () {
@@ -126,7 +125,7 @@ class CounterPage extends StatelessWidget {
 }
 
 /// Base event class for the [CounterBloc].
-sealed class CounterEvent extends ReplayEvent {}
+sealed class CounterEvent extends ReplayEvent;
 
 /// Notifies [CounterBloc] to increment its state.
 final class CounterIncrementPressed extends CounterEvent {

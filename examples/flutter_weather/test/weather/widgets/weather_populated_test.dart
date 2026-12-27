@@ -1,13 +1,12 @@
 // ignore_for_file: prefer_const_constructors
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_weather/weather/weather.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('WeatherPopulated', () {
     final weather = Weather(
-      condition: WeatherCondition.clear,
+      condition: .clear,
       temperature: Temperature(value: 42),
       location: 'Chicago',
       lastUpdated: DateTime(2020),
@@ -19,7 +18,7 @@ void main() {
           home: Scaffold(
             body: WeatherPopulated(
               weather: weather,
-              units: TemperatureUnits.fahrenheit,
+              units: .fahrenheit,
               onRefresh: () async {},
             ),
           ),
@@ -33,8 +32,8 @@ void main() {
         MaterialApp(
           home: Scaffold(
             body: WeatherPopulated(
-              weather: weather.copyWith(condition: WeatherCondition.rainy),
-              units: TemperatureUnits.fahrenheit,
+              weather: weather.copyWith(condition: .rainy),
+              units: .fahrenheit,
               onRefresh: () async {},
             ),
           ),
@@ -48,8 +47,8 @@ void main() {
         MaterialApp(
           home: Scaffold(
             body: WeatherPopulated(
-              weather: weather.copyWith(condition: WeatherCondition.cloudy),
-              units: TemperatureUnits.fahrenheit,
+              weather: weather.copyWith(condition: .cloudy),
+              units: .fahrenheit,
               onRefresh: () async {},
             ),
           ),
@@ -63,8 +62,8 @@ void main() {
         MaterialApp(
           home: Scaffold(
             body: WeatherPopulated(
-              weather: weather.copyWith(condition: WeatherCondition.snowy),
-              units: TemperatureUnits.fahrenheit,
+              weather: weather.copyWith(condition: .snowy),
+              units: .fahrenheit,
               onRefresh: () async {},
             ),
           ),
@@ -78,8 +77,8 @@ void main() {
         MaterialApp(
           home: Scaffold(
             body: WeatherPopulated(
-              weather: weather.copyWith(condition: WeatherCondition.unknown),
-              units: TemperatureUnits.fahrenheit,
+              weather: weather.copyWith(condition: .unknown),
+              units: .fahrenheit,
               onRefresh: () async {},
             ),
           ),

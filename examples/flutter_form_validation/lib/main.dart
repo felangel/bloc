@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_form_validation/bloc/my_form_bloc.dart';
 import 'package:formz/formz.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const App());
 
@@ -75,11 +75,11 @@ class _MyFormState extends State<MyForm> {
         }
       },
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const .all(16),
         child: Align(
           alignment: const Alignment(0, -3 / 4),
           child: Column(
-            mainAxisSize: MainAxisSize.min,
+            mainAxisSize: .min,
             children: <Widget>[
               EmailInput(focusNode: _emailFocusNode),
               PasswordInput(focusNode: _passwordFocusNode),
@@ -99,26 +99,23 @@ class EmailInput extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<MyFormBloc, MyFormState>(
-      builder: (context, state) {
-        return TextFormField(
-          initialValue: state.email.value,
-          focusNode: focusNode,
-          decoration: InputDecoration(
-            icon: const Icon(Icons.email),
-            labelText: 'Email',
-            helperText: 'A complete, valid email e.g. joe@gmail.com',
-            errorText: state.email.displayError != null
-                ? 'Please ensure the email entered is valid'
-                : null,
-          ),
-          keyboardType: TextInputType.emailAddress,
-          onChanged: (value) {
-            context.read<MyFormBloc>().add(EmailChanged(email: value));
-          },
-          textInputAction: TextInputAction.next,
-        );
-      },
+    final email = context.select((MyFormBloc bloc) => bloc.state.email);
+    return TextFormField(
+      initialValue: email.value,
+      focusNode: focusNode,
+      decoration: InputDecoration(
+        icon: const Icon(Icons.email),
+        labelText: 'Email',
+        helperText: 'A complete, valid email e.g. joe@gmail.com',
+        errorText: email.displayError != null
+            ? 'Please ensure the email entered is valid'
+            : null,
+      ),
+      keyboardType: .emailAddress,
+      onChanged: (value) => context.read<MyFormBloc>().add(
+        EmailChanged(email: value),
+      ),
+      textInputAction: .next,
     );
   }
 }
@@ -130,29 +127,25 @@ class PasswordInput extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<MyFormBloc, MyFormState>(
-      builder: (context, state) {
-        return TextFormField(
-          initialValue: state.password.value,
-          focusNode: focusNode,
-          decoration: InputDecoration(
-            icon: const Icon(Icons.lock),
-            helperText:
-                '''Password should be at least 8 characters with at least one letter and number''',
-            helperMaxLines: 2,
-            labelText: 'Password',
-            errorMaxLines: 2,
-            errorText: state.password.displayError != null
-                ? '''Password must be at least 8 characters and contain at least one letter and number'''
-                : null,
-          ),
-          obscureText: true,
-          onChanged: (value) {
-            context.read<MyFormBloc>().add(PasswordChanged(password: value));
-          },
-          textInputAction: TextInputAction.done,
-        );
-      },
+    final password = context.select((MyFormBloc bloc) => bloc.state.password);
+    return TextFormField(
+      initialValue: password.value,
+      focusNode: focusNode,
+      decoration: InputDecoration(
+        icon: const Icon(Icons.lock),
+        helperText: '''Password should be at least 8 characters with at least one letter and number''',
+        helperMaxLines: 2,
+        labelText: 'Password',
+        errorMaxLines: 2,
+        errorText: password.displayError != null
+            ? '''Password must be at least 8 characters and contain at least one letter and number'''
+            : null,
+      ),
+      obscureText: true,
+      onChanged: (value) => context.read<MyFormBloc>().add(
+        PasswordChanged(password: value),
+      ),
+      textInputAction: .done,
     );
   }
 }
@@ -178,24 +171,19 @@ class SuccessDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(8),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: .circular(8)),
       child: Padding(
-        padding: const EdgeInsets.all(8),
+        padding: const .all(8),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
+          mainAxisSize: .min,
           children: <Widget>[
             const Row(
               children: <Widget>[
                 Icon(Icons.info),
                 Flexible(
                   child: Padding(
-                    padding: EdgeInsets.all(10),
-                    child: Text(
-                      'Form Submitted Successfully!',
-                      softWrap: true,
-                    ),
+                    padding: .all(10),
+                    child: Text('Form Submitted Successfully!', softWrap: true),
                   ),
                 ),
               ],
